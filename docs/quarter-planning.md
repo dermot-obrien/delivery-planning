@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+﻿<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
 # quarter-planning
 
@@ -33,18 +33,18 @@ The agent reads each reference when its topic comes up. They are the authority o
 
 | Reference | Covers |
 |---|---|
-| [data-contract.md](../skills/quarter-planning/references/data-contract.md) | Every binding, file and field the skill reads |
-| [budget-model.md](../skills/quarter-planning/references/budget-model.md) | How the budget is derived, and what each register must hold |
-| [validation-report.md](../skills/quarter-planning/references/validation-report.md) | What each section of the validation answers, what fails the run, and how `--apply` patches the file |
-| [check-messages.md](../skills/quarter-planning/references/check-messages.md) | What each check message means and what to do |
-| [approval-stages.md](../skills/quarter-planning/references/approval-stages.md) | The approval stages at each level, and the rules section 7 enforces |
-| [framing.md](../skills/quarter-planning/references/framing.md) | The definition ladder, and what section 8 checks |
-| [epic-cards.md](../skills/quarter-planning/references/epic-cards.md) | Epic folder against epic card, what a card holds, and an outline for the folder |
-| [links.md](../skills/quarter-planning/references/links.md) | Links from plan documents to epic and story pages |
-| [feature-requests.md](../skills/quarter-planning/references/feature-requests.md) | The optional feature-request layer |
-| [work-item-folders.md](../skills/quarter-planning/references/work-item-folders.md) | Reading epics from `progress.yaml` files |
-| [optional-bindings.md](../skills/quarter-planning/references/optional-bindings.md) | What each optional key turns on |
-| [failure-modes.md](../skills/quarter-planning/references/failure-modes.md) | Mistakes that have happened, and why each matters |
+| [data-contract.md](references/data-contract.md) | Every binding, file and field the skill reads |
+| [budget-model.md](references/budget-model.md) | How the budget is derived, and what each register must hold |
+| [validation-report.md](references/validation-report.md) | What each section of the validation answers, what fails the run, and how `--apply` patches the file |
+| [check-messages.md](references/check-messages.md) | What each check message means and what to do |
+| [approval-stages.md](references/approval-stages.md) | The approval stages at each level, and the rules section 7 enforces |
+| [framing.md](references/framing.md) | The definition ladder, and what section 8 checks |
+| [epic-cards.md](references/epic-cards.md) | Epic folder against epic card, what a card holds, and an outline for the folder |
+| [links.md](references/links.md) | Links from plan documents to epic and story pages |
+| [feature-requests.md](references/feature-requests.md) | The optional feature-request layer |
+| [work-item-folders.md](references/work-item-folders.md) | Reading epics from `progress.yaml` files |
+| [optional-bindings.md](references/optional-bindings.md) | What each optional key turns on |
+| [failure-modes.md](references/failure-modes.md) | Mistakes that have happened, and why each matters |
 
 ## What it does not do
 

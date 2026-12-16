@@ -12,8 +12,8 @@
     {
       "name": "quarter-planning",
       "path": "skills/quarter-planning",
-      "version": "3.7.1",
-      "purl": "pkg:generic/dermot-obrien/delivery-planning/quarter-planning@3.7.1",
+      "version": "3.8.0",
+      "purl": "pkg:generic/dermot-obrien/delivery-planning/quarter-planning@3.8.0",
       "requires": [],
       "check": {
         "command": [
@@ -21,7 +21,7 @@
           "bin/check.py"
         ],
         "runtime": "python",
-        "description": "Python 3.11+, PyYAML, and [suite.quarter-planning] declaring the six required paths, each resolving"
+        "description": "Python 3.11+, PyYAML, and either an AAW workspace (.aaw-config.yaml / change/work-items/) or [suite.quarter-planning] bindings"
       }
     },
     {
@@ -76,7 +76,7 @@
     }
   ],
   "ontology": {
-    "id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.1.0",
+    "id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.2.0",
     "path": "ontology/delivery.schema.json",
     "extends": [
       {
@@ -86,6 +86,7 @@
     ]
   },
   "adapters": {
+    "agent-plugin": "plugin.json",
     "claude-plugin": ".claude-plugin/marketplace.json"
   }
 }

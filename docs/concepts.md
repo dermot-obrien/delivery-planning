@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+﻿<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
 # Concepts
 
@@ -24,7 +24,7 @@ Every figure is derived from the planning model and the registers. Nothing that 
 - Data is the assumptions: working days, the usable fraction of a day, person-days per point, expected absence. These change every quarter and need their reasoning recorded, so they are rows in the planning basis register, each with a `basis` column, not settings.
 - Arithmetic is the same everywhere and lives in one module, `src/capacity.py`.
 
-The test for which is which: if someone should have to justify it, it is data. See [budget-model.md](../skills/quarter-planning/references/budget-model.md).
+The test for which is which: if someone should have to justify it, it is data. See [budget-model.md](references/budget-model.md).
 
 ## 5. Three registers set the quarter's capacity
 
@@ -79,31 +79,31 @@ The epic is the only place the two stages meet. Planned above budget is a scopin
 | 9 Close | Once recorded | A `stage_reached` the ladder does not name |
 | 10 Feature requests | With `requests` bound | An unknown epic or product, a bad status or WSJF score |
 
-Warnings never fail the run. See [validation-report.md](../skills/quarter-planning/references/validation-report.md) and [Troubleshooting](troubleshooting.md).
+Warnings never fail the run. See [validation-report.md](references/validation-report.md) and [Troubleshooting](troubleshooting.md).
 
 ## 12. Approval stages
 
-A plan is approved in stages, `draft`, `sized`, `validated` and `approved` by default, each recorded in an `approval` field on the record it approves: the WorkPlan for the budget and resourcing, the epic, and each product. The last stage is commitment. An epic may not be further on than its least advanced product, may not be approved before the WorkPlan is, and may not pass `draft` with no product. See [approval-stages.md](../skills/quarter-planning/references/approval-stages.md).
+A plan is approved in stages, `draft`, `sized`, `validated` and `approved` by default, each recorded in an `approval` field on the record it approves: the WorkPlan for the budget and resourcing, the epic, and each product. The last stage is commitment. An epic may not be further on than its least advanced product, may not be approved before the WorkPlan is, and may not pass `draft` with no product. See [approval-stages.md](references/approval-stages.md).
 
 ## 13. The definition ladder and framing (optional)
 
-Progress is measured as movement up a definition ladder: stages, least defined first, each named by the artefact that proves it. Bind a ladder and each epic's `flows` (with `stage_from` and `stage_to`) are checked against it, and the register's `stage` column says which stage each product type evidences. The skill ships no ladder. See [framing.md](../skills/quarter-planning/references/framing.md).
+Progress is measured as movement up a definition ladder: stages, least defined first, each named by the artefact that proves it. Bind a ladder and each epic's `flows` (with `stage_from` and `stage_to`) are checked against it, and the register's `stage` column says which stage each product type evidences. The skill ships no ladder. See [framing.md](references/framing.md).
 
 ## 14. Epic folder and epic card (optional)
 
-An epic has a hand-written folder under `epicsDir`, which lives across quarters and holds the argument: framing, scope decisions, dependencies, discovery. It also has a generated card under `cardsDir`, one per quarter, which holds every figure and nothing else. If a script can compute it, it goes on the card; if somebody argued it, it goes in the folder. See [epic-cards.md](../skills/quarter-planning/references/epic-cards.md).
+An epic has a hand-written folder under `epicsDir`, which lives across quarters and holds the argument: framing, scope decisions, dependencies, discovery. It also has a generated card under `cardsDir`, one per quarter, which holds every figure and nothing else. If a script can compute it, it goes on the card; if somebody argued it, it goes in the folder. See [epic-cards.md](references/epic-cards.md).
 
 ## 15. Links to published pages (optional)
 
-Each epic and story records `site_route`, where its page is published. The workspace binds `siteUrl`, and `--links` points every Markdown reference-link definition in the quarter's documents whose label is an epic or story id at that page. See [links.md](../skills/quarter-planning/references/links.md).
+Each epic and story records `site_route`, where its page is published. The workspace binds `siteUrl`, and `--links` points every Markdown reference-link definition in the quarter's documents whose label is an epic or story id at that page. See [links.md](references/links.md).
 
 ## 16. Epics from work-item folders (optional)
 
-A workspace that keeps one folder per work item, each with a `progress.yaml`, binds `workItemsDir`. Every `progress.yaml` with `work_item_level: epic` and the quarter's label as `planning_period` is read as an epic beside `work_item.yaml`, which wins on a clash. See [work-item-folders.md](../skills/quarter-planning/references/work-item-folders.md).
+A workspace that keeps one folder per work item, each with a `progress.yaml`, binds `workItemsDir`. Every `progress.yaml` with `work_item_level: epic` and the quarter's label as `planning_period` is read as an epic beside `work_item.yaml`, which wins on a clash. See [work-item-folders.md](references/work-item-folders.md).
 
 ## 17. Feature requests (optional)
 
-Consumers use products that platform teams offer. When a product cannot yet meet a need, a feature request is raised against it and ranked by WSJF. An epic takes the request on (the register's `epic` column), and the epic's stories cite it in `request_ids`. The request adds no points; the epic's products carry the size. See [feature-requests.md](../skills/quarter-planning/references/feature-requests.md).
+Consumers use products that platform teams offer. When a product cannot yet meet a need, a feature request is raised against it and ranked by WSJF. An epic takes the request on (the register's `epic` column), and the epic's stories cite it in `request_ids`. The request adds no points; the epic's products carry the size. See [feature-requests.md](references/feature-requests.md).
 
 ## 18. Closing the quarter
 
@@ -111,4 +111,4 @@ At the end, record `stage_reached` on each flow and `actual_points` on each prod
 
 ## 19. The delivery ontology
 
-The same shapes are published as a JSON Schema module, `ontology/delivery.schema.json`, which builds on the work layer of [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work). An `Epic` is a work item at `work_item_level: epic` with the planning fields, a `Story` is an activity with `site_route` and `request_ids`, and the registers each have a row type. Use it to validate a workspace's files with your own tooling; the skill itself does not need it. [The data contract](../skills/quarter-planning/references/data-contract.md) describes the same shapes in prose.
+The same shapes are published as a JSON Schema module, `ontology/delivery.schema.json`, which builds on the work layer of [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work). An `Epic` is a work item at `work_item_level: epic` with the planning fields, a `Story` is an activity with `site_route` and `request_ids`, and the registers each have a row type. Use it to validate a workspace's files with your own tooling; the skill itself does not need it. [The data contract](references/data-contract.md) describes the same shapes in prose.

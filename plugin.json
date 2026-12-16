@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "delivery-planning",
+  "version": "3.8.0",
+  "description": "Delivery planning Agent Skills and delivery ontology: fluid quarterly capacity planning on AI-Assisted Work, stage grids, ontology reader and knowledge graph.",
+  "author": {
+    "name": "Dermot O'Brien"
+  },
+  "license": "CC-BY-4.0 AND Apache-2.0",
+  "homepage": "https://github.com/dermot-obrien/delivery-planning",
+  "repository": "https://github.com/dermot-obrien/delivery-planning"
+}

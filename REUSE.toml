@@ -35,6 +35,7 @@ path = [
   "skills/**/bin/**",
   "skills/**/src/**",
   "skills/**/tests/**",
+  "tests/**",
   "skills/**/scripts/**",
   "skills/**/app/**",
   "skills/**/assets/viewer.html",
@@ -50,6 +51,7 @@ path = [
   ".github/workflows/**",
   ".claude-plugin/**",
   "bundle.json",
+  "plugin.json",
   "ontology/**",
 ]
 precedence = "override"

@@ -48,11 +48,39 @@ except ImportError:
     problems.append("PyYAML is not installed for this Python. Run: python -m pip install pyyaml")
 
 file = b.find_bindings(os.getcwd())
+aaw_ws = (os.path.isfile(os.path.join(os.getcwd(), ".aaw-config.yaml"))
+          or os.path.isdir(os.path.join(os.getcwd(), "change", "work-items")))
+if not file and aaw_ws:
+    import sanity as s  # noqa: E402
+    cfg = s.load_aaw_config(os.getcwd())
+    if not os.path.isdir(cfg["work_items_dir"]):
+        warnings.append(f"work_items_path {cfg['work_items_dir']} does not exist yet.")
+    if cfg["register_path"] and not os.path.isfile(cfg["register_path"]):
+        problems.append(f".aaw-config.yaml deliverables_register {cfg['register_path']} does not exist.")
+    cap_file = s.find_capacity_file(cfg, os.getcwd(), quarter=None)
+    if cap_file:
+        with open(cap_file, encoding="utf-8") as fh:
+            doc = yaml.safe_load(fh) or {}
+        sv = int(doc.get("schema_version") or 1)
+        if sv < s.CURRENT_CAPACITY_SCHEMA:
+            warnings.append(f"{os.path.relpath(cap_file, os.getcwd())}: schema_version {sv} "
+                            f"(< {s.CURRENT_CAPACITY_SCHEMA}); read references/migrate.md to upgrade.")
+    else:
+        warnings.append("no capacity.yaml found yet; quarter.py --sanity will list deliverables without capacity totals.")
+    for w in warnings:
+        print(f"warning: {w}")
+    for p in problems:
+        print(p)
+    if not problems:
+        print("quarter-planning: ok (AAW mode)")
+    sys.exit(1 if problems else 0)
+
 if not file:
     problems.append(
-        f"no .agents/skill-bindings.toml at or above {os.getcwd()}. Create it with a "
-        f"[suite.quarter-planning] section declaring {', '.join(b.PATH_KEYS)}; see "
-        f"references/data-contract.md.")
+        f"no .agents/skill-bindings.toml (and no .aaw-config.yaml or change/work-items/) at or above {os.getcwd()}. "
+        f"For AAW mode, run in a workspace with change/work-items/ or .aaw-config.yaml; "
+        f"for register mode, create .agents/skill-bindings.toml with [suite.quarter-planning] "
+        f"declaring {', '.join(b.PATH_KEYS)}. See references/data-contract.md.")
 else:
     try:
         with open(file, "rb") as fh:

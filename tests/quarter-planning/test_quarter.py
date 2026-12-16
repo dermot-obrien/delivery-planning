@@ -17,7 +17,8 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = os.path.dirname(HERE)
+REPO = os.path.dirname(os.path.dirname(HERE))
+SKILL = os.path.join(REPO, 'skills', 'quarter-planning')
 QUARTER = os.path.join(SKILL, 'bin', 'quarter.py')
 FIXTURE = os.path.join(HERE, 'fixture')
 sys.path.insert(0, os.path.join(SKILL, 'src'))
