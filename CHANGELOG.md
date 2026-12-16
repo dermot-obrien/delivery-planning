@@ -6,6 +6,15 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## register-sync [0.1.0] - Unreleased
+
+Three-way YAML-master <-> CSV register synchronisation for Excel editing.
+
+### Added
+- `skills/register-sync/`: new standalone skill (`bin/sync.py`, `bin/check.py`, `src/engine.py`) keeping YAML as the canonical master while projecting Excel-friendly CSVs (`deliverables.csv`, `capacity.csv`, or custom YAML list registers declared in `.register-sync.yaml`).
+- Three-way diffing via `.sync-state.json` (`export`, `status`, `sync` dry-run and `--apply`, `--prefer yaml|csv`, `--allow-delete`, `--bom` for Windows Excel UTF-8), validating enums, numbers, booleans and keys before patching only changed fields back into YAML and preserving untouched nested fields (`activities`, `tasks`, `blockers`, top-level config).
+- `tests/register-sync/test_sync.py` and `docs/register-sync.md`.
+
 ## quarter-planning [3.8.0] - Unreleased
 
 Fluid, AAW-native capacity sanity checks, evergreen migration and minimal installed context.

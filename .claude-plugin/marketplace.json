@@ -112,6 +112,33 @@
           "version": "^0.1.0"
         }
       ]
+    },
+    {
+      "name": "register-sync",
+      "source": "./",
+      "strict": false,
+      "description": "Keep YAML registers as the canonical master while editing Excel-friendly CSV projections bidirectionally with three-way drift checks, validation and nested-field preservation.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Dermot O'Brien",
+        "url": "https://github.com/dermot-obrien"
+      },
+      "homepage": "https://github.com/dermot-obrien/delivery-planning",
+      "repository": "https://github.com/dermot-obrien/delivery-planning",
+      "license": "CC-BY-4.0 AND Apache-2.0",
+      "keywords": [
+        "planning",
+        "registers",
+        "yaml",
+        "csv",
+        "excel",
+        "sync",
+        "agent-skill"
+      ],
+      "category": "productivity",
+      "skills": [
+        "./skills/register-sync"
+      ]
     }
   ]
 }

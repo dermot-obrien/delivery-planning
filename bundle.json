@@ -73,6 +73,21 @@
         "runtime": "node",
         "description": "[suite.knowledge-graph] binds a graph map, and it builds without warnings: every source is readable and every mapped class is in the bound ontology"
       }
+    },
+    {
+      "name": "register-sync",
+      "path": "skills/register-sync",
+      "version": "0.1.0",
+      "purl": "pkg:generic/dermot-obrien/delivery-planning/register-sync@0.1.0",
+      "requires": [],
+      "check": {
+        "command": [
+          "python",
+          "bin/check.py"
+        ],
+        "runtime": "python",
+        "description": "Python 3.11+, PyYAML, and valid .register-sync.yaml (or zero-config AAW / capacity.yaml auto-detection)"
+      }
     }
   ],
   "ontology": {
