@@ -71,13 +71,14 @@ The repository is also a Claude Code plugin marketplace, with one plugin per ski
 
 ### After installing
 
-The skill reads the workspace's planning model and registers wherever `[suite.quarter-planning]` in the workspace's `.agents/skill-bindings.toml` says they are; nothing has a default path. [Configuration](docs/configuration.md) covers every key, and [`references/data-contract.md`](skills/quarter-planning/references/data-contract.md) every file and field. A work-management framework is optional: a workspace that keeps its epics in one file, written by hand or generated from a tracker, meets the contract in full. Then, from the workspace root:
+In an AI-Assisted Work repository (`.aaw-config.yaml` or `change/work-items/`), `quarter-planning` (`--sanity`) and `register-sync` work immediately with zero extra bindings, reading `WI-*/progress.yaml`, optional `deliverables.yaml` (`DeliverablesBacklog`) and optional `capacity.yaml` (`QuarterCapacity`). For formal top-down register mode, bind paths under `[suite.quarter-planning]` in `.agents/skill-bindings.toml` ([Configuration](docs/configuration.md)). Then, from the workspace root:
 
 ```bash
 python .agents/skills/quarter-planning/bin/check.py
+python .agents/skills/register-sync/bin/check.py
 ```
 
-prints `quarter-planning: ok` when the binding is complete.
+prints `quarter-planning: ok (AAW mode)` (or `quarter-planning: ok` in register mode) and `register-sync: ok (...)`.
 
 ## Quick start
 

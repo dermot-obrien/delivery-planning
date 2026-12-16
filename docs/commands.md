@@ -101,13 +101,25 @@ Run from the workspace root. `--map` and `--out` default to `map` and `out` in `
 
 A class view with no records exits 1 and writes nothing. Exit 2 is a usage error, an unknown view or a missing map.
 
+## `register-sync`
+
+Run from the workspace root (`<skill>` is `skills/register-sync` or `.agents/skills/register-sync`). Auto-detects `deliverables.yaml` / `WI-*/progress.yaml` and `capacity.yaml`, or reads `.register-sync.yaml`.
+
+| Command | What it does |
+|---|---|
+| `python <skill>/bin/sync.py export [--register name] [--bom] [--force]` | Projects YAML master to CSV and records `.sync-state.json` baseline |
+| `python <skill>/bin/sync.py status [--register name] [--json]` | Read-only 3-way drift check in both directions (exits `0` in sync, `1` drift, `2` conflicts/errors) |
+| `python <skill>/bin/sync.py sync [--apply] [--prefer yaml\|csv] [--allow-delete] [--bom]` | Dry-run preview (default) or safe bidirectional sync (`--apply`), preserving untouched nested YAML fields |
+| `python <skill>/bin/check.py` | Post-install check for Python 3.11+, PyYAML and valid `.register-sync.yaml` |
+
 ## Repository scripts
 
 For contributors, run from the repository root. CI runs all of them.
 
 | Command | What it does |
 |---|---|
-| `python -m unittest discover -s skills/quarter-planning/tests` | The skill's tests: each copies [`tests/fixture/`](../tests/quarter-planning/fixture), changes one thing and runs the scripts |
+| `python -m unittest discover -s tests/quarter-planning` | The `quarter-planning` tests: fluid AAW sanity checks plus full register-mode fixture tests under [`tests/quarter-planning/fixture/`](../tests/quarter-planning/fixture) |
+| `python -m unittest discover -s tests/register-sync` | The `register-sync` three-way YAML <-> CSV tests |
 | `node scripts/validate-skills.mjs [skillsRoot]` | Checks every `<skillsRoot>/<name>/SKILL.md` against the Agent Skills specification, and that relative links resolve. `skillsRoot` defaults to `./skills`. It has no `--help`: any argument is read as the folder |
 | `node scripts/validate-bundle.mjs [bundleDir ...]` | Validates `bundle.json` against the bundle schema and the skills it names |
 | `node scripts/validate-bundle.mjs --instance <file.json> --schema <$id or file>[#pointer]` | Validates one JSON file against a schema, or one definition in it |

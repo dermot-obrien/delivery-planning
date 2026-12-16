@@ -6,6 +6,7 @@
 |---|---|
 | [Quick start](quick-start.md) | Go from nothing to a validated quarter plan in about ten minutes |
 | [quarter-planning](quarter-planning.md) | See what the skill does, what it needs, and which reference covers what |
+| [register-sync](register-sync.md) | Sync YAML registers (`deliverables.yaml`, `WI-*/progress.yaml`, `capacity.yaml`) bidirectionally with Excel-friendly CSVs |
 | [Concepts](concepts.md) | Understand the budget ladder, the two stages, the checks and the optional layers |
 | [Configuration](configuration.md) | Bind a workspace: every key, with type, default, precedence and an example |
 | [Commands](commands.md) | Look up a script, flag or exit code |
