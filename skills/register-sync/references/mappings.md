@@ -52,7 +52,7 @@ registers:
 
 ## Excel compatibility rules
 
-- Use `--bom` on `export` or `sync --apply` if contributors double-click CSVs in Windows Excel so UTF-8 symbols (such as `£` or accented names) display cleanly. Reading always accepts both plain UTF-8 and UTF-8 BOM (`utf-8-sig`).
+- Use `--bom` on `export` or `sync --apply` if contributors double-click CSVs in Windows Excel so UTF-8 symbols (such as currency symbols or accented names) display cleanly. Reading always accepts both plain UTF-8 and UTF-8 BOM (`utf-8-sig`).
 - Trailing blank rows, stray whitespace, Excel booleans (`TRUE` / `FALSE`) and `.0` floats (`10.0` -> `10`) are normalised automatically.
 - Semicolons (`; `) separate list items in CSV cells (`depends_on`, `tags`); commas are accepted on import when no semicolon is present.
 - Invalid enums, non-numeric values in numeric columns, duplicate keys or unknown `work_item_id` values abort the sync before any YAML file is touched.
