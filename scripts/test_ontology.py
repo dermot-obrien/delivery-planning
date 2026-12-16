@@ -25,7 +25,7 @@ import tempfile
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIXTURE = os.path.join(ROOT, "skills", "quarter-planning", "tests", "fixture")
+FIXTURE = os.path.join(ROOT, "tests", "quarter-planning", "fixture")
 VALIDATOR = os.path.join(ROOT, "scripts", "validate-bundle.mjs")
 MODULE = "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology"
 
@@ -139,6 +139,20 @@ def main():
         check("a flow with neither stage names is refused", {"flow": "Intake"}, "Flow", False, tmp)
         check("a step matches IncrementStep",
               {"increment": "CI-2027-Q1-LN1", "stage": "R2", "deliverable_ids": ["WI-002-D1"]}, "IncrementStep", True, tmp)
+        check("a lightweight capacity.yaml matches QuarterCapacity",
+              {"schema_version": 2, "quarter": "Q2-FY27", "working_days": 60, "usable_fraction": 0.7,
+               "person_days_per_point": 1.0, "ad_hoc_reserve_pct": 15,
+               "team": [{"id": "alex", "name": "Alex", "allocation_pct": 100, "leave_days": 5}]},
+              "QuarterCapacity", True, tmp)
+        check("a context-scoped deliverables.yaml matches DeliverablesBacklog",
+              {"schema_version": 1, "context": "platform-team",
+               "deliverables": [
+                   {"id": "D058", "name": "Service token policy", "epic_id": "WI-002",
+                    "planning_period": "Q2-FY27", "points": 5, "state": "drafted", "approval": "approved"},
+                   {"id": "D059", "name": "Unscheduled backlog item", "epic_id": None,
+                    "planning_period": None, "points": 8, "state": "planned", "approval": "draft"}
+               ]},
+              "DeliverablesBacklog", True, tmp)
 
     print(f"\n{failures} failure(s)." if failures else "\ndelivery.schema.json: all cases pass.")
     return 1 if failures else 0

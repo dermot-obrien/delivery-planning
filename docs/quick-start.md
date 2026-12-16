@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+﻿<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
 # Quick start
 
@@ -45,7 +45,7 @@ You should now have `my-plan/.agents/skills/quarter-planning/SKILL.md`. Stay in 
 
 ## 3. Write the example inputs
 
-A quarter is planned from six inputs. This example is as small as they come: one twelve-week quarter, two people, two epics and two product types. [Concepts](concepts.md) explains each file; [the data contract](../skills/quarter-planning/references/data-contract.md) lists every column and field.
+A quarter is planned from six inputs. This example is as small as they come: one twelve-week quarter, two people, two epics and two product types. [Concepts](concepts.md) explains each file; [the data contract](references/data-contract.md) lists every column and field.
 
 bash:
 

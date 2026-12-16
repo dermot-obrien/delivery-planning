@@ -86,6 +86,7 @@ from framing import close_section, framing_section, has_close, register_rules  #
 import feature_requests as req_mod  # noqa: E402
 from planmodel import load_items, load_ladder, load_plan, load_register, work_item_path  # noqa: E402
 from report import deduct, signed, table  # noqa: E402
+from sanity import run_sanity  # noqa: E402
 
 errors = []
 warnings = []
@@ -404,10 +405,20 @@ def main():
         description="Validate a quarter's sizing model top down, from the calendar to the "
                     'products. With no action flag it prints the ten-section validation.',
         epilog='Documentation: https://github.com/dermot-obrien/delivery-planning/tree/main/docs')
-    ap.add_argument('--quarter', required=True,
-                    help='quarter slug, e.g. fy30-q1; the form is set by slugPattern')
+    ap.add_argument('--quarter', required=False, default=None,
+                    help='quarter label or slug (e.g. Q2-FY27 in AAW mode, fy30-q1 in register mode)')
+    ap.add_argument('--sanity', action='store_true',
+                    help='run the fluid AAW-native deliverables-vs-capacity sanity check')
+    ap.add_argument('--capacity', default=None,
+                    help='with --sanity, path to inputs-only capacity.yaml')
+    ap.add_argument('--strict', action='store_true',
+                    help='with --sanity, exit 1 if committed deliverables exceed net capacity or are unsized')
+    ap.add_argument('--json', action='store_true',
+                    help='with --sanity, output structured JSON')
+    ap.add_argument('--include-done', action='store_true',
+                    help='with --sanity, include accepted deliverables and done/abandoned items')
     ap.add_argument('--workspace', default=None,
-                    help='where to start looking for .agents/skill-bindings.toml')
+                    help='where to start looking for .aaw-config.yaml or .agents/skill-bindings.toml')
     ap.add_argument('--where', action='store_true',
                     help='print the resolved inputs and stop, without reading any of them')
     ap.add_argument('--budget', action='store_true',
@@ -425,14 +436,28 @@ def main():
                     help='print each product\'s feature requests ranked by WSJF, with their '
                          'epic and stories, and stop. Needs the requests binding')
     args = ap.parse_args()
+    ws = os.path.abspath(args.workspace or os.getcwd())
+    if args.sanity:
+        return run_sanity(
+            ws, quarter=args.quarter, capacity_path=args.capacity,
+            strict=args.strict, as_json=args.json, include_done=args.include_done,
+        )
     if args.check and not (args.cards or args.links):
         ap.error('--check applies to --cards or --links')
     if args.cards and args.links:
         ap.error('run --cards and --links separately')
-    bind = Bindings(args.quarter, start=args.workspace or os.getcwd())
+    bind = Bindings(args.quarter or '{quarter}', start=ws)
     if args.where:
         print(bind.describe())
         return 0
+    if not bind.file and (os.path.isfile(os.path.join(ws, '.aaw-config.yaml'))
+                          or os.path.isdir(os.path.join(ws, 'change', 'work-items'))):
+        return run_sanity(
+            ws, quarter=args.quarter, capacity_path=args.capacity,
+            strict=args.strict, as_json=args.json, include_done=args.include_done,
+        )
+    if not args.quarter:
+        ap.error('--quarter is required in register mode (or pass --sanity for AAW mode)')
     undeclared = bind.undeclared()
     if undeclared:
         sys.stderr.write(

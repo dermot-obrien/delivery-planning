@@ -28,9 +28,9 @@ config = "../planning/{quarter}/stage-grid.json"
 # no records of their own in this fixture, so they read the knowledge-graph example's.
 [suite.ontology]
 modules = [
-  "../../../../knowledge-graph/examples/workspace/ontology/work.schema.json",
-  "../../../../knowledge-graph/examples/workspace/ontology/delivery.schema.json",
+  "../../../../skills/knowledge-graph/examples/workspace/ontology/work.schema.json",
+  "../../../../skills/knowledge-graph/examples/workspace/ontology/delivery.schema.json",
 ]
 
 [suite.knowledge-graph]
-map = "../../../../knowledge-graph/examples/workspace/graph-map.json"
+map = "../../../../skills/knowledge-graph/examples/workspace/graph-map.json"

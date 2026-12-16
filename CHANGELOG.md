@@ -6,6 +6,30 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## register-sync [0.1.0] - 2026-12-16
+
+Three-way YAML-master <-> CSV register synchronisation for Excel editing.
+
+### Added
+- `skills/register-sync/`: new standalone skill (`bin/sync.py`, `bin/check.py`, `src/engine.py`) keeping YAML as the canonical master while projecting Excel-friendly CSVs (`deliverables.yaml` backlog, embedded `WI-*/progress.yaml` deliverables, `capacity.yaml`, or custom YAML list registers declared in `.register-sync.yaml`).
+- Three-way diffing via `.sync-state.json` (`export`, `status`, `sync` dry-run and `--apply`, `--prefer yaml|csv`, `--allow-delete`, `--bom` for Windows Excel UTF-8), validating enums, numbers, booleans and keys before patching only changed fields back into YAML and preserving untouched nested fields (`activities`, `tasks`, `blockers`, top-level config).
+- `tests/register-sync/test_sync.py` and `docs/register-sync.md`.
+
+## quarter-planning [3.8.0] - 2026-12-16
+
+Fluid, AAW-native capacity sanity checks, context-scoped deliverables backlog, evergreen migration and minimal installed context.
+
+### Added
+- `quarter.py --sanity` (and automatic AAW-native mode when no `.agents/skill-bindings.toml` is present): reads `WI-*/progress.yaml` directly via `.aaw-config.yaml` (or defaults) plus optional context-scoped `deliverables.yaml` (`DeliverablesBacklog` in `delivery-ontology@1.3.0`), sizes deliverables from inline `points` or optional `deliverables_register`, accounts for `ongoing: true` epics and ad hoc/cross-epic items, and compares committed (`approval: approved`) and proposed deliverables against a single inputs-only `capacity.yaml` (`schema_version: 2`, `QuarterCapacity`) with zero derived totals required. Advisory by default; pass `--strict` to fail when committed deliverables exceed net capacity or are unsized.
+- Evergreen on-demand migration guide (`skills/quarter-planning/references/migrate.md`) and version gate in `SKILL.md` for upgrading older `capacity.yaml` or legacy 3-CSV / `work_item.yaml` setups cleanly without breaking existing workspaces.
+- Root `plugin.json` (Agent Plugins 1.0) wired under `adapters.agent-plugin` in `bundle.json` and validated by `scripts/validate-bundle.mjs`.
+- `tests/quarter-planning/test_sanity.py` covering fluid AAW mode, `--strict`, optional register sizing, and `check.py` AAW-mode auto-detection.
+
+### Changed
+- `bin/check.py` accepts AAW workspaces (`.aaw-config.yaml` or `change/work-items/`) with no `.agents/skill-bindings.toml` and warns on `capacity.yaml` below `schema_version: 2`.
+- Minimised installed `skills/quarter-planning/` footprint: trimmed `SKILL.md` from 20.6 KB (~5,150 tokens) to ~3.4 KB (~850 tokens), consolidated 12 references into 5 focused on-demand files (full docs archived in `docs/references/`), and moved `tests/` to `tests/quarter-planning/`.
+- Synced `scripts/vendor/work.schema.json` to `work-ontology@1.1.0` and updated `scripts/validate-skills.mjs` and `scripts/validate-bundle.mjs` from AI-Assisted Work.
+
 ## knowledge-graph [0.2.0], ontology [0.1.1], stage-grid [0.1.1] - 2026-10-18
 
 Class views: the records of chosen ontology classes and the links between them.

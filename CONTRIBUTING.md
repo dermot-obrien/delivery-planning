@@ -22,7 +22,7 @@ Run, from the repository root:
 ```bash
 node scripts/validate-skills.mjs skills
 skills-ref validate skills/quarter-planning
-python -m unittest discover -s skills/quarter-planning/tests
+python -m unittest discover -s tests/quarter-planning
 ```
 
 Keep the skills generic. They are used by many organisations, so nothing in them may name or imply one: no organisation names, internal hosts, identifiers or brand palettes in code, tests or examples. An organisation's own registers, calendar, people and plans belong in its own repository, bound through its own `.agents/skill-bindings.toml`.

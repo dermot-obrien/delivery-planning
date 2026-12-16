@@ -1,8 +1,8 @@
-<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+﻿<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
 # Configuration reference
 
-Everything `quarter-planning` can be told about a workspace. The skill declares these keys in [`skills/quarter-planning/inputs.toml`](../skills/quarter-planning/inputs.toml); this page adds the type, default, precedence and an example for each. The shape of the files the keys point at is in [the data contract](../skills/quarter-planning/references/data-contract.md).
+Everything `quarter-planning` can be told about a workspace. The skill declares these keys in [`skills/quarter-planning/inputs.toml`](../skills/quarter-planning/inputs.toml); this page adds the type, default, precedence and an example for each. The shape of the files the keys point at is in [the data contract](references/data-contract.md).
 
 Assumptions such as working days, the usable fraction of a day and expected absence are not configuration. They are rows in the planning basis register, each with its reasoning, so they are reviewed like a plan rather than edited like a setting. See [Concepts](concepts.md#4-configuration-data-and-arithmetic-are-kept-apart).
 
@@ -21,7 +21,7 @@ Assumptions such as working days, the usable fraction of a day and expected abse
 
 Precedence, for every key: a value declared in `[suite.quarter-planning]` wins; otherwise the default below applies; a required key has no default, and a run stops and names it. There are no environment variables or command-line flags for these keys. `--workspace` only changes where the search for the file starts.
 
-A complete example, from [`tests/fixture/`](../skills/quarter-planning/tests/fixture/.agents/skill-bindings.toml):
+A complete example, from [`tests/fixture/`](../tests/quarter-planning/fixture/.agents/skill-bindings.toml):
 
 ```toml
 [suite.quarter-planning]
@@ -108,7 +108,7 @@ Write the table as `[suite.quarter-planning.commands]` or inline as `commands = 
 
 ## Model record fields
 
-The fields the skill reads on epics, products, stories and the WorkPlan are data, not configuration; they are listed in [the data contract](../skills/quarter-planning/references/data-contract.md). The ones that switch behaviour on:
+The fields the skill reads on epics, products, stories and the WorkPlan are data, not configuration; they are listed in [the data contract](references/data-contract.md). The ones that switch behaviour on:
 
 | Field | On | Effect |
 |---|---|---|

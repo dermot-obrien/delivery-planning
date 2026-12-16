@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+﻿<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
 # Command reference
 
@@ -107,7 +107,7 @@ For contributors, run from the repository root. CI runs all of them.
 
 | Command | What it does |
 |---|---|
-| `python -m unittest discover -s skills/quarter-planning/tests` | The skill's tests: each copies [`tests/fixture/`](../skills/quarter-planning/tests/fixture), changes one thing and runs the scripts |
+| `python -m unittest discover -s skills/quarter-planning/tests` | The skill's tests: each copies [`tests/fixture/`](../tests/quarter-planning/fixture), changes one thing and runs the scripts |
 | `node scripts/validate-skills.mjs [skillsRoot]` | Checks every `<skillsRoot>/<name>/SKILL.md` against the Agent Skills specification, and that relative links resolve. `skillsRoot` defaults to `./skills`. It has no `--help`: any argument is read as the folder |
 | `node scripts/validate-bundle.mjs [bundleDir ...]` | Validates `bundle.json` against the bundle schema and the skills it names |
 | `node scripts/validate-bundle.mjs --instance <file.json> --schema <$id or file>[#pointer]` | Validates one JSON file against a schema, or one definition in it |

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+﻿<!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
 # Troubleshooting
 
@@ -150,7 +150,7 @@ When sections 1 to 4 fail, the report ends `Re-run with --apply to write the der
 
 ## Messages from a workspace's own checks
 
-Some messages in the skill's [check-messages.md](../skills/quarter-planning/references/check-messages.md) come from a workspace's own `commands.check`, not from these scripts, and are marked there. Their wording is the workspace's.
+Some messages in the skill's [check-messages.md](references/check-messages.md) come from a workspace's own `commands.check`, not from these scripts, and are marked there. Their wording is the workspace's.
 
 ## Contributors: CI
 
