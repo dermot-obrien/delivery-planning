@@ -6,6 +6,24 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## quarter-planning [3.8.1] - 2026-12-16
+
+### Changed
+
+- The data contract says an epic may span quarters: `planning_period` names the quarter its current slice is committed to, and the figures read are that slice's. No field or behaviour changes.
+
+## knowledge-graph [0.2.1] - 2026-12-16
+
+### Changed
+
+- The epic role, and the example workspace's epic, describe an epic that may span periods, each committing a sized slice.
+
+## ontology [0.1.2] - 2026-12-16
+
+### Changed
+
+- The example delivery module's epic may span periods, each committing a sized slice.
+
 ## register-sync [0.1.0] - 2026-12-16
 
 Three-way YAML-master <-> CSV register synchronisation for Excel editing.

@@ -9,6 +9,7 @@ Reads `.aaw-config.yaml` at the workspace root (all keys optional):
 
 ### `progress.yaml` fields read per epic
 
+- An epic may span quarters. `planning_period` names the quarter its current slice is committed to; the planner reads the epics whose `planning_period` is the quarter being planned, and the figures it reads (`budget_points`, `planned_points`, `flows`, the deliverables' sizes) are that slice's. An earlier slice is kept on its quarter's generated card.
 - Epic: `work_item_id`, `title`, `status`, `work_item_level`, `ongoing`, `planning_period`, `approval`, `related_work_item_ids`, `deliverables`, plus optional `budget_points`, `planned_points`, `lane`, `flows`, `home`, `site_route`.
 - Deliverable: `id`, `name`, `type` (optional register ID), `points` (inline size, optional), `owner`, `state`, `approval`, `actual_points`, `stage`.
 

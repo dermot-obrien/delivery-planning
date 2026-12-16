@@ -34,7 +34,7 @@ test('records become nodes with the role and class the map gives them', () => {
   assert.equal(node('EP-901').cls, 'delivery:Epic');
   assert.equal(node('EP-901-A1').cls, 'delivery:Story');
   assert.equal(node('INC-01').cls, 'delivery:CapabilityIncrement');
-  assert.equal(graph.meta.roles.epic.mapping.description, 'A work item sized and scheduled in one period.');
+  assert.equal(graph.meta.roles.epic.mapping.description, 'A work item that may span periods; each period commits a slice of it, sized and scheduled in that period.');
 });
 
 test('link fields, children and created values become edges', () => {

@@ -207,7 +207,7 @@
       ]
     },
     "Epic": {
-      "description": "An epic in a work-item folder's progress.yaml: a WorkItem whose work_item_level is epic, with the planning fields added. planning_period is the quarter's label.",
+      "description": "An epic in a work-item folder's progress.yaml: a WorkItem whose work_item_level is epic, with the planning fields added. planning_period is the label of the quarter its current slice is committed to; an epic may span quarters, one committed slice per quarter.",
       "allOf": [
         {
           "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItem"
