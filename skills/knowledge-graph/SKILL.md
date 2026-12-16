@@ -4,7 +4,7 @@ description: Build a clickable knowledge graph of a workspace's work and what it
 license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.0; see LICENSE and NOTICE. The bundled d3 is ISC; see assets/vendor/d3.LICENSE.
 compatibility: Node 18+. Uses the ontology skill from the same bundle when it is installed beside this one. Reading YAML records needs the yaml or js-yaml package in the workspace; CSV and JSON need nothing.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   homepage: https://github.com/dermot-obrien/delivery-planning
   x-skill-requires: "pkg:generic/dermot-obrien/delivery-planning/ontology ^0.1.0"
 ---

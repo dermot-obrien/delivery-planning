@@ -5,7 +5,7 @@
   "description": "A layer over the example work ontology that adds planning.",
   "$defs": {
     "Epic": {
-      "description": "A work item sized and scheduled in one period.",
+      "description": "A work item that may span periods; each period commits a slice of it, sized and scheduled in that period.",
       "allOf": [
         {"$ref": "pkg:generic/example/work/work-ontology#/$defs/WorkItem"},
         {"type": "object", "properties": {
