@@ -170,6 +170,44 @@ team:
         self.assertEqual(len(data["unsized"]), 0)
         self.assertAlmostEqual(data["totals"]["proposed_points"], 24.0)
 
+    def test_deliverables_backlog_yaml_merges_into_sanity_check(self):
+        self._write(
+            "change/deliverables.yaml",
+            """schema_version: 1
+context: platform-team
+deliverables:
+  - id: D058
+    name: Token rotation policy
+    epic_id: WI-001
+    planning_period: Q2-FY27
+    owner: alex
+    points: 6
+    state: drafted
+    approval: approved
+  - id: D059
+    name: Unassigned Q2 item
+    epic_id: null
+    planning_period: Q2-FY27
+    owner: sam
+    points: 4
+    state: planned
+    approval: draft
+  - id: D060
+    name: Future Q3 item
+    epic_id: null
+    planning_period: Q3-FY27
+    points: 9
+    state: planned
+    approval: draft
+""",
+        )
+        r = self._run("--sanity", "--quarter", "Q2-FY27", "--json")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        data = json.loads(r.stdout)
+        self.assertEqual(data["context"], "platform-team")
+        self.assertAlmostEqual(data["totals"]["committed_points"], 16.0)
+        self.assertAlmostEqual(data["totals"]["proposed_points"], 24.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,13 +6,10 @@ Read this reference when configuring custom YAML <-> CSV registers in `.register
 
 Without `.register-sync.yaml`, `sync.py` automatically discovers:
 
-1. `deliverables` (preset `aaw-deliverables`):
-   - Master YAML: every `WI-*/progress.yaml` under `work_items_path` (from `.aaw-config.yaml`, defaulting to `./change/work-items/`), skipping `archive/`.
-   - CSV projection: `change/registers/deliverables.csv`.
-   - Composite key: `work_item_id`, `deliverable_id`.
-   - Read-only context columns (exported for Excel filtering/sorting, refreshed from YAML on sync): `epic_title`, `planning_period`, `ongoing`.
-   - Editable columns: `name`, `type`, `owner`, `points`, `state`, `approval`, `approver`, `depends_on`.
-   - Validation: `state` in `planned | drafted | in_review | accepted`; `approval` in `draft | sized | validated | approved`; `points` numeric; `depends_on` semicolon-separated list (`WI-001-D1; WI-001-D2`).
+1. `deliverables` (preset `deliverables-backlog` when `deliverables.yaml` / `change/deliverables.yaml` / `deliverables_backlog` exists; otherwise preset `aaw-deliverables`):
+   - Backlog mode (`deliverables-backlog`): reads a context-scoped `deliverables.yaml` (`list_key: deliverables`, key `id` such as `D001`, `D058`), projecting editable columns `name`, `epic_id`, `planning_period`, `type`, `owner`, `points`, `state`, `approval`, `approver`, `depends_on` <-> `change/registers/deliverables.csv`. Reassigning `epic_id` or `planning_period` in Excel syncs cleanly back to `deliverables.yaml` without changing the deliverable ID.
+   - Embedded mode (`aaw-deliverables`): reads every `WI-*/progress.yaml` under `work_items_path` (skipping `archive/`), projecting composite key `work_item_id`, `deliverable_id`, read-only context columns `epic_title`, `planning_period`, `ongoing`, and editable columns `name`, `type`, `owner`, `points`, `state`, `approval`, `approver`, `depends_on` <-> `change/registers/deliverables.csv`.
+   - Validation: `state` in `planned | drafted | in_review | accepted`; `approval` in `draft | sized | validated | approved`; `points` numeric; `depends_on` semicolon-separated list (`D001; D012`).
 
 2. `capacity` (preset `capacity-team`):
    - Master YAML: `capacity.yaml` or `change/planning/capacity.yaml` (list key `team`).

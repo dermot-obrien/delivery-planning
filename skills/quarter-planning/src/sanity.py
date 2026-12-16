@@ -56,10 +56,19 @@ def load_aaw_config(ws):
         reg_id_col = reg_cfg.get("id_column") or "id"
         cols = reg_cfg.get("columns") or {}
         reg_pts_col = cols.get("points") or "base_story_points"
+    backlog_cfg = cfg.get("deliverables_backlog")
+    backlog_path = _expand(backlog_cfg.strip(), ws, tenant) if isinstance(backlog_cfg, str) and backlog_cfg.strip() else None
+    if not backlog_path:
+        for rel in (os.path.join("change", "deliverables.yaml"), "deliverables.yaml"):
+            cand = os.path.join(ws, rel)
+            if os.path.isfile(cand):
+                backlog_path = cand
+                break
     return {
         "config_file": cfg_path if os.path.isfile(cfg_path) else None,
         "work_items_dir": items_dir,
         "planning_dir": planning_dir,
+        "backlog_path": backlog_path,
         "register_path": reg_path,
         "register_id_col": reg_id_col,
         "register_points_col": reg_pts_col,
@@ -236,11 +245,93 @@ def scan_work_items(items_dir, quarter=None, include_done=False):
     return quarter_epics, ongoing_epics, ad_hoc_items, notes
 
 
+def load_deliverables_backlog(cfg):
+    """Read optional context-scoped deliverables.yaml backlog (delivery-ontology DeliverablesBacklog)."""
+    path = cfg.get("backlog_path")
+    if not path or not os.path.isfile(path):
+        return None
+    with io.open(path, encoding="utf-8") as fh:
+        doc = yaml.safe_load(fh) or {}
+    if not isinstance(doc, dict):
+        return None
+    return {
+        "path": path,
+        "context": doc.get("context"),
+        "schema_version": int(doc.get("schema_version") or 1),
+        "deliverables": [d for d in (doc.get("deliverables") or []) if isinstance(d, dict)],
+    }
+
+
+def merge_backlog_deliverables(backlog, quarter_epics, ongoing_epics, ad_hoc_items, quarter=None):
+    """Attach deliverables from deliverables.yaml to their epics and collect unassigned quarter items."""
+    if not backlog:
+        return
+    q_norm = quarter.strip().lower() if quarter else None
+    by_epic = {}
+    for group in (quarter_epics, ongoing_epics, ad_hoc_items):
+        for item in group:
+            by_epic[item["id"]] = item
+
+    unassigned = []
+    for d in backlog["deliverables"]:
+        did = str(d.get("id") or "").strip()
+        epic_id = str(d.get("epic_id") or "").strip() or None
+        d_period = d.get("planning_period")
+        dp_norm = str(d_period).strip().lower() if d_period else None
+
+        if q_norm:
+            if dp_norm is not None and dp_norm != q_norm:
+                continue
+            if dp_norm is None and epic_id and epic_id not in by_epic:
+                continue
+            if dp_norm is None and not epic_id:
+                continue
+
+        if epic_id and epic_id in by_epic:
+            target = by_epic[epic_id]
+            existing_ids = {str(x.get("id") or "").strip() for x in target["deliverables"]}
+            if did not in existing_ids:
+                target["deliverables"].append(d)
+        elif epic_id:
+            # Deliverable points at an epic not yet in the active scan (e.g. quarter-filtered backlog move).
+            rec = {
+                "id": epic_id,
+                "title": "(from deliverables.yaml)",
+                "status": "planning",
+                "level": "epic",
+                "ongoing": False,
+                "planning_period": d_period,
+                "approval": str(d.get("approval") or "draft"),
+                "related_work_item_ids": [],
+                "deliverables": [d],
+                "path": backlog["path"],
+            }
+            by_epic[epic_id] = rec
+            quarter_epics.append(rec)
+        else:
+            unassigned.append(d)
+
+    if unassigned:
+        quarter_epics.append({
+            "id": "BACKLOG",
+            "title": "Unassigned backlog deliverables",
+            "status": "planning",
+            "level": "epic",
+            "ongoing": False,
+            "planning_period": quarter,
+            "approval": "draft",
+            "related_work_item_ids": [],
+            "deliverables": unassigned,
+            "path": backlog["path"],
+        })
+
+
 def run_sanity(ws, quarter=None, capacity_path=None, strict=False, as_json=False,
                include_done=False):
     """Run the fluid deliverables-vs-capacity sanity check and print a supportive report."""
     cfg = load_aaw_config(ws)
     reg_points = load_optional_register(cfg)
+    backlog = load_deliverables_backlog(cfg)
     cap_file = find_capacity_file(cfg, ws, quarter, explicit=capacity_path)
     cap_summary = None
     notes = []
@@ -259,6 +350,7 @@ def run_sanity(ws, quarter=None, capacity_path=None, strict=False, as_json=False
         cfg["work_items_dir"], quarter=quarter, include_done=include_done
     )
     notes.extend(scan_notes)
+    merge_backlog_deliverables(backlog, quarter_epics, ongoing_epics, ad_hoc_items, quarter=quarter)
 
     committed_pts = 0.0
     proposed_pts = 0.0
@@ -357,6 +449,8 @@ def run_sanity(ws, quarter=None, capacity_path=None, strict=False, as_json=False
     result = {
         "quarter": quarter or "all",
         "work_items_dir": cfg["work_items_dir"],
+        "deliverables_backlog": backlog["path"] if backlog else None,
+        "context": backlog["context"] if backlog else None,
         "capacity_file": cap_file,
         "capacity": cap_summary,
         "totals": {

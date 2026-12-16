@@ -44,6 +44,19 @@ CAPACITY_TEAM_EDITABLE = (
     "notes",
 )
 
+BACKLOG_DELIVERABLE_EDITABLE = (
+    "name",
+    "epic_id",
+    "planning_period",
+    "type",
+    "owner",
+    "points",
+    "state",
+    "approval",
+    "approver",
+    "depends_on",
+)
+
 
 @dataclass
 class RegisterSpec:
@@ -93,6 +106,50 @@ def _load_aaw_work_items_dir(root: str) -> str | None:
             return wi_dir
     default_dir = os.path.join(root, "change", "work-items")
     return default_dir if os.path.isdir(default_dir) else None
+
+
+def _find_deliverables_backlog(root: str) -> str | None:
+    cfg_path = os.path.join(root, ".aaw-config.yaml")
+    if os.path.isfile(cfg_path):
+        with open(cfg_path, encoding="utf-8") as fh:
+            cfg = yaml.safe_load(fh) or {}
+        tenant = cfg.get("tenant")
+        bp = _expand(cfg.get("deliverables_backlog"), root, tenant)
+        if bp and os.path.isfile(bp):
+            return bp
+    for rel in (os.path.join("change", "deliverables.yaml"), "deliverables.yaml"):
+        p = os.path.join(root, rel)
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def _make_backlog_spec(
+    root: str,
+    name: str = "deliverables",
+    yaml_rel: str | None = None,
+    csv_rel: str = os.path.join("change", "registers", "deliverables.csv"),
+) -> RegisterSpec:
+    csv_path = csv_rel if os.path.isabs(csv_rel) else os.path.normpath(os.path.join(root, csv_rel))
+    if yaml_rel:
+        yaml_path = yaml_rel if os.path.isabs(yaml_rel) else os.path.normpath(os.path.join(root, yaml_rel))
+    else:
+        yaml_path = _find_deliverables_backlog(root) or os.path.join(root, "change", "deliverables.yaml")
+    return RegisterSpec(
+        name=name,
+        kind="yaml-list",
+        csv_path=csv_path,
+        yaml_path=yaml_path,
+        list_key="deliverables",
+        key_columns=("id",),
+        editable_columns=BACKLOG_DELIVERABLE_EDITABLE,
+        numeric_columns=("points",),
+        list_columns=("depends_on",),
+        enum_columns={
+            "state": DELIVERABLE_STATES,
+            "approval": APPROVAL_STAGES,
+        },
+    )
 
 
 def _find_capacity_yaml(root: str) -> str | None:
@@ -180,7 +237,16 @@ def load_config(root: str, config_path: str | None = None) -> tuple[list[Registe
                 raise ValueError(f"{cfg_file}: registers[{idx}] must be a mapping")
             preset = entry.get("preset")
             name = str(entry.get("name") or preset or f"register-{idx + 1}")
-            if preset == "aaw-deliverables":
+            if preset == "deliverables-backlog":
+                specs.append(
+                    _make_backlog_spec(
+                        root,
+                        name=name,
+                        yaml_rel=entry.get("yaml"),
+                        csv_rel=entry.get("csv", os.path.join("change", "registers", f"{name}.csv")),
+                    )
+                )
+            elif preset == "aaw-deliverables":
                 wi_dir = entry.get("work_items_path")
                 if wi_dir and not os.path.isabs(wi_dir):
                     wi_dir = os.path.normpath(os.path.join(root, wi_dir))
@@ -235,9 +301,13 @@ def load_config(root: str, config_path: str | None = None) -> tuple[list[Registe
 
     # Zero-config auto-detection for AAW and delivery-planning workspaces.
     specs = []
-    wi_dir = _load_aaw_work_items_dir(root)
-    if wi_dir:
-        specs.append(_make_deliverables_spec(root, work_items_dir=wi_dir))
+    backlog_yaml = _find_deliverables_backlog(root)
+    if backlog_yaml:
+        specs.append(_make_backlog_spec(root, yaml_rel=backlog_yaml))
+    else:
+        wi_dir = _load_aaw_work_items_dir(root)
+        if wi_dir:
+            specs.append(_make_deliverables_spec(root, work_items_dir=wi_dir))
     cap_yaml = _find_capacity_yaml(root)
     if cap_yaml:
         specs.append(_make_capacity_spec(root, yaml_rel=cap_yaml))

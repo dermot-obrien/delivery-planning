@@ -144,6 +144,15 @@ def main():
                "person_days_per_point": 1.0, "ad_hoc_reserve_pct": 15,
                "team": [{"id": "alex", "name": "Alex", "allocation_pct": 100, "leave_days": 5}]},
               "QuarterCapacity", True, tmp)
+        check("a context-scoped deliverables.yaml matches DeliverablesBacklog",
+              {"schema_version": 1, "context": "platform-team",
+               "deliverables": [
+                   {"id": "D058", "name": "Service token policy", "epic_id": "WI-002",
+                    "planning_period": "Q2-FY27", "points": 5, "state": "drafted", "approval": "approved"},
+                   {"id": "D059", "name": "Unscheduled backlog item", "epic_id": None,
+                    "planning_period": None, "points": 8, "state": "planned", "approval": "draft"}
+               ]},
+              "DeliverablesBacklog", True, tmp)
 
     print(f"\n{failures} failure(s)." if failures else "\ndelivery.schema.json: all cases pass.")
     return 1 if failures else 0

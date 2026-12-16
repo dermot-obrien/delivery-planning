@@ -12,9 +12,11 @@ Omitting `--quarter` rolls up all active non-archived work items. Without `.agen
 
 ## Inputs (minimal, no derived totals)
 
-1. Epics and deliverables: scanned directly from `{work_items_path}/WI-*/progress.yaml` (skipping `archive/`, `done` and `abandoned` unless `--include-done`):
-   - Epics matching `planning_period == quarter` form the quarterly backlog.
-   - `ongoing: true` epics and active standalone/cross-epic items (`planning_period: null`, optional `related_work_item_ids`) are shown separately so real demand stays visible.
+1. Epics and deliverables:
+   - Optional context-scoped `deliverables.yaml` backlog (`deliverables_backlog` in `.aaw-config.yaml`, or auto-detected at `change/deliverables.yaml` / `deliverables.yaml`): holds the full quarter-independent list of deliverables (`D001`, `D058`) for a delivery `context` (team, practice or programme), with mutable `epic_id` and `planning_period` fields.
+   - Work items scanned directly from `{work_items_path}/WI-*/progress.yaml` (skipping `archive/`, `done` and `abandoned` unless `--include-done`):
+     - Epics matching `planning_period == quarter` form the quarterly backlog (hydrated with matching items from `deliverables.yaml` when present).
+     - `ongoing: true` epics and active standalone/cross-epic items (`planning_period: null`, optional `related_work_item_ids`) are shown separately so real demand stays visible.
 2. Deliverable sizing (resolved in order; never hard-fails):
    - Inline `points` on the deliverable (`0` is valid for already-completed items).
    - Else `base_story_points` (or mapped `points` column) from optional `deliverables_register` in `.aaw-config.yaml`.

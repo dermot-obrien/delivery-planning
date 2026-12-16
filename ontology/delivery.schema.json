@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.2.0",
+  "$id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.3.0",
   "title": "Delivery ontology",
   "description": "The delivery layer of the layered ontology in DD-11 of AI-Assisted Work: epics and stories as profiles of the work layer's WorkItem and Activity, the typed and sized deliverable, the quarterly work plan, the capability increment and its steps on the definition ladder (the stage grid), capacity and resourcing, deliverable types, products and feature requests, as the quarter-planning skill reads them (skills/quarter-planning/references/data-contract.md). It builds on the work layer, pkg:generic/dermot-obrien/ai-assisted-work/work-ontology, by $ref and allOf and redefines nothing in it. A product, registered so consumers can use it and raise feature requests against it, belongs here; what a work item produces is the work layer's Deliverable. Rows of a CSV register are described with every value as it may be read: text, or a number where the column is numeric.",
   "$comment": "Additive: the programme, milestone, gate, commitment and slip types DD-11 places in this layer are still defined in AI-Assisted Architecture's base ontology, and move here with its next major version.",
@@ -1062,6 +1062,75 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/TeamMemberCapacity"
+          }
+        }
+      }
+    },
+    "BacklogDeliverable": {
+      "description": "One deliverable in a context-scoped, quarter-independent deliverables backlog (deliverables.yaml). Keeps an immortal backlog id (e.g. D001, D058) while epic_id and planning_period can move freely.",
+      "allOf": [
+        {
+          "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Deliverable"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "epic_id": {
+              "description": "Optional work item / epic currently carrying this deliverable (null while unassigned in backlog).",
+              "anyOf": [
+                {
+                  "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItemId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "planning_period": {
+              "description": "Optional quarter or increment label (e.g. Q2-FY27); null while unscheduled in the backlog.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "points": {
+              "$ref": "#/$defs/Points"
+            },
+            "approval": {
+              "$ref": "#/$defs/Approval"
+            }
+          }
+        }
+      ]
+    },
+    "DeliverablesBacklog": {
+      "description": "A persistent, quarter-independent deliverables backlog (deliverables.yaml) scoped to a delivery context such as a team, practice or programme.",
+      "type": "object",
+      "required": [
+        "deliverables"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context": {
+          "description": "The delivery context (team, squad, practice or programme) that owns this deliverables backlog.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BacklogDeliverable"
           }
         }
       }

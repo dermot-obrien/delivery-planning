@@ -316,6 +316,43 @@ registers:
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("register-sync: ok", r.stdout)
 
+    def test_deliverables_backlog_yaml_roundtrip_moves_epic_and_quarter(self):
+        self._write(
+            "change/deliverables.yaml",
+            """schema_version: 1
+context: platform-team
+deliverables:
+  - id: D058
+    name: Service token policy
+    epic_id: WI-001
+    planning_period: Q2-FY27
+    owner: alex
+    points: 5
+    state: drafted
+    approval: approved
+""",
+        )
+        r_exp = self._run("export", "--register", "deliverables")
+        self.assertEqual(r_exp.returncode, 0, r_exp.stdout + r_exp.stderr)
+        d_csv = os.path.join(self.ws, "change", "registers", "deliverables.csv")
+        with open(d_csv, encoding="utf-8-sig", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+            fieldnames = list(rows[0].keys())
+        rows[0]["epic_id"] = "WI-009"
+        rows[0]["planning_period"] = "Q3-FY27"
+        with open(d_csv, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        r_sync = self._run("sync", "--apply", "--register", "deliverables")
+        self.assertEqual(r_sync.returncode, 0, r_sync.stdout + r_sync.stderr)
+        with open(os.path.join(self.ws, "change", "deliverables.yaml"), encoding="utf-8") as fh:
+            doc = yaml.safe_load(fh)
+        self.assertEqual(doc["context"], "platform-team")
+        self.assertEqual(doc["deliverables"][0]["id"], "D058")
+        self.assertEqual(doc["deliverables"][0]["epic_id"], "WI-009")
+        self.assertEqual(doc["deliverables"][0]["planning_period"], "Q3-FY27")
+
 
 if __name__ == "__main__":
     unittest.main()
