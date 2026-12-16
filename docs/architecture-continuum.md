@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
+# Using Delivery Planning with Architecture Continuum
+
+[Architecture Continuum](https://github.com/dermot-obrien/architecture-continuum) defines capabilities, building blocks, decisions and patterns, and derives how far each capability has been defined and built as a stage on its definition ladder. Delivery Planning plans a period of the work that moves capabilities up a ladder. Used together, a quarter's epics are framed against the continuum's own stages, and what an epic reached is read from the artefacts rather than estimated.
+
+Neither bundle needs the other. This page is only the binding between them. The continuum's side of the same seam is its [AAW work seam standard](https://github.com/dermot-obrien/architecture-continuum/blob/main/standards/aaw-work-seam.md#planning-deliverables-and-definition-stages).
+
+## Bind the continuum's ladder
+
+The continuum ships its ladder as `standards/capabilities/definition-ladder.csv`, with the columns `stage, name, description` that `quarter-planning` reads, from `R0` Unrecognised to `R6` In service. Bind that file, or the workspace's governed copy of it, as `ladder`:
+
+```toml
+[suite.quarter-planning]
+ladder = "../architecture/standards/capabilities/definition-ladder.csv"
+```
+
+`stage-grid` can take its columns from the same file. The continuum's ladder carries no `band` or `moved_by`, so set them in the grid's `stages`, which overrides fields of the stage with the same `id`. The ladder's descriptions give the split: architecture moves a capability to `R4` Buildable, and `R5` Proven and `R6` In service are received from implementation.
+
+## Frame each epic from the derived stage
+
+- `lane` is the capability, or the capability area, the epic advances.
+- Each entry in `flows` is one of the capability's declared flows. Take `stage_from` from the continuum's derived stage, `python <skills>/architecture/bin/stage.py --json` (the `/architecture stage` flow), not from the stage the capability document records, because a recorded stage can claim more than the evidence.
+- `stage_to` is the stage the epic commits to. Section 8 fails one the ladder does not name, or one below `stage_from`.
+- At close, `stage_reached` is the derived stage then. A stage the tool did not derive is a claim, not a result.
+
+## Cite outcome measures as criteria
+
+The continuum states each outcome's measures with ids of the form `OC-NNN-Mn`. Put the measures an epic advances in its `advances_criterion_ids`, so a plan line can be read back to the outcome it serves. An empty list is reported, not failed.
+
+## Name the artefact kind in the register
+
+Each deliverable type in the register produces one kind of continuum artefact, and the kind says which stage it can evidence. List those stages in the register's `stages` column:
+
+| Deliverable type produces | Stages it can evidence |
+|---|---|
+| A capability document (`CAP-NNN`) | `R1` |
+| ABBs (`ABB-NNN`) and considerations (`CN-NNN`) | `R2` |
+| Decision records (`DR-NNN`) and a logical pattern | `R3` |
+| SBBs (`SBB-NNN`), a physical pattern and its cost model | `R4` |
+| Implementation evidence linked from the pattern | `R5` |
+| A runbook and a measure reported against the outcome | `R6` |
+
+The names of the deliverable types stay the workspace's own. With this in place, section 8 warns when a target stage has no product that can evidence it.
+
+## See the building blocks
+
+`knowledge-graph` can draw a class view of only the architecture and solution building blocks and the links between them, which is a quick check that a lane's ABBs are realised before an epic targets `R4`.
