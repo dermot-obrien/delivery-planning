@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.4.0",
+  "$id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.5.0",
   "title": "Delivery ontology",
   "description": "The delivery layer of the layered ontology in DD-11 of AI-Assisted Work: epics and stories as profiles of the work layer's WorkItem and Activity, the typed and sized deliverable, the quarterly work plan, the capability increment and its steps on the definition ladder (the stage grid), capacity and resourcing, deliverable types, products and feature requests, as the quarter-planning skill reads them (skills/quarter-planning/references/data-contract.md). It builds on the work layer, pkg:generic/dermot-obrien/ai-assisted-work/work-ontology, by $ref and allOf and redefines nothing in it. A product, registered so consumers can use it and raise feature requests against it, belongs here; what a work item produces is the work layer's Deliverable. Rows of a CSV register are described with every value as it may be read: text, or a number where the column is numeric.",
   "$comment": "Additive: the programme, milestone, gate, commitment and slip types DD-11 places in this layer are still defined in AI-Assisted Architecture's base ontology, and move here with its next major version.",
@@ -121,11 +121,26 @@
           "$ref": "#/$defs/Points"
         },
         "lane": {
-          "description": "The capability area the epic advances. One per epic.",
+          "description": "The capability area the epic advances. One per epic. When the epic cites use cases and those use cases name capabilities, the lanes can be read from that mapping instead. The mapping is not copied here, and when it is absent this lane stays as recorded.",
           "type": [
             "string",
             "null"
           ]
+        },
+        "platform": {
+          "description": "The platform this epic names, a PL-NNN, when it names one. Optional. A value that is not a platform id does not name a platform.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "use_case_ids": {
+          "description": "Use cases this epic cites. Optional. Lanes are read from those use cases when the use cases are present and name capabilities. The use-case mapping is not stored here.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "flows": {
           "type": "array",
@@ -550,6 +565,7 @@
           "minLength": 1
         },
         "platform": {
+          "description": "The platform that offers this product, a PL-NNN, when one is named. Optional. A value of that form resolves to the platform. Any other text does not resolve, and is left as recorded.",
           "type": [
             "string",
             "null"
@@ -674,6 +690,10 @@
         "working_days": {
           "$ref": "#/$defs/NumberLike"
         },
+        "budget_share": {
+          "description": "A sprint's share of the quarter's budget. Optional. Empty when the sprint names no share. The sprint check compares the named shares with the quarter's recorded budget, and is silent when no budget is recorded.",
+          "$ref": "#/$defs/NumberLike"
+        },
         "note": {
           "type": [
             "string",
@@ -774,7 +794,7 @@
       }
     },
     "CapabilityIncrement": {
-      "description": "One lane's planned movement in one period: a row of the stage grid. The lane is a capability or capability area, the columns are the ladder's stages, and the increment is what the period's epics in that lane will move and how far. It is planned once per lane per period and joins the means (the epics) to the ends (the criteria that say what must become true). It is the construct overlaid on the architecture views. A plateau, what is in service at the end of a period, is read from the increments and is not stored beside them.",
+      "description": "One lane's planned movement in one period: a row of the stage grid. The lane is a capability or capability area, the columns are the ladder's stages, and the increment is what the period's epics in that lane will move and how far. It is planned once per lane per period and joins the means (the epics) to the ends (the criteria that say what must become true). It is the construct overlaid on the architecture views. A plateau, what is in service at the end of a period, is read from the increments and is not stored beside them. The platforms a period touches are read the same way, from a platform named on the increment or on its work item, and are not stored as a roadmap.",
       "type": "object",
       "required": [
         "id",
@@ -819,6 +839,21 @@
         },
         "element_ids": {
           "description": "The building blocks, services and contexts this increment changes, beyond the lane's primary architecture building block. Optional. The primary building block is the capability's own and is read from the architecture catalogue, so it is not copied here.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "platform": {
+          "description": "The platform this increment names, a PL-NNN, when it names one. Optional. A period's platforms are read from its increments and their work items, and are not stored as a roadmap.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "depends_on": {
+          "description": "Platforms or increments this increment depends on. Optional. Each entry is a PL-NNN or another increment's id. A work item's own dependency list is read from the work item, not copied here.",
           "type": "array",
           "items": {
             "type": "string",
@@ -982,6 +1017,74 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/PlateauCapability"
+          }
+        }
+      }
+    },
+    "PlatformTouch": {
+      "description": "One platform touched by a period's capability increments. Derived, never stored. The increments are those that name the platform, or whose work item names it.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "platform"
+      ],
+      "properties": {
+        "platform": {
+          "description": "The platform id, PL-NNN.",
+          "type": "string",
+          "minLength": 1
+        },
+        "increments": {
+          "description": "The capability increments that touch this platform in the period.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "PlatformRoadmap": {
+      "description": "The platforms touched by one period's capability increments. Derived, never stored. A period with no named platform is omitted, and the whole reading is empty when no platform is named. The reading is in docs/references/platform-roadmap.md.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "period"
+      ],
+      "properties": {
+        "period": {
+          "description": "The planning period's label, as the increments record it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlatformTouch"
+          }
+        }
+      }
+    },
+    "EpicLanes": {
+      "description": "An epic's lanes read from the use cases it cites, when those use cases name capabilities. Derived, never stored. When that mapping is absent, this reading is not produced and the epic's own lane stays as recorded. The reading is in docs/references/epic-lanes.md.",
+      "x-derived": true,
+      "type": "object",
+      "required": [
+        "epic",
+        "lanes"
+      ],
+      "properties": {
+        "epic": {
+          "description": "The epic's id.",
+          "type": "string",
+          "minLength": 1
+        },
+        "lanes": {
+          "description": "The capabilities named by the use cases the epic cites.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }

@@ -40,6 +40,8 @@
     "owns": "is owned by",
     "relatedTo": "is related to",
     "deliveredBy": "is delivered by",
-    "inPlateau": "is in the plateau of"
+    "inPlateau": "is in the plateau of",
+    "onPlatform": "is on the platform",
+    "offeredBy": "is offered by"
   }
 }

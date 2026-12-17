@@ -2,6 +2,15 @@
 
 # Changelog
 
+## [0.2.3] - 2026-12-17
+
+### Added
+
+- `meta.platforms` is the platforms a period's capability increments touch, taken from a `PL-NNN` named on the increment or on a work item that carries it. The reading is empty when no platform is named. `onPlatform` is drawn from the increment to each platform.
+- An optional `platformLayers` list on the graph map, from the lower layer to the higher, warns when an increment depends on a higher-layer platform. When the list is absent, the check is skipped. This skill does not store a layer order.
+- A product's `platform` resolves to a platform when the value is `PL-NNN`, and `offeredBy` is drawn from the product to it. Any other text does not resolve.
+- `meta.epicLanes` is an epic's lanes read from the use cases it cites, when those use cases name capabilities. When that mapping is absent, the epic's own lane stays as recorded.
+
 ## [0.2.2] - 2026-12-17
 
 ### Added

@@ -199,6 +199,8 @@
       <button class="btn" id="focus-btn">Focus here</button>
       ${props ? `<dl>${props}</dl>` : ''}
       ${plateauNote(id)}
+      ${platformNote(id)}
+      ${laneNote(id)}
       ${outs.get(id).length ? '<h3>Out</h3>' + relations(outs.get(id), 'out') : ''}
       ${ins.get(id).length ? '<h3>In</h3>' + relations(ins.get(id), 'in') : ''}`;
     $('#focus-btn').onclick = () => setFocus(id);
@@ -219,6 +221,28 @@
     if (!lines.length) return '';
     const more = lines.length > 40 ? `<p class="empty">and ${lines.length - 40} more</p>` : '';
     return '<h3>Plateau</h3>' + lines.slice(0, 40).join('') + more;
+  }
+
+  function platformNote(id) {
+    const lines = [];
+    for (const p of meta.platforms || []) {
+      for (const row of p.platforms || []) {
+        if (row.platform !== id && !(row.increments || []).includes(id) && p.period !== id) continue;
+        lines.push(`<div class="rel"><span class="p">${esc(p.period)}</span>${esc(row.platform)} via ${(row.increments || []).map(esc).join(', ')}</div>`);
+      }
+    }
+    if (!lines.length) return '';
+    return '<h3>Platforms</h3>' + lines.slice(0, 40).join('');
+  }
+
+  function laneNote(id) {
+    const lines = [];
+    for (const e of meta.epicLanes || []) {
+      if (e.epic !== id && !(e.lanes || []).includes(id)) continue;
+      lines.push(`<div class="rel"><span class="p">${esc(e.epic)}</span>${(e.lanes || []).map(esc).join(', ')}</div>`);
+    }
+    if (!lines.length) return '';
+    return '<h3>Lanes</h3>' + lines.slice(0, 40).join('');
   }
 
   function showRoles() {

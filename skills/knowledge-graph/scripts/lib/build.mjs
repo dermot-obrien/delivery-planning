@@ -19,6 +19,7 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {readFile, select, matches, values, parseCsv} from './sources.mjs';
 import {plateausFrom, readIncrement} from './plateau.mjs';
+import {platformsFrom, crossPlatformWarnings, touchedPlatforms, lanesFrom, productPlatform} from './platforms.mjs';
 
 export const SKILL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MATCHES = ['exactMatch', 'closeMatch', 'broadMatch', 'narrowMatch', 'relatedMatch'];
@@ -35,6 +36,10 @@ async function ontologyLoader() {
     if (fs.existsSync(f)) return (await import(pathToFileURL(f).href)).loadWorkspaceOntology;
   }
   return null;
+}
+
+function textId(v) {
+  return v === undefined || v === null ? '' : String(v).trim();
 }
 
 function label(record, spec, id) {
@@ -153,7 +158,10 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
   // Records into nodes, and their link fields into pending edges.
   const nodes = new Map();
   const pending = [];
+  const recordsById = new Map();
   const incrementRecords = new Map();
+  const epicRecords = new Map();
+  const productRecords = new Map();
   const schemes = idSchemes(map, base);
   const schemeOf = (id) => schemes.find((s) => s.re.test(id)) || null;
   const guessRole = (id) => (schemeOf(id) || {}).role || null;
@@ -180,7 +188,10 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
       if (prev && !prev.stub && prev.role !== role) warnings.push(`${key}: ${source} says ${role}, an earlier source says ${prev.role}; keeping ${prev.role}`);
       const stored = prev && !prev.stub ? {...prev, props: node.props, url: prev.url || node.url} : node;
       nodes.set(key, stored);
+      recordsById.set(key, rec);
       if (stored.role === 'increment') incrementRecords.set(key, rec);
+      if (stored.role === 'epic') epicRecords.set(key, rec);
+      if (stored.role === 'product') productRecords.set(key, rec);
       if (parent && spec.parent) pending.push({from: parent, to: key, p: spec.parent.p || 'partOf', reverse: Boolean(spec.parent.reverse)});
       for (const l of spec.links || []) {
         for (const v of values(rec[l.field], l.split)) pending.push({from: key, to: v, p: l.p || 'relatedTo', reverse: Boolean(l.reverse), role: l.role, create: Boolean(l.create)});
@@ -214,6 +225,18 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
       }
       pending.push({from: member, to: read.period, p: 'inPlateau', role: 'period', create: true});
     }
+  }
+
+  // onPlatform is read from the increment or its work item. offeredBy is read from a
+  // product whose platform field is a PL-NNN. Neither link is stored on the record.
+  for (const [id, rec] of incrementRecords) {
+    if (!nodes.has(id)) continue;
+    for (const platform of touchedPlatforms(rec, recordsById)) pending.push({from: id, to: platform, p: 'onPlatform'});
+  }
+  for (const [id, rec] of productRecords) {
+    const platform = productPlatform(rec);
+    if (!platform || !nodes.has(id)) continue;
+    pending.push({from: id, to: platform, p: 'offeredBy'});
   }
 
   // Edges. A target with no record becomes a value node (create) or a stub.
@@ -262,10 +285,22 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
     for (const c of classView) if (!c.count) warnings.push(`classes: no record is a ${c.key}; check the map's roles, sources and idSchemes`);
   }
 
-  // A class view keeps a plateau entry only when its increment is still in the view.
+  // A class view keeps a reading only when its record is still in the view.
   const plateaus = plateauRows
     .map((p) => ({...p, capabilities: p.capabilities.filter((c) => nodes.has(c.increment))}))
     .filter((p) => p.capabilities.length);
+  const visibleIncrements = [...incrementRecords.values()].filter((rec) => nodes.has(textId(rec.id)));
+  const platforms = platformsFrom(visibleIncrements, recordsById)
+    .map((p) => ({
+      ...p,
+      platforms: p.platforms
+        .map((row) => ({...row, increments: row.increments.filter((id) => nodes.has(id))}))
+        .filter((row) => row.increments.length),
+    }))
+    .filter((p) => p.platforms.length);
+  const epicLanes = lanesFrom([...epicRecords.values()], recordsById).filter((row) => nodes.has(row.epic));
+  // The layer order is optional. Absent, and the check adds no warning.
+  for (const w of crossPlatformWarnings(visibleIncrements, recordsById, map.platformLayers)) warnings.push(w);
 
   // Pages: the record's own route, else the site's identifier manifest.
   const L = map.links || {};
@@ -303,6 +338,8 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
       roles,
       predicates: {...vocab.predicates, ...(map.predicates || {})},
       plateaus,
+      platforms,
+      epicLanes,
       counts: {nodes: nodes.size, links: links.size},
       gaps,
       expectPages: [...noUrlRoles],

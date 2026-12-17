@@ -108,7 +108,7 @@ Named class views, built with `graph.mjs build --view <name>`. Each shows the re
 
 Extra predicates and how to read them: `{"funds": "is funded by"}`.
 
-`deliveredBy` ("is delivered by") and `inPlateau` ("is in the plateau of") are already in the vocabulary. The build derives them from each capability increment. A map does not list the fields, and the links are not stored on the architecture element.
+`deliveredBy` ("is delivered by"), `inPlateau` ("is in the plateau of"), `onPlatform` ("is on the platform") and `offeredBy` ("is offered by") are already in the vocabulary. The build derives them. A map does not list the fields, and the links are not stored on the record.
 
 ## Derived from a capability increment
 
@@ -128,3 +128,15 @@ A stage id on its own, such as `R6`, is not treated as in service. The ladder th
 `meta.plateaus` in the built graph is this reading: one entry per period, and under it one entry per increment, with `capability`, `increment`, `stage`, `flows` and `in_service`. Selecting the period, the increment or an in-service id on the page shows the same reading. `graph.mjs show` prints it too. A class view keeps a plateau entry only when that increment is in the view.
 
 The same records are what a diagram generator reads. This skill does not write draw.io. The contract is [the roadmap overlay](../../../docs/references/roadmap-overlay.md).
+
+## Platforms a period touches
+
+`meta.platforms` is the platforms a period's capability increments touch. A platform is a `PL-NNN` named on the increment (`platform`, or `platform_id` where a record uses that name) or on a work item that carries it. When no platform is named, the reading is empty. `onPlatform` is drawn from the increment to each platform. A class view keeps an entry only when that increment is in the view. The contract is [the platform roadmap](../../../docs/references/platform-roadmap.md).
+
+`platformLayers` on the map is optional. It lists platform ids from the lower layer to the higher. When it is present, the build warns if an increment on one platform depends on a platform later in the list. When it is absent, that check is skipped. This skill does not store a layer order. Do not add one for a real quarter.
+
+A product's `platform` field resolves to a platform when the value is `PL-NNN`. `offeredBy` is drawn from the product to that platform. Any other text does not resolve.
+
+## Lanes read from use cases
+
+`meta.epicLanes` is an epic's lanes read from the use cases it cites, when those use cases are present and name capabilities. The mapping is not copied onto the epic. When it is absent, no entry is written and the epic's own lane stays on the record. `meta.lanes` remains the layout lanes (Why, What, When, Delivery, Design), or one lane per class in a class view. The contract is [epic lanes](../../../docs/references/epic-lanes.md).

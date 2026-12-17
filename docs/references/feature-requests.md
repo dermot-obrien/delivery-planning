@@ -9,7 +9,7 @@ before.
 | Level | Scaled Agile | Record | Owned by |
 |---|---|---|---|
 | Consumer | Customer, business solution | A use case or solution in the workspace's demand model | The business |
-| Product | Solution | A row in the product register: `id`, `name`, `platform`, `team` | A platform team |
+| Product | Solution | A row in the product register: `id`, `name`, `platform`, `team`. `platform` resolves to a platform when it is `PL-NNN`. Any other text does not resolve | A platform team |
 | Feature request | A request in the product's backlog, before it is a feature | A row in the request register, always against one product | The product's team |
 | Epic | Feature, taken into a Program Increment | A work item in the planning model | The quarter's plan |
 | Story | Story | An activity of the epic, optionally citing requests in `request_ids` | The team building it |

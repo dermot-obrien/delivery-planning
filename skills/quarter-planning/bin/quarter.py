@@ -87,6 +87,7 @@ import feature_requests as req_mod  # noqa: E402
 from planmodel import load_items, load_ladder, load_plan, load_register, work_item_path  # noqa: E402
 from report import deduct, signed, table  # noqa: E402
 from sanity import run_sanity  # noqa: E402
+from sprints import sprint_share_warning  # noqa: E402
 
 errors = []
 warnings = []
@@ -582,6 +583,9 @@ def main():
     held = sum(reserve.values())
     declared_budget = basis.get('quarter_budget_points')
     declared_reserve = basis.get('unallocated_capacity_points')
+    share = sprint_share_warning(q.calendar, declared_budget)
+    if share:
+        warn(share)
     if declared_budget is None:
         err('the basis declares no quarter_budget_points, so nothing states how much of the '
             "quarter's capacity has been given out")

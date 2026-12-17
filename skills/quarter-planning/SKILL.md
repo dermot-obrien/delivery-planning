@@ -5,7 +5,7 @@ license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.
 compatibility: "Python 3.11+ and PyYAML. Works directly with AAW work items (.aaw-config.yaml / change/work-items/) and optional capacity.yaml; also supports [suite.quarter-planning] in .agents/skill-bindings.toml for full register mode."
 metadata:
   author: dermot-obrien
-  version: "3.8.1"
+  version: "3.8.2"
   homepage: "https://github.com/dermot-obrien/delivery-planning"
   x-skill-requires: ""
   x-derived-from: "https://github.com/dermot-obrien/ai-assisted-work/tree/78ec34e732ace27cc50d322d33383a75fa628092/skills/quarter-planning"
@@ -41,4 +41,4 @@ Load secondary references only when needed:
 - Sanity-check a quarter: run `quarter.py --sanity --quarter <label>` -> review net capacity vs committed and proposed deliverables, unsized items and per-owner load -> help the user move lower-priority deliverables to `draft` or the next quarter until committed fits capacity.
 - Size deliverables: set inline `points` on each deliverable in `progress.yaml`, or inherit `base_story_points` from optional `deliverables_register`. No override reason is required unless the workspace uses strict register mode.
 - Commit deliverables: once capacity fits and the user confirms, set `approval: approved` on the chosen deliverables in `progress.yaml`.
-- Formal register mode (`--budget`, `--apply`, `--cards`, `--links`, `--backlog`): read [references/register-mode.md](references/register-mode.md).
+- Formal register mode (`--budget`, `--apply`, `--cards`, `--links`, `--backlog`): read [references/register-mode.md](references/register-mode.md). A sprint row may carry an optional `budget_share`. The check warns when the named shares add up past the quarter's recorded budget, and is silent when no budget is recorded.
