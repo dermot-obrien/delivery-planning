@@ -92,3 +92,50 @@ export function plateausFrom(records) {
       capabilities: capabilities.sort((a, b) => a.capability.localeCompare(b.capability) || a.increment.localeCompare(b.increment)),
     }));
 }
+
+/**
+ * The roadmap: for each period, every capability moved in that period or before it, at
+ * the stage its latest increment left it, and everything in service by the period's end.
+ * A capability the period does not move keeps the stage and the in-service list it had.
+ * Read from `plateausFrom`; nothing here is stored.
+ */
+export function roadmapFrom(plateaus) {
+  const caps = new Map();
+  const out = [];
+  for (const p of plateaus || []) {
+    for (const c of p.capabilities || []) {
+      const was = caps.get(c.capability) || {capability: c.capability, stage: null, increments: [], in_service: [], moved: null};
+      const stage = c.stage || (c.flows || []).map((f) => f.stage).filter(Boolean).join(', ') || was.stage;
+      caps.set(c.capability, {
+        capability: c.capability,
+        stage,
+        increments: [...was.increments, c.increment],
+        in_service: [...new Set([...was.in_service, ...(c.in_service || [])])],
+        moved: p.period,
+      });
+    }
+    out.push({
+      period: p.period,
+      capabilities: [...caps.values()]
+        .sort((a, b) => a.capability.localeCompare(b.capability))
+        .map((c) => ({...c, increments: [...c.increments], in_service: [...c.in_service], moved_this_period: c.moved === p.period})),
+      in_service: [...new Set([...caps.values()].flatMap((c) => c.in_service))].sort(),
+    });
+  }
+  return out;
+}
+
+/** The roadmap as Markdown: one table per period, or the one period asked for. */
+export function roadmapMarkdown(roadmap, period = '') {
+  const rows = period ? roadmap.filter((p) => p.period === period) : roadmap;
+  const cell = (v) => String(v || '-').replace(/\|/g, '\\|');
+  const lines = ['# Roadmap', '', 'Each capability at the end of each period: the stage its latest increment left it at, and what is in service. Derived from the capability increments; nothing here is stored.', ''];
+  for (const p of rows) {
+    lines.push(`## ${p.period}`, '', '| Capability | Stage | Increments | Moved this period | In service |', '|---|---|---|---|---|');
+    for (const c of p.capabilities) {
+      lines.push(`| ${cell(c.capability)} | ${cell(c.stage)} | ${cell(c.increments.join(', '))} | ${c.moved_this_period ? 'yes' : 'no'} | ${cell(c.in_service.join(', '))} |`);
+    }
+    lines.push('', `In service at the end of ${p.period}: ${p.in_service.join(', ') || 'nothing yet'}.`, '');
+  }
+  return lines.join('\n');
+}

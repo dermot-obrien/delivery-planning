@@ -9,6 +9,8 @@
  *   node graph.mjs gaps  [--map file] [--json]               identifiers with no record or no page
  *   node graph.mjs show <id> [--map file]                    one node and its links
  *   node graph.mjs views [--map file]                        the views the map names
+ *   node graph.mjs roadmap [--period P] [--out file.md] [--json]  each capability's stage and
+ *                                                            what is in service at each period's end
  *
  * Each command takes --classes a,b (records of those classes and the links between them)
  * or --view <name> (a view the map names). A view is written to <out>/<name>/, beside the
@@ -25,6 +27,7 @@ import path from 'node:path';
 import {build, resolveView} from './lib/build.mjs';
 import {render} from './lib/render.mjs';
 import {readBindings, boundPath} from './lib/bindings.mjs';
+import {roadmapFrom, roadmapMarkdown} from './lib/plateau.mjs';
 
 function parseArgs(argv) {
   const out = {_: []};
@@ -38,6 +41,7 @@ function parseArgs(argv) {
 }
 
 const USAGE = 'usage: graph.mjs build [--map file] [--out dir] [--json] [--strict] | gaps [--map file] [--json] | show <id> [--map file] | views [--map file]' +
+  ' | roadmap [--map file] [--period P] [--out file.md] [--json]' +
   '\n  any command: --classes <class,class> | --view <name>';
 
 async function main() {
@@ -77,6 +81,24 @@ async function main() {
     const g = graph.meta.gaps;
     console.log(`${graph.meta.counts.nodes} nodes, ${graph.meta.counts.links} links; ${g.stubs.length} referred to with no record, ${g.noPage.length} with no page -> ${path.relative(process.cwd(), out) || '.'}`);
     return args.strict && graph.meta.warnings.length ? 1 : 0;
+  }
+  if (cmd === 'roadmap') {
+    const roadmap = roadmapFrom(graph.meta.plateaus || []);
+    if (args.period && !roadmap.some((p) => p.period === args.period)) {
+      console.error(`${args.period}: no capability increment names this period. Periods: ${roadmap.map((p) => p.period).join(', ') || 'none'}`);
+      return 1;
+    }
+    if (args.json) {
+      console.log(JSON.stringify(args.period ? roadmap.filter((p) => p.period === args.period) : roadmap, null, 2));
+      return 0;
+    }
+    const md = roadmapMarkdown(roadmap, args.period || '');
+    if (args.out) {
+      fs.mkdirSync(path.dirname(path.resolve(args.out)), {recursive: true});
+      fs.writeFileSync(path.resolve(args.out), md + '\n');
+      console.log(`${roadmap.length} period(s) -> ${path.relative(process.cwd(), path.resolve(args.out))}`);
+    } else console.log(md);
+    return 0;
   }
   if (cmd === 'gaps') {
     const g = graph.meta.gaps;

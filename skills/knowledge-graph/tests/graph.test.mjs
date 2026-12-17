@@ -263,3 +263,26 @@ test('the page of a class view lays out by class', async () => {
   assert.ok(html.includes('"classView"'));
   assert.ok(html.includes('kindOf'));
 });
+
+test('the roadmap carries each capability forward to every later period', async () => {
+  const {roadmapFrom, roadmapMarkdown} = await import('../scripts/lib/plateau.mjs');
+  const plateaus = plateausFrom([
+    {id: 'INC-1', lane: 'CAP-A', period: '2027-Q1', flows: [{flow: 'F1', stage_to: 'R2'}]},
+    {id: 'INC-2', lane: 'CAP-B', period: '2027-Q1', flows: [{flow: 'F1', stage_to: 'in service'}], element_ids: ['BB-1']},
+    {id: 'INC-3', lane: 'CAP-A', period: '2027-Q2', flows: [{flow: 'F1', stage_to: 'R4'}], outcomes: [{status: 'delivered'}]},
+  ]);
+  const r = roadmapFrom(plateaus);
+  assert.deepEqual(r.map((p) => p.period), ['2027-Q1', '2027-Q2']);
+  const q2 = Object.fromEntries(r[1].capabilities.map((c) => [c.capability, c]));
+  assert.equal(q2['CAP-A'].stage, 'R4');
+  assert.deepEqual(q2['CAP-A'].increments, ['INC-1', 'INC-3']);
+  assert.equal(q2['CAP-A'].moved_this_period, true);
+  assert.equal(q2['CAP-B'].stage, 'in service');
+  assert.equal(q2['CAP-B'].moved_this_period, false);
+  assert.deepEqual(r[0].in_service, ['BB-1', 'CAP-B']);
+  assert.deepEqual(r[1].in_service, ['BB-1', 'CAP-A', 'CAP-B']);
+  const md = roadmapMarkdown(r, '2027-Q2');
+  assert.ok(md.includes('## 2027-Q2'));
+  assert.ok(!md.includes('## 2027-Q1'));
+  assert.ok(md.includes('| CAP-B | in service | INC-2 | no | CAP-B, BB-1 |'));
+});

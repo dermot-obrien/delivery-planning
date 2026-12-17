@@ -38,6 +38,8 @@ For each period, the generator adds one layer to each of these views:
 
 On that layer, each element the period's increments change is annotated with the increment id, the stage the flow moves from, and the stage it moves to. The elements are the increment's `element_ids` and the lane's primary architecture building block. `stage_reached` is included when the flow records it.
 
-A roadmap view is built from the plateaus, one period at a time: each capability's stage, and what is in service.
+A roadmap view is built from the plateaus, one period at a time: each capability's stage, and what is in service. The knowledge graph writes it with `graph.mjs roadmap`. A capability that a period does not move keeps the stage its last increment left it at, so each period's table shows the whole plateau, not only what moved.
+
+The model skill in [diagram-model](https://github.com/dermot-obrien/diagram-model) reads a design document's Delivery table and draws one Delivery layer, each mark carrying its increment's period. `delivery-view --period <period>` composes one period's view from that layer, and `delivery-view --by <period>` the plateau at the period's end. One layer with the period on each mark, rather than a layer per period, means a period's passing never moves a mark between layers.
 
 The generator does not write the links back onto the architecture elements. The increment remains the only store.

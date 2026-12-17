@@ -4,7 +4,7 @@ description: Build a clickable knowledge graph of a workspace's work and what it
 license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.0; see LICENSE and NOTICE. The bundled d3 is ISC; see assets/vendor/d3.LICENSE.
 compatibility: Node 18+. Uses the ontology skill from the same bundle when it is installed beside this one. Reading YAML records needs the yaml or js-yaml package in the workspace; CSV and JSON need nothing.
 metadata:
-  version: "0.2.3"
+  version: "0.3.0"
   homepage: https://github.com/dermot-obrien/delivery-planning
   x-skill-requires: "pkg:generic/dermot-obrien/delivery-planning/ontology ^0.1.0"
 ---
@@ -54,6 +54,7 @@ One JSON file. Its full specification is [references/graph-map.md](references/gr
 | Map a new workspace | List its classes with the ontology skill (`ontology.mjs classes`), write `roles` first, then one source per register, building and checking the warnings after each |
 | Show how records of chosen classes relate (ABBs and SBBs, use cases and epics) | `graph.mjs build --classes <class,class>`, or `--view <name>` for a view the map names. Give classes as the ontology skill accepts them; a class takes in the classes that extend it. Report the counts, and any class with no records |
 | See what is in service at the end of a period | Build the graph and read `meta.plateaus`, or select the period on the page. The stage and the in-service list are derived from the capability increments |
+| Show the roadmap: each capability's stage and what is in service at each period's end | `graph.mjs roadmap`, or `--period 2027-Q2` for one period and `--out roadmap.md` to write it. A capability a period does not move keeps the stage and in-service list its last increment left it with. The design-level view of the same plateau is the model skill's `delivery-view --by <period>` |
 | Add a role the graph lacks | Don't. Map the class to the nearest role with `broadMatch`, or to `other`, and raise it against this skill |
 
 ```bash
@@ -62,6 +63,7 @@ node <skills>/knowledge-graph/scripts/graph.mjs gaps
 node <skills>/knowledge-graph/scripts/graph.mjs show EP-901
 node <skills>/knowledge-graph/scripts/graph.mjs build --classes delivery:Epic,delivery:Story
 node <skills>/knowledge-graph/scripts/graph.mjs views
+node <skills>/knowledge-graph/scripts/graph.mjs roadmap --out roadmap.md
 ```
 
 ## Class views
