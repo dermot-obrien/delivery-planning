@@ -4,7 +4,7 @@ description: Build a clickable knowledge graph of a workspace's work and what it
 license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.0; see LICENSE and NOTICE. The bundled d3 is ISC; see assets/vendor/d3.LICENSE.
 compatibility: Node 18+. Uses the ontology skill from the same bundle when it is installed beside this one. Reading YAML records needs the yaml or js-yaml package in the workspace; CSV and JSON need nothing.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   homepage: https://github.com/dermot-obrien/delivery-planning
   x-skill-requires: "pkg:generic/dermot-obrien/delivery-planning/ontology ^0.1.0"
 ---
@@ -53,6 +53,7 @@ One JSON file. Its full specification is [references/graph-map.md](references/gr
 | Find broken click-through | `graph.mjs gaps`: identifiers referred to with no record, and records with no page. Exit 1 when there are any |
 | Map a new workspace | List its classes with the ontology skill (`ontology.mjs classes`), write `roles` first, then one source per register, building and checking the warnings after each |
 | Show how records of chosen classes relate (ABBs and SBBs, use cases and epics) | `graph.mjs build --classes <class,class>`, or `--view <name>` for a view the map names. Give classes as the ontology skill accepts them; a class takes in the classes that extend it. Report the counts, and any class with no records |
+| See what is in service at the end of a period | Build the graph and read `meta.plateaus`, or select the period on the page. The stage and the in-service list are derived from the capability increments |
 | Add a role the graph lacks | Don't. Map the class to the nearest role with `broadMatch`, or to `other`, and raise it against this skill |
 
 ```bash
@@ -72,6 +73,10 @@ When two classes play one role, such as architecture and solution building block
 ## The page
 
 `index.html` holds the data, the viewer and d3, so it opens from disk and can be published as a static file. Click a node to see its class, the ontology's description of that class, its fields and its links; double-click to focus on it; the depth buttons widen the view. The Roles tab shows each role's mapping and hides roles; the Gaps tab lists stubs and records without a page. A link to `index.html#focus=<id>&depth=2` opens on that identifier, which is how a plan or a page links into the graph.
+
+## Derived from a capability increment
+
+`deliveredBy` and `inPlateau` are not fields a workspace stores on an architecture element. The build reads them from each capability increment: `element_ids` for what the increment changes beyond the lane's primary building block, and the period, flows and outcomes for the plateau. `meta.plateaus` is that reading, one period at a time. The rule is in [references/graph-map.md](references/graph-map.md).
 
 ## Rules
 

@@ -4,8 +4,14 @@
     {"id": "IN-02", "name": "After-sales service"}
   ],
   "increments": [
-    {"id": "INC-01", "capability_id": "CAP-01", "statement": "Orders are taken on the new channel for one product line"},
-    {"id": "INC-02", "capability_id": "CAP-02", "statement": "Customers see an order's status without calling"}
+    {"id": "INC-01", "capability_id": "CAP-01", "lane": "CAP-01", "period": "2027-Q1",
+     "statement": "Orders are taken on the new channel for one product line",
+     "element_ids": ["BB-14"],
+     "flows": [{"flow": "Order intake", "stage_from": "R1", "stage_to": "R4", "stage_reached": "R4"}],
+     "outcomes": [{"text": "Orders taken on the new channel", "status": "delivered this period", "stage": "R4"}]},
+    {"id": "INC-02", "capability_id": "CAP-02", "lane": "CAP-02", "period": "2027-Q1",
+     "statement": "Customers see an order's status without calling",
+     "flows": [{"flow": "Status", "stage_from": "R1", "stage_to": "R2"}]}
   ],
   "capabilities": [
     {"id": "CAP-01", "name": "Order capture"},

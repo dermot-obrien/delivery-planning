@@ -38,6 +38,8 @@
     "dependsOn": "depends on",
     "uses": "uses",
     "owns": "is owned by",
-    "relatedTo": "is related to"
+    "relatedTo": "is related to",
+    "deliveredBy": "is delivered by",
+    "inPlateau": "is in the plateau of"
   }
 }

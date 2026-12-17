@@ -6,6 +6,13 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## knowledge-graph [0.2.2] - 2026-12-17
+
+### Added
+
+- Delivery ontology 1.4.0, additive: optional `element_ids` on `CapabilityIncrement`, and derived `Plateau` and `PlateauCapability`. The increment is the construct overlaid on the architecture views. A plateau is what is in service at the end of a period, read from the increments and not stored.
+- The build derives `deliveredBy` and `inPlateau` from each capability increment, and writes the plateau reading as `meta.plateaus`. The page and `graph.mjs show` show it. See `docs/references/roadmap-overlay.md`.
+
 ## quarter-planning [3.8.1] - 2026-12-16
 
 ### Changed

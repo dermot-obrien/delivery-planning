@@ -107,3 +107,24 @@ Named class views, built with `graph.mjs build --view <name>`. Each shows the re
 ## predicates
 
 Extra predicates and how to read them: `{"funds": "is funded by"}`.
+
+`deliveredBy` ("is delivered by") and `inPlateau` ("is in the plateau of") are already in the vocabulary. The build derives them from each capability increment. A map does not list the fields, and the links are not stored on the architecture element.
+
+## Derived from a capability increment
+
+The capability increment is stored once, on the delivery side. It is the construct overlaid on the architecture views. A plateau is what is in service at the end of a period, and it is read from the increments of that period. There is no second store.
+
+From each record whose role is `increment`:
+
+| Reading | Taken from | Drawn as |
+|---|---|---|
+| What the increment changes, beyond the lane's primary architecture building block | `element_ids` | `deliveredBy`, from the element to the increment |
+| The capability | `lane`, or `capability_id` where a record uses that name | the capability on the plateau |
+| The stage at the end of the period | `stage_reached` on each flow, otherwise `stage_to` (the old `rung_reached` and `rung_to` are read too) | `stage` when every flow names the same one, otherwise `flows` |
+| What is in service | the lane and `element_ids`, when an outcome status is `delivered`, starts with `delivered`, or starts with `already delivered`, or when a flow's stage is the text `in service` | `inPlateau`, from each of those ids to the period |
+
+A stage id on its own, such as `R6`, is not treated as in service. The ladder that would name that stage is not part of the increment. The lane's primary architecture building block is not copied onto the increment. It stays in the architecture catalogue.
+
+`meta.plateaus` in the built graph is this reading: one entry per period, and under it one entry per increment, with `capability`, `increment`, `stage`, `flows` and `in_service`. Selecting the period, the increment or an in-service id on the page shows the same reading. `graph.mjs show` prints it too. A class view keeps a plateau entry only when that increment is in the view.
+
+The same records are what a diagram generator reads. This skill does not write draw.io. The contract is [the roadmap overlay](../../../docs/references/roadmap-overlay.md).

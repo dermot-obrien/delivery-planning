@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {readFile, select, matches, values, parseCsv} from './sources.mjs';
+import {plateausFrom, readIncrement} from './plateau.mjs';
 
 export const SKILL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MATCHES = ['exactMatch', 'closeMatch', 'broadMatch', 'narrowMatch', 'relatedMatch'];
@@ -152,6 +153,7 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
   // Records into nodes, and their link fields into pending edges.
   const nodes = new Map();
   const pending = [];
+  const incrementRecords = new Map();
   const schemes = idSchemes(map, base);
   const schemeOf = (id) => schemes.find((s) => s.re.test(id)) || null;
   const guessRole = (id) => (schemeOf(id) || {}).role || null;
@@ -176,7 +178,9 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
         source,
       };
       if (prev && !prev.stub && prev.role !== role) warnings.push(`${key}: ${source} says ${role}, an earlier source says ${prev.role}; keeping ${prev.role}`);
-      nodes.set(key, prev && !prev.stub ? {...prev, props: node.props, url: prev.url || node.url} : node);
+      const stored = prev && !prev.stub ? {...prev, props: node.props, url: prev.url || node.url} : node;
+      nodes.set(key, stored);
+      if (stored.role === 'increment') incrementRecords.set(key, rec);
       if (parent && spec.parent) pending.push({from: parent, to: key, p: spec.parent.p || 'partOf', reverse: Boolean(spec.parent.reverse)});
       for (const l of spec.links || []) {
         for (const v of values(rec[l.field], l.split)) pending.push({from: key, to: v, p: l.p || 'relatedTo', reverse: Boolean(l.reverse), role: l.role, create: Boolean(l.create)});
@@ -193,6 +197,23 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
     const records = select(content, s.select);
     if (!Array.isArray(records)) { warnings.push(`${s.file}: ${s.select || 'the file'} is not a list of records`); continue; }
     addRecords(records, s, path.relative(base, file).replace(/\\/g, '/'));
+  }
+
+  // deliveredBy and inPlateau are read from the increment. They are not stored on the
+  // architecture element, and a map does not have to list the fields.
+  const plateauRows = plateausFrom([...incrementRecords.values()]);
+  for (const rec of incrementRecords.values()) {
+    const read = readIncrement(rec);
+    if (!read.increment || !nodes.has(read.increment)) continue;
+    for (const el of read.elements) pending.push({from: read.increment, to: el, p: 'deliveredBy', reverse: true});
+    if (!read.inService || !read.period) continue;
+    for (const member of read.in_service) {
+      if (!nodes.has(member)) {
+        const role = guessRole(member) || 'other';
+        nodes.set(member, {id: member, role, label: member, cls: classOf(role, schemeClass(member, role)), props: {}, stub: true, refs: 0});
+      }
+      pending.push({from: member, to: read.period, p: 'inPlateau', role: 'period', create: true});
+    }
   }
 
   // Edges. A target with no record becomes a value node (create) or a stub.
@@ -241,6 +262,11 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
     for (const c of classView) if (!c.count) warnings.push(`classes: no record is a ${c.key}; check the map's roles, sources and idSchemes`);
   }
 
+  // A class view keeps a plateau entry only when its increment is still in the view.
+  const plateaus = plateauRows
+    .map((p) => ({...p, capabilities: p.capabilities.filter((c) => nodes.has(c.increment))}))
+    .filter((p) => p.capabilities.length);
+
   // Pages: the record's own route, else the site's identifier manifest.
   const L = map.links || {};
   let manifest = {};
@@ -276,6 +302,7 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
       classView: classView || undefined,
       roles,
       predicates: {...vocab.predicates, ...(map.predicates || {})},
+      plateaus,
       counts: {nodes: nodes.size, links: links.size},
       gaps,
       expectPages: [...noUrlRoles],
