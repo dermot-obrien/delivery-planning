@@ -16,6 +16,7 @@
     {"pattern": "^EP-[0-9]+-D[0-9]+$", "role": "deliverable"},
     {"pattern": "^PAT-[0-9]+$", "role": "pattern"},
     {"pattern": "^INC-[0-9]+$", "role": "increment"},
+    {"pattern": "^BB-[0-9]+$", "role": "building-block"},
     {"pattern": "^CAP-[0-9]+$", "role": "capability"},
     {"pattern": "^IN-[0-9]+$", "role": "initiative"}
   ]},

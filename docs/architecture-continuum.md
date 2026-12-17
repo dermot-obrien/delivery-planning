@@ -46,3 +46,9 @@ The names of the deliverable types stay the workspace's own. With this in place,
 ## See the building blocks
 
 `knowledge-graph` can draw a class view of only the architecture and solution building blocks and the links between them, which is a quick check that a lane's ABBs are realised before an epic targets `R4`.
+
+## Overlay the capability increment
+
+The capability increment is the construct overlaid on the architecture views. A plateau is what is in service at the end of a period, read from the increments of that period and not stored beside them. Optional `element_ids` on the increment name the building blocks, services and contexts it changes beyond the lane's primary architecture building block. The primary block stays in the catalogue.
+
+The knowledge graph derives `deliveredBy` and `inPlateau` from those increments. The contract a diagram generator reads, one layer per period on the component, platform and capability views, and a roadmap view from the plateaus, is the [roadmap overlay](references/roadmap-overlay.md). This repository does not generate draw.io.

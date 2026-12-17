@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [0.2.2] - 2026-12-17
+
+### Added
+
+- `deliveredBy` and `inPlateau` are derived from each capability increment when the graph is built. `meta.plateaus` is the plateau reading: each capability's stage and what is in service at the end of the period. The page and `graph.mjs show` show it.
+
 ## [0.2.0] - 2026-10-18
 
 ### Added

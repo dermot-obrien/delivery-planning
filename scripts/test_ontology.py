@@ -133,6 +133,19 @@ def main():
         x = copy.deepcopy(increment)
         x["outcomes"] = [{"status": "delivered"}]
         check("an outcome with no text is refused", x, "CapabilityIncrement", False, tmp)
+        x = copy.deepcopy(increment)
+        x["element_ids"] = ["BB-14", "CTX-1"]
+        check("an increment may name further elements", x, "CapabilityIncrement", True, tmp)
+        x = copy.deepcopy(increment)
+        x["element_ids"] = "BB-14"
+        check("element_ids must be a list", x, "CapabilityIncrement", False, tmp)
+        check("a plateau matches Plateau",
+              {"period": "2027-Q1", "capabilities": [
+                  {"capability": "LN-1", "increment": "CI-2027-Q1-LN1", "stage": "R4",
+                   "flows": [{"flow": "Order intake", "stage": "R4"}],
+                   "in_service": ["LN-1", "BB-14"]}]},
+              "Plateau", True, tmp)
+        check("a plateau with no period is refused", {"capabilities": []}, "Plateau", False, tmp)
         check("the old rung names still validate", {"rung": "R2", "name": "Bounded"}, "LadderRung", True, tmp)
         check("a type can be produced at several stages",
               {"id": "plan", "name": "Plan", "stages": "R1;R2", "base_story_points": 1}, "DeliverableType", True, tmp)

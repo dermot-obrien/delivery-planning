@@ -13,5 +13,6 @@
 | [Troubleshooting](troubleshooting.md) | Find a message the scripts printed and what to do about it |
 | [Examples](examples.md) | Find a working example of each part |
 | [Using with Architecture Continuum](architecture-continuum.md) | Frame epics against the continuum's definition ladder and outcome measures |
+| [Roadmap overlay](references/roadmap-overlay.md) | Read a plateau from capability increments, and the contract a diagram generator reads |
 
 Installing the skill for your agent is in the [README](../README.md#install). The rules the agent follows are in the skill's own [references](../skills/quarter-planning/references).

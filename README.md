@@ -105,8 +105,11 @@ A capability does not move from "we need it" to "in service" in one step. The wo
 | A cell | `IncrementStep` | What the increment delivers towards one stage. Derived, never stored |
 | An item in a cell | `SizedDeliverable` | A deliverable is for one stage: its own `stage`, else its type's when the deliverable register allows the type only one. A type can be produced at many stages |
 | An item in the last column | `IncrementOutcome` | Something others deliver that the increment counts on, such as a build put into service |
+| The end of a period | `Plateau` | What is in service then, read from the increments and never stored |
 
 Everything is configurable. The columns are the ladder register's rows, so a workspace chooses how many stages there are and what they are called; four stages or nine work the same. The ladder's optional columns say what is built to reach each stage, which band it belongs to (Define, Build and so on), who moves a capability there, and where it becomes consumable, and the grid draws its bands, its "Who moves it" bar and the planning team's limit from them. The rows, the period, groups of deliverables shown as one item, outcomes, wording and colours are a per-period configuration file. The skill's app never changes; a build writes the one data file it reads. See [stage-grid](skills/stage-grid/SKILL.md) and its [configuration](skills/stage-grid/references/configuration.md).
+
+A capability increment may name, in `element_ids`, the building blocks, services and contexts it changes beyond its lane's primary architecture building block. The plateau for a period is read from that period's increments: each capability's stage, and what is in service. The reading, and the contract a diagram generator uses to lay the increment over the component, platform and capability views, is the [roadmap overlay](docs/references/roadmap-overlay.md).
 
 Links are configuration too: the grid is told how to find pages (an identifier manifest, a template per kind of thing, a base URL, a tracker for keys) and makes no link where there is no page, so it is not tied to any site. [examples/harbourline](skills/stage-grid/examples/harbourline/README.md) is an invented operator with six stages and its own small site, ready to open.
 
@@ -122,7 +125,7 @@ node <skills>/knowledge-graph/scripts/graph.mjs build --view abb-sbb
 node <skills>/knowledge-graph/scripts/graph.mjs views
 ```
 
-A view keeps the records whose class is one of those given or extends one, and the links directly between them, one lane per class. It is written to `<out>/<name>/`, beside the whole graph. Name the views a workspace uses under `views` in its graph map; when two classes play one role, give each source its `class`, and each identifier scheme too. `stage-grid` reads the whole graph, never a view. See [the graph map](skills/knowledge-graph/references/graph-map.md#views).
+A view keeps the records whose class is one of those given or extends one, and the links directly between them, one lane per class. It is written to `<out>/<name>/`, beside the whole graph. Name the views a workspace uses under `views` in its graph map; when two classes play one role, give each source its `class`, and each identifier scheme too. `stage-grid` reads the whole graph, never a view. The build also derives `deliveredBy` and `inPlateau` from each capability increment, and writes the plateau reading on the graph. See [the graph map](skills/knowledge-graph/references/graph-map.md#views).
 
 ## Documentation
 
@@ -138,6 +141,7 @@ A view keeps the records whose class is one of those given or extends one, and t
 | [References](skills/quarter-planning/references) | The rules the agent reads, inside the skill |
 | [stage-grid configuration](skills/stage-grid/references/configuration.md) | The stage grid's columns, rows, placement and wording |
 | [The graph map](skills/knowledge-graph/references/graph-map.md) | The knowledge graph's roles, sources, identifier schemes, links and class views |
+| [Roadmap overlay](docs/references/roadmap-overlay.md) | The capability increment on the architecture views, and the plateau read from it |
 
 ## Agent Skills conformance
 

@@ -198,9 +198,27 @@
       ${n.url ? `<a class="btn primary" href="${esc(n.url)}" target="_blank" rel="noopener">Open page ↗</a>` : n.stub ? '<p class="warn">Referred to, but no source holds a record for it.</p>' : (meta.expectPages || []).includes(n.role) ? '<p class="warn">No page yet, though a ' + esc(r.label.toLowerCase()) + ' should have one.</p>' : ''}
       <button class="btn" id="focus-btn">Focus here</button>
       ${props ? `<dl>${props}</dl>` : ''}
+      ${plateauNote(id)}
       ${outs.get(id).length ? '<h3>Out</h3>' + relations(outs.get(id), 'out') : ''}
       ${ins.get(id).length ? '<h3>In</h3>' + relations(ins.get(id), 'in') : ''}`;
     $('#focus-btn').onclick = () => setFocus(id);
+  }
+
+  function plateauNote(id) {
+    const lines = [];
+    for (const p of meta.plateaus || []) {
+      for (const c of p.capabilities || []) {
+        const named = (c.in_service || []).includes(id) || c.increment === id || c.capability === id || p.period === id;
+        if (!named) continue;
+        const stages = c.stage ? [c.stage] : (c.flows || []).map((f) => f.stage).filter(Boolean);
+        const stage = stages.length ? stages.join(', ') : 'not recorded';
+        const service = (c.in_service || []).length ? c.in_service.join(', ') : 'nothing in service yet';
+        lines.push(`<div class="rel"><span class="p">${esc(p.period)}</span>${esc(c.capability)} via ${esc(c.increment)}: stage ${esc(stage)}. In service: ${esc(service)}.</div>`);
+      }
+    }
+    if (!lines.length) return '';
+    const more = lines.length > 40 ? `<p class="empty">and ${lines.length - 40} more</p>` : '';
+    return '<h3>Plateau</h3>' + lines.slice(0, 40).join('') + more;
   }
 
   function showRoles() {

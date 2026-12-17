@@ -92,7 +92,7 @@ Run from the workspace root. `--map` and `--out` default to `map` and `out` in `
 
 | Command | What it does |
 |---|---|
-| `graph.mjs build [--map file] [--out dir] [--json] [--strict]` | Writes `graph.json` and `index.html`. `--json` skips the page; `--strict` exits 1 on a build warning |
+| `graph.mjs build [--map file] [--out dir] [--json] [--strict]` | Writes `graph.json` and `index.html`, including `meta.plateaus` read from the capability increments. `--json` skips the page; `--strict` exits 1 on a build warning |
 | `graph.mjs gaps [--map file] [--json]` | Lists identifiers referred to with no record, and records with no page. Exits 1 when there are any |
 | `graph.mjs show <id> [--map file]` | Prints one node and its links |
 | `graph.mjs views [--map file]` | Lists the class views the map names |

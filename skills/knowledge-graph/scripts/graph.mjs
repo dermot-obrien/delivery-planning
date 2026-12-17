@@ -98,6 +98,14 @@ async function main() {
       if (l.source === n.id) console.log(`  ${P[l.p] || l.p} -> ${l.target}`);
       if (l.target === n.id) console.log(`  <- ${l.source} ${P[l.p] || l.p}`);
     }
+    for (const p of graph.meta.plateaus || []) {
+      for (const c of p.capabilities || []) {
+        const named = c.increment === arg || c.capability === arg || p.period === arg || (c.in_service || []).includes(arg);
+        if (!named) continue;
+        const stage = c.stage || (c.flows || []).map((f) => f.stage).filter(Boolean).join(', ') || '-';
+        console.log(`  plateau ${p.period}: ${c.capability} stage ${stage}; in service ${(c.in_service || []).join(', ') || '-'}`);
+      }
+    }
     return 0;
   }
   console.error(USAGE);
