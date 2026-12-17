@@ -87,6 +87,8 @@ jobs:
           test -s build/graph/index.html
           node ../../scripts/graph.mjs build --view delivery
           test -s build/graph/delivery/index.html
+          node ../../scripts/graph.mjs roadmap --out build/roadmap.md
+          grep -q "In service at the end of 2027-Q1" build/roadmap.md
           # PAT-999 is referred to with no record, so gaps must report it and fail.
           if node ../../scripts/graph.mjs gaps; then
             echo "::error::gaps passed over a stub"; exit 1

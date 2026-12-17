@@ -6,6 +6,12 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## knowledge-graph [0.3.0] - 2026-12-17
+
+### Added
+
+- `graph.mjs roadmap` writes the roadmap view from the plateaus: for each period, every capability moved in it or before it, at the stage its latest increment left it, and everything in service by the period's end. `--period` gives one period, `--out` writes Markdown and `--json` prints the reading. A capability a period does not move is carried forward. Nothing is stored.
+
 ## knowledge-graph [0.2.3] - 2026-12-17
 
 ### Added
