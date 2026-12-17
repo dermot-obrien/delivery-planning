@@ -7,6 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build, pick, classSlug, resolveView} from '../scripts/lib/build.mjs';
 import {readIncrement, plateausFrom} from '../scripts/lib/plateau.mjs';
+import {platformsFrom, crossPlatformWarnings, lanesFrom, productPlatform} from '../scripts/lib/platforms.mjs';
 import {render} from '../scripts/lib/render.mjs';
 import {parseCsv, values} from '../scripts/lib/sources.mjs';
 
@@ -52,6 +53,9 @@ test('a capability increment is read once, and the plateau and the links are der
   assert.deepEqual(open.in_service, []);
   const view = graph.links.filter((l) => l.p === 'deliveredBy' || l.p === 'inPlateau');
   assert.equal(view.length, 3);
+  assert.deepEqual(graph.meta.platforms, []);
+  assert.deepEqual(graph.meta.epicLanes, []);
+  assert.ok(!graph.links.some((l) => l.p === 'onPlatform' || l.p === 'offeredBy'));
 });
 
 test('the plateau reading follows the increment and does not invent a store', () => {
@@ -112,6 +116,8 @@ test('the page inlines everything and escapes the data', () => {
   const html = render(graph);
   assert.ok(html.includes('d3js.org v7'));
   assert.ok(html.includes('"plateaus"'));
+  assert.ok(html.includes('"platforms"'));
+  assert.ok(html.includes('"epicLanes"'));
   assert.ok(!/<script[^>]+src=/.test(html));
   assert.ok(!html.includes('/*{{DATA}}*/'));
   const data = html.slice(html.indexOf('window.GRAPH'));
@@ -131,6 +137,8 @@ test('a class view keeps the records of those classes and the links between them
   assert.equal(g.meta.view.depth, 0);
   assert.ok(g.nodes.every((n) => n.view === n.cls));
   assert.deepEqual(g.meta.plateaus, []);
+  assert.deepEqual(g.meta.platforms, []);
+  assert.deepEqual(g.meta.epicLanes, []);
 });
 
 test('a class view takes in the classes that extend a chosen class', async () => {
@@ -163,6 +171,90 @@ test('an identifier scheme can name the class, so two classes can share a role',
   const g = await build(f, {root: ws});
   assert.equal(g.nodes.find((n) => n.id === 'PAT-999').cls, 'delivery:CapabilityIncrement');
   assert.equal(g.nodes.find((n) => n.id === 'PAT-910').cls, 'delivery:CapabilityIncrement');
+});
+
+test('a period is the platforms its increments touch, and the check skips without a layer order', async () => {
+  const records = new Map([
+    ['EP-1', {id: 'EP-1', platform: 'PL-002', lane: 'Onboarding', use_case_ids: ['UC-1'], depends_on_work_item_ids: ['EP-2'], advances_increment_ids: ['INC-2']}],
+    ['EP-2', {id: 'EP-2', platform: 'PL-003'}],
+    ['UC-1', {id: 'UC-1', capabilities: ['CAP-9', 'CAP-9']}],
+    ['UC-2', {id: 'UC-2', name: 'No capability'}],
+  ]);
+  const increments = [
+    {id: 'INC-1', lane: 'CAP-1', period: '2027-Q1', platform: 'PL-001', epic_ids: ['EP-1'], depends_on: ['PL-003', 'INC-2']},
+    {id: 'INC-2', lane: 'CAP-2', period: '2027-Q1', epic_ids: ['EP-9']},
+    {id: 'INC-3', lane: 'CAP-3', period: '2027-Q2', platform: 'not a platform'},
+  ];
+  assert.deepEqual(platformsFrom(increments, records), [
+    {period: '2027-Q1', platforms: [
+      {platform: 'PL-001', increments: ['INC-1']},
+      {platform: 'PL-002', increments: ['INC-1', 'INC-2']},
+    ]},
+  ]);
+  assert.deepEqual(platformsFrom([{id: 'INC-3', period: '2027-Q2', platform: 'Data platform'}], records), []);
+  assert.deepEqual(crossPlatformWarnings(increments, records, undefined), []);
+  assert.deepEqual(crossPlatformWarnings(increments, records, []), []);
+  assert.deepEqual(crossPlatformWarnings(increments, records, ['channel', 'experience']), []);
+  const warnings = crossPlatformWarnings(increments, records, ['PL-001', 'PL-002', 'PL-003']);
+  assert.deepEqual(warnings, [
+    'INC-1 on PL-001 depends on PL-002, which is a higher layer',
+    'INC-1 on PL-001 depends on PL-003, which is a higher layer',
+    'INC-1 on PL-002 depends on PL-003, which is a higher layer',
+    'INC-2 on PL-002 depends on PL-003, which is a higher layer',
+  ]);
+  assert.deepEqual(crossPlatformWarnings(
+    [{id: 'INC-9', period: '2027-Q1', platform: 'PL-003', depends_on: ['PL-001']}],
+    new Map(),
+    ['PL-001', 'PL-003'],
+  ), []);
+  assert.deepEqual(crossPlatformWarnings(
+    [{id: 'INC-8', period: '2027-Q1', platform: 'PL-001', depends_on: ['PL-009']}],
+    new Map(),
+    ['PL-001', 'PL-002'],
+  ), []);
+  assert.deepEqual(lanesFrom([records.get('EP-1'), {id: 'EP-3', lane: 'Reporting', use_case_ids: ['UC-missing']}, {id: 'EP-4', lane: 'Reporting', use_case_ids: ['UC-2']}], records), [
+    {epic: 'EP-1', lanes: ['CAP-9']},
+  ]);
+  assert.equal(productPlatform({platform: 'PL-004'}), 'PL-004');
+  assert.equal(productPlatform({platform: 'Data platform'}), '');
+
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kg-plat-'));
+  fs.writeFileSync(path.join(dir, 'records.json'), JSON.stringify({
+    increments: [
+      {id: 'INC-1', lane: 'CAP-1', period: '2027-Q1', platform: 'PL-001', depends_on: ['PL-002']},
+      {id: 'INC-2', lane: 'CAP-2', period: '2027-Q1'},
+    ],
+    products: [
+      {id: 'PD-1', name: 'Example', platform: 'PL-002'},
+      {id: 'PD-2', name: 'Named', platform: 'Data platform'},
+    ],
+    epics: [{id: 'EP-1', title: 'One', lane: 'Reporting', use_case_ids: ['UC-1']}],
+    useCases: [{id: 'UC-1', name: 'Order', capabilities: ['CAP-9']}],
+  }));
+  const map = {
+    roles: {},
+    sources: [
+      {file: 'records.json', select: 'increments', role: 'increment', label: 'lane'},
+      {file: 'records.json', select: 'products', role: 'product', label: 'name'},
+      {file: 'records.json', select: 'epics', role: 'epic', label: 'title'},
+      {file: 'records.json', select: 'useCases', role: 'need', label: 'name'},
+    ],
+  };
+  fs.writeFileSync(path.join(dir, 'map.json'), JSON.stringify(map));
+  const silent = await build(path.join(dir, 'map.json'), {root: ws});
+  assert.deepEqual(silent.meta.platforms, [{period: '2027-Q1', platforms: [{platform: 'PL-001', increments: ['INC-1']}]}]);
+  assert.deepEqual(silent.meta.epicLanes, [{epic: 'EP-1', lanes: ['CAP-9']}]);
+  assert.ok(silent.links.some((l) => l.source === 'INC-1' && l.p === 'onPlatform' && l.target === 'PL-001'));
+  assert.ok(silent.links.some((l) => l.source === 'PD-1' && l.p === 'offeredBy' && l.target === 'PL-002'));
+  assert.ok(!silent.links.some((l) => l.source === 'PD-2' && l.p === 'offeredBy'));
+  assert.ok(!silent.meta.warnings.some((w) => w.includes('higher layer')));
+  assert.ok(silent.meta.lanes.some((l) => l.id === 'what'));
+  map.platformLayers = ['PL-001', 'PL-002'];
+  fs.writeFileSync(path.join(dir, 'map.json'), JSON.stringify(map));
+  const warned = await build(path.join(dir, 'map.json'), {root: ws});
+  assert.ok(warned.meta.warnings.includes('INC-1 on PL-001 depends on PL-002, which is a higher layer'));
 });
 
 test('the page of a class view lays out by class', async () => {

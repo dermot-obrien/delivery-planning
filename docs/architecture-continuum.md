@@ -52,3 +52,15 @@ The names of the deliverable types stay the workspace's own. With this in place,
 The capability increment is the construct overlaid on the architecture views. A plateau is what is in service at the end of a period, read from the increments of that period and not stored beside them. Optional `element_ids` on the increment name the building blocks, services and contexts it changes beyond the lane's primary architecture building block. The primary block stays in the catalogue.
 
 The knowledge graph derives `deliveredBy` and `inPlateau` from those increments. The contract a diagram generator reads, one layer per period on the component, platform and capability views, and a roadmap view from the plateaus, is the [roadmap overlay](references/roadmap-overlay.md). This repository does not generate draw.io.
+
+## Read the platforms a period touches
+
+A period can be read as the platforms its capability increments touch, when an increment or its work item names a platform `PL-NNN`. The knowledge graph writes that reading, and only from data that is present. When no platform is named, the reading is empty. A check warns when one platform's increment depends on a higher-layer platform, against an optional layer order on the graph map. This repository does not store a layer order, and the check is skipped when the order is absent. The contract is the [platform roadmap](references/platform-roadmap.md).
+
+## Read an epic's lanes from the use cases it cites
+
+An epic's lanes can be read from the use-case mapping when the work item cites use cases and those use cases name capabilities. The mapping is not copied here. When it is absent, the epic's own lane stays as recorded. The contract is [epic lanes](references/epic-lanes.md).
+
+## Canvases generated in the continuum
+
+A use case lean canvas and a capability area canvas are generated from Architecture Continuum. They are not stored here. The contract for what each canvas reads is [canvases](references/canvases.md). This repository does not generate draw.io.

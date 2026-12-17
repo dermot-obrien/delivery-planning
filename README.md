@@ -111,6 +111,8 @@ Everything is configurable. The columns are the ladder register's rows, so a wor
 
 A capability increment may name, in `element_ids`, the building blocks, services and contexts it changes beyond its lane's primary architecture building block. The plateau for a period is read from that period's increments: each capability's stage, and what is in service. The reading, and the contract a diagram generator uses to lay the increment over the component, platform and capability views, is the [roadmap overlay](docs/references/roadmap-overlay.md).
 
+A period can also be read as the platforms its increments touch, when an increment or its work item names a platform `PL-NNN`. When none is named, that reading is empty. An epic's lanes can be read from the use cases it cites, and stay as recorded when that mapping is absent. The contracts are the [platform roadmap](docs/references/platform-roadmap.md), [epic lanes](docs/references/epic-lanes.md) and [canvases](docs/references/canvases.md).
+
 Links are configuration too: the grid is told how to find pages (an identifier manifest, a template per kind of thing, a base URL, a tracker for keys) and makes no link where there is no page, so it is not tied to any site. [examples/harbourline](skills/stage-grid/examples/harbourline/README.md) is an invented operator with six stages and its own small site, ready to open.
 
 The grid reads a work graph, `{nodes, links}`, so it does not need this bundle's planning model to be the store: anything that can write the graph, such as the [knowledge-graph](skills/knowledge-graph) skill over a workspace's own registers, will do.
@@ -125,7 +127,7 @@ node <skills>/knowledge-graph/scripts/graph.mjs build --view abb-sbb
 node <skills>/knowledge-graph/scripts/graph.mjs views
 ```
 
-A view keeps the records whose class is one of those given or extends one, and the links directly between them, one lane per class. It is written to `<out>/<name>/`, beside the whole graph. Name the views a workspace uses under `views` in its graph map; when two classes play one role, give each source its `class`, and each identifier scheme too. `stage-grid` reads the whole graph, never a view. The build also derives `deliveredBy` and `inPlateau` from each capability increment, and writes the plateau reading on the graph. See [the graph map](skills/knowledge-graph/references/graph-map.md#views).
+A view keeps the records whose class is one of those given or extends one, and the links directly between them, one lane per class. It is written to `<out>/<name>/`, beside the whole graph. Name the views a workspace uses under `views` in its graph map; when two classes play one role, give each source its `class`, and each identifier scheme too. `stage-grid` reads the whole graph, never a view. The build also derives `deliveredBy` and `inPlateau` from each capability increment, and writes the plateau, the platforms a period touches and the lanes read from use cases on the graph. See [the graph map](skills/knowledge-graph/references/graph-map.md#views).
 
 ## Documentation
 
@@ -142,6 +144,9 @@ A view keeps the records whose class is one of those given or extends one, and t
 | [stage-grid configuration](skills/stage-grid/references/configuration.md) | The stage grid's columns, rows, placement and wording |
 | [The graph map](skills/knowledge-graph/references/graph-map.md) | The knowledge graph's roles, sources, identifier schemes, links and class views |
 | [Roadmap overlay](docs/references/roadmap-overlay.md) | The capability increment on the architecture views, and the plateau read from it |
+| [Platform roadmap](docs/references/platform-roadmap.md) | The platforms a period's increments touch, and the optional higher-layer check |
+| [Epic lanes](docs/references/epic-lanes.md) | Lanes read from the use cases an epic cites, when that mapping is present |
+| [Canvases](docs/references/canvases.md) | What a use case lean canvas and a capability area canvas read from Architecture Continuum |
 
 ## Agent Skills conformance
 

@@ -106,6 +106,15 @@ async function main() {
         console.log(`  plateau ${p.period}: ${c.capability} stage ${stage}; in service ${(c.in_service || []).join(', ') || '-'}`);
       }
     }
+    for (const p of graph.meta.platforms || []) {
+      const rows = (p.platforms || []).filter((row) => row.platform === arg || (row.increments || []).includes(arg) || p.period === arg);
+      if (!rows.length) continue;
+      console.log(`  platforms ${p.period}: ${rows.map((row) => `${row.platform} via ${(row.increments || []).join(', ')}`).join('; ')}`);
+    }
+    for (const e of graph.meta.epicLanes || []) {
+      if (e.epic !== arg && !(e.lanes || []).includes(arg)) continue;
+      console.log(`  lanes ${e.epic}: ${(e.lanes || []).join(', ') || '-'}`);
+    }
     return 0;
   }
   console.error(USAGE);

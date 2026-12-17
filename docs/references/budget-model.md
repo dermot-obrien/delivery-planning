@@ -65,6 +65,12 @@ date range spans, subtracts the working days declared and the shutdown weekdays,
 whatever remains public holidays. A workspace states its own non-working time by declaring
 fewer working days than the calendar has weekdays.
 
+A row whose `type` is `sprint` may also carry `budget_share`, an optional number: that
+sprint's share of the quarter's budget. The share is not an input to the derivation above.
+When the named shares add up past the quarter's recorded `quarter_budget_points`, the run
+warns and still passes. When no budget is recorded, or no sprint names a share, the check
+is silent.
+
 ### Resourcing: one row per person per work item
 
 `stakeholder_id,name,role,allocation_pct,gross_capacity_points,leave_working_days,`

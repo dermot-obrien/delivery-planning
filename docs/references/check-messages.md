@@ -15,6 +15,7 @@ What each message from the validation and the workspace's checks means, and what
 | `D on X names no type from the register` | A product with no `deliverable_id` | Type it |
 | `X flow F records stage_to R, which the ladder does not name` | A stage outside the bound ladder | Fix the stage, or the ladder |
 | `X flow F moves down the ladder, from A to B` | A movement that loses definition | Fix the stages. A stage lost is recorded at close, not planned |
+| `WARNING the named sprint shares total N, past the quarter budget of M (...)` | The sprint rows that name a `budget_share` add up past the quarter's recorded budget | Lower the shares, or raise the recorded budget if that is what was agreed. The run still passes. When no budget is recorded, this check says nothing |
 | `WARNING X commits a flow to R but names no product for stage R` | Nothing planned would show the stage was reached | Name a product for stage R, or lower the commitment |
 | `WARNING X records no lane`, with a ladder bound | The capability area is unstated | Set `lane` |
 | `WARNING X is recorded in both work_item.yaml and ...` | Two records for one epic | Remove one. `work_item.yaml` is used meanwhile |

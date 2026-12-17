@@ -22,3 +22,5 @@ Inputs only; no derived totals stored:
 ## Formal register mode (`schema_version: 1`, optional)
 
 Declared in `[suite.quarter-planning]` of `.agents/skill-bindings.toml` (six required paths: `basis`, `calendar`, `resourcing`, `sources`, `register`, `quarterDir`; optional: `ladder`, `epicsDir`, `cardsDir`, `workItemsDir`, `requests`, `products`, `siteUrl`, `externalRefSystem`, `playbook`, `commands`, `slugPattern`, `quarterLabel`, `tolerance`, `approvalStages`, `requestStatuses`). Full column schemas are in `ontology/delivery.schema.json` and the repository's `docs/references/`.
+
+A calendar row whose `type` is `sprint` may carry an optional `budget_share`. On the products CSV, `platform` resolves to a platform when the value is `PL-NNN`. Any other text does not resolve. See the [platform roadmap](../../../docs/references/platform-roadmap.md) and the [budget model](../../../docs/references/budget-model.md).

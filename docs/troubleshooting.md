@@ -61,6 +61,7 @@ Errors are printed at the end of the report, each starting `ERROR`, and fail the
 | Message | Do |
 |---|---|
 | `the calendar totals N working days but the basis declares M` | Make the basis's `working_days` equal the sum of the calendar's |
+| `WARNING the named sprint shares total N, past the quarter budget of M (S1 N, ...)` | The `type: sprint` rows that name `budget_share` add up past `quarter_budget_points`. Lower the shares or correct the budget. The run still passes. When no budget is recorded, the check is silent |
 | `points_at_full_allocation is N but the basis derives M from working days, usable fraction and person-days per point` | Set it to `working_days x usable_fraction / person_days_per_point` |
 | `<name>: the register records gross capacity N, but a P percent allocation of M points gives G` | Correct `gross_capacity_points` in the resourcing register |
 | `<name>: the register records an adjustment of N points, but L working days of leave at P percent allocation gives A` | Correct `adjustment_points`; leave is stated in days and the points follow |

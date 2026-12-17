@@ -9,7 +9,7 @@ What this skill reads, so any workspace can supply it, whether or not it uses a 
 | Binding | What it is | Shape |
 |---|---|---|
 | `sources` | A folder holding the planning model | The three YAML files below |
-| `calendar` | The quarter's calendar | CSV: `period_id, type, start, end, working_days, note` |
+| `calendar` | The quarter's calendar | CSV: `period_id, type, start, end, working_days, note`, and optional `budget_share` on a `type` of `sprint` |
 | `basis` | The quarter's planning assumptions | CSV: `parameter, value, unit, basis`, with at least `working_days` and `usable_fraction` |
 | `resourcing` | One row per person per piece of work | CSV: `stakeholder_id, name, role, allocation_pct, gross_capacity_points, leave_working_days, adjustment_points, capacity_points, work_item_id, share_of_allocation_pct, counts_against_enabler_capacity, adjustment_reason` |
 | `register` | The deliverable types an epic can produce | CSV: `id, name, stages, base_story_points, used, description` |

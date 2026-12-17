@@ -18,6 +18,7 @@ python <skill>/bin/quarter.py --quarter <slug> --backlog         # WSJF feature 
 - Stage 1 (budget): `calendar`, `basis` and `resourcing` derive each person's capacity (`src/capacity.py`) and split it down into `budget_points` per epic.
 - Stage 2 (elaboration): deliverables take points from `register` (`base_story_points`) or explicit `points` (requiring `points_override_reason`) and roll up into `planned_points`.
 - Sections 1 to 4 (period, resources, quarter budget, epic budgets) and register/approval integrity rules exit `1` on disagreement; sections 5 and 6 (elaboration and person load) report over-subscription without failing.
+- A sprint row may carry an optional `budget_share`. The check warns when the named shares add up past the quarter's recorded budget, and is silent when no budget is recorded. The warning does not fail the run.
 
 ## Bridging AAW work items in register mode
 

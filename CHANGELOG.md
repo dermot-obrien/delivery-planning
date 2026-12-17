@@ -6,6 +6,19 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## knowledge-graph [0.2.3] - 2026-12-17
+
+### Added
+
+- Delivery ontology 1.5.0, additive: optional `platform` and `depends_on` on `CapabilityIncrement`, optional `platform` and `use_case_ids` on an epic, optional `budget_share` on `CalendarPeriod`, and derived `PlatformTouch`, `PlatformRoadmap` and `EpicLanes`. A product's `platform` resolves to `PL-NNN` when the value has that form.
+- The build writes `meta.platforms` from platforms named on a period's increments and their work items, and `meta.epicLanes` from use cases those epics cite. Both readings are empty when the data is absent. An optional `platformLayers` list warns on a dependency to a higher layer, and is skipped when absent. See `docs/references/platform-roadmap.md`, `docs/references/epic-lanes.md` and `docs/references/canvases.md`.
+
+## quarter-planning [3.8.2] - 2026-12-17
+
+### Added
+
+- A sprint planning period may carry `budget_share`. The check warns when the named shares add up past the quarter's recorded budget, and says nothing when no budget is recorded.
+
 ## knowledge-graph [0.2.2] - 2026-12-17
 
 ### Added

@@ -88,6 +88,9 @@ def main():
         check("a product matches Product",
               {"id": "PD-001", "name": "Example product", "platform": "PL-001", "team": "Team A"},
               "Product", True, tmp)
+        check("a product whose platform is not an id still matches Product",
+              {"id": "PD-002", "name": "Named product", "platform": "Data platform"},
+              "Product", True, tmp)
         request = {"id": "FRQ-001", "title": "Example request", "product": "PD-001", "epic": "EP-001",
                    "status": "backlog", "requested_by": "ana", "value": "8",
                    "time_criticality": "5", "risk_reduction": "3", "job_size": "5"}
@@ -137,6 +140,10 @@ def main():
         x["element_ids"] = ["BB-14", "CTX-1"]
         check("an increment may name further elements", x, "CapabilityIncrement", True, tmp)
         x = copy.deepcopy(increment)
+        x["platform"] = "PL-001"
+        x["depends_on"] = ["PL-002", "CI-2027-Q1-LN2"]
+        check("an increment may name a platform and what it depends on", x, "CapabilityIncrement", True, tmp)
+        x = copy.deepcopy(increment)
         x["element_ids"] = "BB-14"
         check("element_ids must be a list", x, "CapabilityIncrement", False, tmp)
         check("a plateau matches Plateau",
@@ -146,6 +153,23 @@ def main():
                    "in_service": ["LN-1", "BB-14"]}]},
               "Plateau", True, tmp)
         check("a plateau with no period is refused", {"capabilities": []}, "Plateau", False, tmp)
+        check("a platform roadmap matches PlatformRoadmap",
+              {"period": "2027-Q1", "platforms": [{"platform": "PL-001", "increments": ["CI-2027-Q1-LN1"]}]},
+              "PlatformRoadmap", True, tmp)
+        check("epic lanes match EpicLanes",
+              {"epic": "WI-002", "lanes": ["LN-1"]}, "EpicLanes", True, tmp)
+        x = copy.deepcopy(progress)
+        x["use_case_ids"] = ["UC-1"]
+        x["platform"] = "PL-003"
+        check("an epic may cite use cases and a platform", x, "Epic", True, tmp)
+        check("a sprint may name a share of the budget",
+              {"period_id": "S1", "type": "sprint", "start": "2027-01-04", "end": "2027-01-15",
+               "working_days": "10", "budget_share": "12.5"},
+              "CalendarPeriod", True, tmp)
+        check("a sprint may name no share",
+              {"period_id": "S2", "type": "sprint", "start": "2027-01-18", "end": "2027-01-29",
+               "working_days": 10},
+              "CalendarPeriod", True, tmp)
         check("the old rung names still validate", {"rung": "R2", "name": "Bounded"}, "LadderRung", True, tmp)
         check("a type can be produced at several stages",
               {"id": "plan", "name": "Plan", "stages": "R1;R2", "base_story_points": 1}, "DeliverableType", True, tmp)

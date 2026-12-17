@@ -4,7 +4,7 @@ description: Build a clickable knowledge graph of a workspace's work and what it
 license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.0; see LICENSE and NOTICE. The bundled d3 is ISC; see assets/vendor/d3.LICENSE.
 compatibility: Node 18+. Uses the ontology skill from the same bundle when it is installed beside this one. Reading YAML records needs the yaml or js-yaml package in the workspace; CSV and JSON need nothing.
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
   homepage: https://github.com/dermot-obrien/delivery-planning
   x-skill-requires: "pkg:generic/dermot-obrien/delivery-planning/ontology ^0.1.0"
 ---
@@ -77,6 +77,10 @@ When two classes play one role, such as architecture and solution building block
 ## Derived from a capability increment
 
 `deliveredBy` and `inPlateau` are not fields a workspace stores on an architecture element. The build reads them from each capability increment: `element_ids` for what the increment changes beyond the lane's primary building block, and the period, flows and outcomes for the plateau. `meta.plateaus` is that reading, one period at a time. The rule is in [references/graph-map.md](references/graph-map.md).
+
+`onPlatform` is read the same way. A period's platforms are the `PL-NNN` values named on its increments or on the work items that carry them. `meta.platforms` is that reading, and it is empty when no platform is named. An optional `platformLayers` list on the map, from the lower layer to the higher, warns when an increment depends on a higher layer. When the list is absent, the check is skipped. `offeredBy` resolves a product's `platform` when it is `PL-NNN`.
+
+`meta.epicLanes` is an epic's lanes read from the use cases it cites, when those use cases name capabilities. When that mapping is absent, the epic's own lane stays as recorded. The layout lanes stay in `meta.lanes`.
 
 ## Rules
 
