@@ -16,6 +16,5 @@
 | [Roadmap overlay](references/roadmap-overlay.md) | Read a plateau from capability increments, and the contract a diagram generator reads |
 | [Platform roadmap](references/platform-roadmap.md) | Read the platforms a period's increments touch, and the optional higher-layer check |
 | [Epic lanes](references/epic-lanes.md) | Read an epic's lanes from the use cases it cites |
-| [Canvases](references/canvases.md) | See what a use case lean canvas and a capability area canvas read |
 
 Installing the skill for your agent is in the [README](../README.md#install). The rules the agent follows are in the skill's own [references](../skills/quarter-planning/references).

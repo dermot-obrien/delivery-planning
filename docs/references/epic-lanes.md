@@ -14,4 +14,4 @@ When none of the cited use cases are present, or none of them names a capability
 
 ## What is not stored here
 
-The use-case mapping belongs to the workspace that holds the use cases, or to Architecture Continuum when that is where they are defined. This repository does not keep a copy of it. The graph reads the records the graph map already points at, at build time, and drops the reading when those records are not there.
+The use-case mapping belongs to the workspace that holds the use cases, or to the framework that defines them. This repository does not keep a copy of it. The graph reads the records the graph map already points at, at build time, and drops the reading when those records are not there.

@@ -146,7 +146,6 @@ A view keeps the records whose class is one of those given or extends one, and t
 | [Roadmap overlay](docs/references/roadmap-overlay.md) | The capability increment on the architecture views, and the plateau read from it |
 | [Platform roadmap](docs/references/platform-roadmap.md) | The platforms a period's increments touch, and the optional higher-layer check |
 | [Epic lanes](docs/references/epic-lanes.md) | Lanes read from the use cases an epic cites, when that mapping is present |
-| [Canvases](docs/references/canvases.md) | What a use case lean canvas and a capability area canvas read from Architecture Continuum |
 
 ## Agent Skills conformance
 
