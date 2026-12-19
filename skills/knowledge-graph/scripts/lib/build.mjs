@@ -19,7 +19,7 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {readFile, select, matches, values, parseCsv} from './sources.mjs';
 import {plateausFrom, readIncrement} from './plateau.mjs';
-import {platformsFrom, crossPlatformWarnings, touchedPlatforms, lanesFrom, productPlatform} from './platforms.mjs';
+import {platformsFrom, crossPlatformWarnings, touchedPlatforms, lanesFrom, productPlatform, platformPattern} from './platforms.mjs';
 
 export const SKILL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MATCHES = ['exactMatch', 'closeMatch', 'broadMatch', 'narrowMatch', 'relatedMatch'];
@@ -125,6 +125,9 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
   const selection = resolveView(map, {view: viewName, classes});
   const vocab = loadRoles();
   const warnings = [];
+  // A value is a platform id only when it matches the map's platformIdPattern; without one,
+  // no value is, and every platform reading is empty.
+  const platformIds = platformPattern(map, warnings);
 
   // The ontology: what each role's class is, and what it says about itself.
   const loader = await ontologyLoader();
@@ -228,13 +231,13 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
   }
 
   // onPlatform is read from the increment or its work item. offeredBy is read from a
-  // product whose platform field is a PL-NNN. Neither link is stored on the record.
+  // product whose platform field is a platform id. Neither link is stored on the record.
   for (const [id, rec] of incrementRecords) {
     if (!nodes.has(id)) continue;
-    for (const platform of touchedPlatforms(rec, recordsById)) pending.push({from: id, to: platform, p: 'onPlatform'});
+    for (const platform of touchedPlatforms(rec, recordsById, platformIds)) pending.push({from: id, to: platform, p: 'onPlatform'});
   }
   for (const [id, rec] of productRecords) {
-    const platform = productPlatform(rec);
+    const platform = productPlatform(rec, platformIds);
     if (!platform || !nodes.has(id)) continue;
     pending.push({from: id, to: platform, p: 'offeredBy'});
   }
@@ -290,7 +293,7 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
     .map((p) => ({...p, capabilities: p.capabilities.filter((c) => nodes.has(c.increment))}))
     .filter((p) => p.capabilities.length);
   const visibleIncrements = [...incrementRecords.values()].filter((rec) => nodes.has(textId(rec.id)));
-  const platforms = platformsFrom(visibleIncrements, recordsById)
+  const platforms = platformsFrom(visibleIncrements, recordsById, platformIds)
     .map((p) => ({
       ...p,
       platforms: p.platforms
@@ -300,7 +303,7 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
     .filter((p) => p.platforms.length);
   const epicLanes = lanesFrom([...epicRecords.values()], recordsById).filter((row) => nodes.has(row.epic));
   // The layer order is optional. Absent, and the check adds no warning.
-  for (const w of crossPlatformWarnings(visibleIncrements, recordsById, map.platformLayers)) warnings.push(w);
+  for (const w of crossPlatformWarnings(visibleIncrements, recordsById, map.platformLayers, platformIds)) warnings.push(w);
 
   // Pages: the record's own route, else the site's identifier manifest.
   const L = map.links || {};

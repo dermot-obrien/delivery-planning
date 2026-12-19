@@ -3,7 +3,9 @@
 
 /**
  * Readings taken from capability increments and the work items that carry them.
- * Nothing here is stored. A platform is a PL-NNN. Any other text is not a platform id.
+ * Nothing here is stored. A value is a platform id when it matches the workspace's platform
+ * id pattern, the graph map's `platformIdPattern`. With no pattern, no value is a platform id
+ * and every platform reading is empty.
  *
  * A period's platforms are the platforms its increments touch: the platform named
  * on the increment, or on a work item the increment names. When no platform is
@@ -18,7 +20,20 @@
  * the epic's own lane is left as recorded and no derived lanes are produced.
  */
 
-const PLATFORM = /^PL-[0-9]+$/;
+/**
+ * The workspace's platform id pattern from the graph map, or null when the map sets none.
+ * A pattern that is not a valid regular expression is reported in `problems` and ignored.
+ */
+export function platformPattern(map, problems = []) {
+  const src = map && typeof map.platformIdPattern === 'string' ? map.platformIdPattern.trim() : '';
+  if (!src) return null;
+  try {
+    return new RegExp(src);
+  } catch (e) {
+    problems.push(`platformIdPattern: ${src} is not a regular expression, so no value is read as a platform`);
+    return null;
+  }
+}
 
 function text(v) {
   return v === undefined || v === null ? '' : String(v).trim();
@@ -30,18 +45,18 @@ function list(v) {
   return s ? [s] : [];
 }
 
-/** A platform id, or empty when the value is not PL-NNN. */
-export function platformId(v) {
+/** A platform id, or empty when the value does not match the pattern, or there is none. */
+export function platformId(v, pattern) {
   const s = text(v);
-  return PLATFORM.test(s) ? s : '';
+  return pattern && s && pattern.test(s) ? s : '';
 }
 
 /** Platforms a record names, in the order they appear. `platform_id` is read where a record uses that name. */
-export function namedPlatforms(record) {
+export function namedPlatforms(record, pattern) {
   if (!record || typeof record !== 'object') return [];
   const found = [];
   const add = (v) => {
-    const id = platformId(v);
+    const id = platformId(v, pattern);
     if (id && !found.includes(id)) found.push(id);
   };
   add(record.platform);
@@ -70,12 +85,12 @@ function workItemsOf(increment, recordsById) {
 }
 
 /** Platforms an increment touches: its own, then those of the work items that carry it. */
-export function touchedPlatforms(increment, recordsById) {
+export function touchedPlatforms(increment, recordsById, pattern) {
   const found = [];
   const add = (id) => { if (id && !found.includes(id)) found.push(id); };
-  for (const id of namedPlatforms(increment)) add(id);
+  for (const id of namedPlatforms(increment, pattern)) add(id);
   for (const rec of workItemsOf(increment, recordsById)) {
-    for (const id of namedPlatforms(rec)) add(id);
+    for (const id of namedPlatforms(rec, pattern)) add(id);
   }
   return found;
 }
@@ -84,13 +99,13 @@ export function touchedPlatforms(increment, recordsById) {
  * One entry per period that touches a platform. Periods and platforms are ordered
  * by their labels. Empty when no increment and no work item names a platform.
  */
-export function platformsFrom(increments, recordsById) {
+export function platformsFrom(increments, recordsById, pattern) {
   const byPeriod = new Map();
   for (const rec of increments || []) {
     if (!rec || typeof rec !== 'object') continue;
     const period = text(rec.period);
     const increment = text(rec.id);
-    const platforms = touchedPlatforms(rec, recordsById);
+    const platforms = touchedPlatforms(rec, recordsById, pattern);
     if (!period || !increment || !platforms.length) continue;
     if (!byPeriod.has(period)) byPeriod.set(period, new Map());
     const row = byPeriod.get(period);
@@ -114,13 +129,13 @@ function dependencyIds(record) {
   return [...list(record && record.depends_on), ...list(record && record.depends_on_work_item_ids)];
 }
 
-/** Platforms a dependency id names: itself when it is PL-NNN, otherwise the platforms of that record. */
-function platformsOfTarget(id, incrementsById, recordsById) {
-  const direct = platformId(id);
+/** Platforms a dependency id names: itself when it is a platform id, otherwise the platforms of that record. */
+function platformsOfTarget(id, incrementsById, recordsById, pattern) {
+  const direct = platformId(id, pattern);
   if (direct) return [direct];
   const increment = incrementsById.get(id);
-  if (increment) return touchedPlatforms(increment, recordsById);
-  return namedPlatforms(recordOf(recordsById, id));
+  if (increment) return touchedPlatforms(increment, recordsById, pattern);
+  return namedPlatforms(recordOf(recordsById, id), pattern);
 }
 
 /**
@@ -128,11 +143,11 @@ function platformsOfTarget(id, incrementsById, recordsById) {
  * `layerOrder` lists platform ids from the lower layer to the higher. Absent, or
  * not a list, and the check returns nothing.
  */
-export function crossPlatformWarnings(increments, recordsById, layerOrder) {
-  if (!Array.isArray(layerOrder) || !layerOrder.length) return [];
+export function crossPlatformWarnings(increments, recordsById, layerOrder, pattern) {
+  if (!pattern || !Array.isArray(layerOrder) || !layerOrder.length) return [];
   const rank = new Map();
   layerOrder.forEach((id, i) => {
-    const platform = platformId(id);
+    const platform = platformId(id, pattern);
     if (platform && !rank.has(platform)) rank.set(platform, i);
   });
   if (!rank.size) return [];
@@ -144,12 +159,12 @@ export function crossPlatformWarnings(increments, recordsById, layerOrder) {
   const warnings = [];
   for (const rec of increments || []) {
     const increment = text(rec && rec.id);
-    const homes = touchedPlatforms(rec, recordsById).filter((platform) => rank.has(platform));
+    const homes = touchedPlatforms(rec, recordsById, pattern).filter((platform) => rank.has(platform));
     if (!increment || !homes.length) continue;
     const deps = new Set();
     const consider = (record) => {
       for (const id of dependencyIds(record)) {
-        for (const platform of platformsOfTarget(id, incrementsById, recordsById)) deps.add(platform);
+        for (const platform of platformsOfTarget(id, incrementsById, recordsById, pattern)) deps.add(platform);
       }
     };
     consider(rec);
@@ -164,9 +179,9 @@ export function crossPlatformWarnings(increments, recordsById, layerOrder) {
   return warnings;
 }
 
-/** The platform a product resolves to, when its platform field is PL-NNN. */
-export function productPlatform(record) {
-  return platformId(record && record.platform);
+/** The platform a product resolves to, when its platform field is a platform id. */
+export function productPlatform(record, pattern) {
+  return platformId(record && record.platform, pattern);
 }
 
 function capabilitiesOf(useCase) {

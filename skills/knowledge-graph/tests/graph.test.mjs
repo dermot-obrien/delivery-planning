@@ -7,7 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build, pick, classSlug, resolveView} from '../scripts/lib/build.mjs';
 import {readIncrement, plateausFrom} from '../scripts/lib/plateau.mjs';
-import {platformsFrom, crossPlatformWarnings, lanesFrom, productPlatform} from '../scripts/lib/platforms.mjs';
+import {platformsFrom, crossPlatformWarnings, lanesFrom, productPlatform, platformPattern} from '../scripts/lib/platforms.mjs';
 import {render} from '../scripts/lib/render.mjs';
 import {parseCsv, values} from '../scripts/lib/sources.mjs';
 
@@ -173,61 +173,72 @@ test('an identifier scheme can name the class, so two classes can share a role',
   assert.equal(g.nodes.find((n) => n.id === 'PAT-910').cls, 'delivery:CapabilityIncrement');
 });
 
-test('a period is the platforms its increments touch, and the check skips without a layer order', async () => {
+test('a period is the platforms its increments touch, read with the workspace\'s platform id pattern, and the check skips without a layer order', async () => {
+  const PF = /^PF-[0-9]+$/;
   const records = new Map([
-    ['EP-1', {id: 'EP-1', platform: 'PL-002', lane: 'Onboarding', use_case_ids: ['UC-1'], depends_on_work_item_ids: ['EP-2'], advances_increment_ids: ['INC-2']}],
-    ['EP-2', {id: 'EP-2', platform: 'PL-003'}],
+    ['EP-1', {id: 'EP-1', platform: 'PF-002', lane: 'Onboarding', use_case_ids: ['UC-1'], depends_on_work_item_ids: ['EP-2'], advances_increment_ids: ['INC-2']}],
+    ['EP-2', {id: 'EP-2', platform: 'PF-003'}],
     ['UC-1', {id: 'UC-1', capabilities: ['CAP-9', 'CAP-9']}],
     ['UC-2', {id: 'UC-2', name: 'No capability'}],
   ]);
   const increments = [
-    {id: 'INC-1', lane: 'CAP-1', period: '2027-Q1', platform: 'PL-001', epic_ids: ['EP-1'], depends_on: ['PL-003', 'INC-2']},
+    {id: 'INC-1', lane: 'CAP-1', period: '2027-Q1', platform: 'PF-001', epic_ids: ['EP-1'], depends_on: ['PF-003', 'INC-2']},
     {id: 'INC-2', lane: 'CAP-2', period: '2027-Q1', epic_ids: ['EP-9']},
     {id: 'INC-3', lane: 'CAP-3', period: '2027-Q2', platform: 'not a platform'},
   ];
-  assert.deepEqual(platformsFrom(increments, records), [
+  assert.deepEqual(platformsFrom(increments, records, PF), [
     {period: '2027-Q1', platforms: [
-      {platform: 'PL-001', increments: ['INC-1']},
-      {platform: 'PL-002', increments: ['INC-1', 'INC-2']},
+      {platform: 'PF-001', increments: ['INC-1']},
+      {platform: 'PF-002', increments: ['INC-1', 'INC-2']},
     ]},
   ]);
-  assert.deepEqual(platformsFrom([{id: 'INC-3', period: '2027-Q2', platform: 'Data platform'}], records), []);
-  assert.deepEqual(crossPlatformWarnings(increments, records, undefined), []);
-  assert.deepEqual(crossPlatformWarnings(increments, records, []), []);
-  assert.deepEqual(crossPlatformWarnings(increments, records, ['channel', 'experience']), []);
-  const warnings = crossPlatformWarnings(increments, records, ['PL-001', 'PL-002', 'PL-003']);
+  assert.deepEqual(platformsFrom([{id: 'INC-3', period: '2027-Q2', platform: 'Data platform'}], records, PF), []);
+  assert.deepEqual(crossPlatformWarnings(increments, records, undefined, PF), []);
+  assert.deepEqual(crossPlatformWarnings(increments, records, [], PF), []);
+  assert.deepEqual(crossPlatformWarnings(increments, records, ['channel', 'experience'], PF), []);
+  const warnings = crossPlatformWarnings(increments, records, ['PF-001', 'PF-002', 'PF-003'], PF);
   assert.deepEqual(warnings, [
-    'INC-1 on PL-001 depends on PL-002, which is a higher layer',
-    'INC-1 on PL-001 depends on PL-003, which is a higher layer',
-    'INC-1 on PL-002 depends on PL-003, which is a higher layer',
-    'INC-2 on PL-002 depends on PL-003, which is a higher layer',
+    'INC-1 on PF-001 depends on PF-002, which is a higher layer',
+    'INC-1 on PF-001 depends on PF-003, which is a higher layer',
+    'INC-1 on PF-002 depends on PF-003, which is a higher layer',
+    'INC-2 on PF-002 depends on PF-003, which is a higher layer',
   ]);
   assert.deepEqual(crossPlatformWarnings(
-    [{id: 'INC-9', period: '2027-Q1', platform: 'PL-003', depends_on: ['PL-001']}],
+    [{id: 'INC-9', period: '2027-Q1', platform: 'PF-003', depends_on: ['PF-001']}],
     new Map(),
-    ['PL-001', 'PL-003'],
+    ['PF-001', 'PF-003'],
+    PF,
   ), []);
   assert.deepEqual(crossPlatformWarnings(
-    [{id: 'INC-8', period: '2027-Q1', platform: 'PL-001', depends_on: ['PL-009']}],
+    [{id: 'INC-8', period: '2027-Q1', platform: 'PF-001', depends_on: ['PF-009']}],
     new Map(),
-    ['PL-001', 'PL-002'],
+    ['PF-001', 'PF-002'],
+    PF,
   ), []);
   assert.deepEqual(lanesFrom([records.get('EP-1'), {id: 'EP-3', lane: 'Reporting', use_case_ids: ['UC-missing']}, {id: 'EP-4', lane: 'Reporting', use_case_ids: ['UC-2']}], records), [
     {epic: 'EP-1', lanes: ['CAP-9']},
   ]);
-  assert.equal(productPlatform({platform: 'PL-004'}), 'PL-004');
-  assert.equal(productPlatform({platform: 'Data platform'}), '');
+  assert.equal(productPlatform({platform: 'PF-004'}, PF), 'PF-004');
+  assert.equal(productPlatform({platform: 'Data platform'}, PF), '');
+  // With no pattern, no value is a platform id.
+  assert.deepEqual(platformsFrom(increments, records), []);
+  assert.equal(productPlatform({platform: 'PF-004'}), '');
+  assert.deepEqual(crossPlatformWarnings(increments, records, ['PF-001', 'PF-002'], null), []);
+  assert.equal(platformPattern({}), null);
+  const problems = [];
+  assert.equal(platformPattern({platformIdPattern: '(unclosed'}, problems), null);
+  assert.equal(problems.length, 1);
 
   const fs = await import('node:fs');
   const os = await import('node:os');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kg-plat-'));
   fs.writeFileSync(path.join(dir, 'records.json'), JSON.stringify({
     increments: [
-      {id: 'INC-1', lane: 'CAP-1', period: '2027-Q1', platform: 'PL-001', depends_on: ['PL-002']},
+      {id: 'INC-1', lane: 'CAP-1', period: '2027-Q1', platform: 'PF-001', depends_on: ['PF-002']},
       {id: 'INC-2', lane: 'CAP-2', period: '2027-Q1'},
     ],
     products: [
-      {id: 'PD-1', name: 'Example', platform: 'PL-002'},
+      {id: 'PD-1', name: 'Example', platform: 'PF-002'},
       {id: 'PD-2', name: 'Named', platform: 'Data platform'},
     ],
     epics: [{id: 'EP-1', title: 'One', lane: 'Reporting', use_case_ids: ['UC-1']}],
@@ -243,18 +254,23 @@ test('a period is the platforms its increments touch, and the check skips withou
     ],
   };
   fs.writeFileSync(path.join(dir, 'map.json'), JSON.stringify(map));
+  const unset = await build(path.join(dir, 'map.json'), {root: ws});
+  assert.deepEqual(unset.meta.platforms, []);
+  assert.ok(!unset.links.some((l) => l.p === 'onPlatform' || l.p === 'offeredBy'));
+  map.platformIdPattern = '^PF-[0-9]+$';
+  fs.writeFileSync(path.join(dir, 'map.json'), JSON.stringify(map));
   const silent = await build(path.join(dir, 'map.json'), {root: ws});
-  assert.deepEqual(silent.meta.platforms, [{period: '2027-Q1', platforms: [{platform: 'PL-001', increments: ['INC-1']}]}]);
+  assert.deepEqual(silent.meta.platforms, [{period: '2027-Q1', platforms: [{platform: 'PF-001', increments: ['INC-1']}]}]);
   assert.deepEqual(silent.meta.epicLanes, [{epic: 'EP-1', lanes: ['CAP-9']}]);
-  assert.ok(silent.links.some((l) => l.source === 'INC-1' && l.p === 'onPlatform' && l.target === 'PL-001'));
-  assert.ok(silent.links.some((l) => l.source === 'PD-1' && l.p === 'offeredBy' && l.target === 'PL-002'));
+  assert.ok(silent.links.some((l) => l.source === 'INC-1' && l.p === 'onPlatform' && l.target === 'PF-001'));
+  assert.ok(silent.links.some((l) => l.source === 'PD-1' && l.p === 'offeredBy' && l.target === 'PF-002'));
   assert.ok(!silent.links.some((l) => l.source === 'PD-2' && l.p === 'offeredBy'));
   assert.ok(!silent.meta.warnings.some((w) => w.includes('higher layer')));
   assert.ok(silent.meta.lanes.some((l) => l.id === 'what'));
-  map.platformLayers = ['PL-001', 'PL-002'];
+  map.platformLayers = ['PF-001', 'PF-002'];
   fs.writeFileSync(path.join(dir, 'map.json'), JSON.stringify(map));
   const warned = await build(path.join(dir, 'map.json'), {root: ws});
-  assert.ok(warned.meta.warnings.includes('INC-1 on PL-001 depends on PL-002, which is a higher layer'));
+  assert.ok(warned.meta.warnings.includes('INC-1 on PF-001 depends on PF-002, which is a higher layer'));
 });
 
 test('the page of a class view lays out by class', async () => {
