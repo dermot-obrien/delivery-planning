@@ -6,6 +6,12 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## delivery-ontology [1.7.0] - 2026-12-20
+
+### Added
+
+- `WorkItem`, `Activity`, `Deliverable` and `Initiative`: the work layer's types passed on unchanged, so a layer above this one, such as the architecture continuum, reaches the work layer only through this one.
+
 ## delivery-ontology [1.6.0] - 2026-12-20
 
 ### Added

@@ -151,6 +151,7 @@ def main():
         check("an increment may name the initiatives that carry it", x, "CapabilityIncrement", True, tmp)
         x["initiative_ids"] = "IN-001"
         check("initiative_ids must be a list", x, "CapabilityIncrement", False, tmp)
+        check("the work layer's WorkItem is passed on", {"schema_version": 4, "work_item_id": "WI-002", "title": "Orders", "status": "planning", "work_item_level": "workstream"}, "WorkItem", True, tmp)
         team = {"id": "TM-1", "name": "Orders", "type": "stream-aligned", "member_ids": ["SH-1"]}
         check("a team matches Team", team, "Team", True, tmp)
         check("a team with no name is refused", {"id": "TM-1"}, "Team", False, tmp)
