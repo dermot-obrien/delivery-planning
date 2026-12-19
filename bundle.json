@@ -91,7 +91,7 @@
     }
   ],
   "ontology": {
-    "id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.7.0",
+    "id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.7.1",
     "path": "ontology/delivery.schema.json",
     "extends": [
       {

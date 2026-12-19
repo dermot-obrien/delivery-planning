@@ -6,6 +6,12 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## delivery-ontology [1.7.1] - 2026-12-20
+
+### Changed
+
+- The schema's note on programme, milestone, gate, commitment and slip types no longer names the layer that still defines them. The vendored work ontology is 1.5.0, where an outcome measure id is free-form. The canvases page moves to Architecture Continuum's Delivery Planning seam, since the canvases are that framework's.
+
 ## delivery-ontology [1.7.0] - 2026-12-20
 
 ### Added
