@@ -6,6 +6,18 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## delivery-ontology [1.6.0] - 2026-12-20
+
+### Added
+
+- `Team`, with an optional type from Team Topologies (stream-aligned, platform, enabling, complicated-subsystem) and its members; an allocation may name its `team`, and a product's `team` may be a team's id.
+- `initiative_ids` on `CapabilityIncrement`: the initiatives that carry it, held on the increment because the work layer names nothing above it.
+
+### Changed
+
+- The ontology names nothing of a framework above it. A lane, a stage, a platform and an element are described in the workspace's own terms, without `PL-NNN`, the definition ladder or building blocks; the architecture continuum types them by extending these definitions. No field, type or requirement changes.
+- `docs/architecture-continuum.md` points to the continuum's own seam standard, which now holds the binding.
+
 ## knowledge-graph [0.3.0] - 2026-12-17
 
 ### Added

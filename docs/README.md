@@ -12,7 +12,7 @@
 | [Commands](commands.md) | Look up a script, flag or exit code |
 | [Troubleshooting](troubleshooting.md) | Find a message the scripts printed and what to do about it |
 | [Examples](examples.md) | Find a working example of each part |
-| [Using with Architecture Continuum](architecture-continuum.md) | Frame epics against the continuum's definition ladder and outcome measures |
+| [Using with Architecture Continuum](architecture-continuum.md) | Where the binding with Architecture Continuum lives, and why Delivery Planning names nothing of it |
 | [Roadmap overlay](references/roadmap-overlay.md) | Read a plateau from capability increments, and the contract a diagram generator reads |
 | [Platform roadmap](references/platform-roadmap.md) | Read the platforms a period's increments touch, and the optional higher-layer check |
 | [Epic lanes](references/epic-lanes.md) | Read an epic's lanes from the use cases it cites |
