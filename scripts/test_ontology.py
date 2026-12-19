@@ -146,6 +146,17 @@ def main():
         x = copy.deepcopy(increment)
         x["element_ids"] = "BB-14"
         check("element_ids must be a list", x, "CapabilityIncrement", False, tmp)
+        x = copy.deepcopy(increment)
+        x["initiative_ids"] = ["IN-001"]
+        check("an increment may name the initiatives that carry it", x, "CapabilityIncrement", True, tmp)
+        x["initiative_ids"] = "IN-001"
+        check("initiative_ids must be a list", x, "CapabilityIncrement", False, tmp)
+        team = {"id": "TM-1", "name": "Orders", "type": "stream-aligned", "member_ids": ["SH-1"]}
+        check("a team matches Team", team, "Team", True, tmp)
+        check("a team with no name is refused", {"id": "TM-1"}, "Team", False, tmp)
+        check("a team type outside Team Topologies is refused", dict(team, type="squad"), "Team", False, tmp)
+        check("an allocation may name its team",
+              {"stakeholder_id": "SH-1", "work_item_id": "WI-002", "share_of_allocation_pct": 50, "team": "TM-1"}, "Allocation", True, tmp)
         check("a plateau matches Plateau",
               {"period": "2027-Q1", "capabilities": [
                   {"capability": "LN-1", "increment": "CI-2027-Q1-LN1", "stage": "R4",
