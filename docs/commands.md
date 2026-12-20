@@ -184,6 +184,8 @@ For contributors, run from the repository root. CI runs all of them.
 | `node scripts/validate-bundle.mjs --run-checks <workspace> [--skills <dir>] [bundleDir]` | Runs each skill's post-install check in `<workspace>`, as an installer would |
 | `node scripts/validate-bundle.mjs ... --schemas <dir>` | In any form, loads more schemas by `$id`. Repeatable |
 | `node scripts/validate-bundle.mjs --help` | Prints the usage above |
+| `node scripts/tag-skill-releases.mjs [--create \| --push] [--root <dir>]` | Prints each skill whose current version has no `<skill>--v<version>` tag. `--create` writes the missing annotated tags. `--push` writes them and pushes each new tag. Exit 1 when a version disagrees or `CHANGELOG.md` has no heading for that version. The Release workflow runs `--push` on `main` |
+| `node --test scripts/test-tag-skill-releases.mjs` | The skill-release tagger |
 | `node --test skills/ontology/tests/ontology.test.mjs skills/knowledge-graph/tests/graph.test.mjs` | The ontology and knowledge-graph tests, including class views |
 | `node --test skills/stage-grid/tests/stage-grid.test.mjs` | The stage-grid tests |
 | `node ../../../ontology/scripts/check.mjs` and `node ../../scripts/check.mjs`, from `skills/knowledge-graph/examples/workspace/` | The `ontology` and `knowledge-graph` post-install checks on the worked example, before CI builds its graph, views and roadmap |
