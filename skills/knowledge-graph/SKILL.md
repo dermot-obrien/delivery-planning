@@ -78,7 +78,7 @@ When two classes play one role, such as architecture and solution building block
 
 ## Derived from a capability increment
 
-`deliveredBy` and `inPlateau` are not fields a workspace stores on an architecture element. The build reads them from each capability increment: `element_ids` for what the increment changes beyond the lane's primary building block, and the period, flows and outcomes for the plateau. `meta.plateaus` is that reading, one period at a time. The rule is in [references/graph-map.md](references/graph-map.md).
+`deliveredBy` and `inPlateau` are not fields a workspace stores on an element. The build reads them from each capability increment: `element_ids` for what the increment changes beyond the lane itself, and the period, flows and outcomes for the plateau. `meta.plateaus` is that reading, one period at a time. The rule is in [references/graph-map.md](references/graph-map.md).
 
 `onPlatform` is read the same way. A period's platforms are the `PL-NNN` values named on its increments or on the work items that carry them. `meta.platforms` is that reading, and it is empty when no platform is named. An optional `platformOrder` list on the map, platform ids from the bottom up, warns when an increment depends on a platform ranked higher (`platformLayers`, the earlier name, is deprecated and still read). When the list is absent, the check is skipped. `offeredBy` resolves a product's `platform` when it is `PL-NNN`.
 

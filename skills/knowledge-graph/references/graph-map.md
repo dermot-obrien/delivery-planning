@@ -118,12 +118,12 @@ From each record whose role is `increment`:
 
 | Reading | Taken from | Drawn as |
 |---|---|---|
-| What the increment changes, beyond the lane's primary architecture building block | `element_ids` | `deliveredBy`, from the element to the increment |
+| What the increment changes, beyond the lane itself | `element_ids` | `deliveredBy`, from the element to the increment |
 | The capability | `lane`, or `capability_id` where a record uses that name | the capability on the plateau |
 | The stage at the end of the period | `stage_reached` on each flow, otherwise `stage_to` (the old `rung_reached` and `rung_to` are read too) | `stage` when every flow names the same one, otherwise `flows` |
 | What is in service | the lane and `element_ids`, when an outcome status is `delivered`, starts with `delivered`, or starts with `already delivered`, or when a flow's stage is the text `in service` | `inPlateau`, from each of those ids to the period |
 
-A stage id on its own, such as `R6`, is not treated as in service. The ladder that would name that stage is not part of the increment. The lane's primary architecture building block is not copied onto the increment. It stays in the architecture catalogue.
+A stage id on its own, such as `R6`, is not treated as in service. The ladder that would name that stage is not part of the increment. A primary element that a framework above this one gives the lane is not copied onto the increment. It stays in that framework's records.
 
 `meta.plateaus` in the built graph is this reading: one entry per period, and under it one entry per increment, with `capability`, `increment`, `stage`, `flows` and `in_service`. Selecting the period, the increment or an in-service id on the page shows the same reading. `graph.mjs show` prints it too. A class view keeps a plateau entry only when that increment is in the view.
 

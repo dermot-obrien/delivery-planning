@@ -4,7 +4,7 @@ description: Read a workspace's layered ontology, written as JSON Schema modules
 license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.0; see LICENSE and NOTICE.
 compatibility: Node 18+. No other skills and no npm packages.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   homepage: https://github.com/dermot-obrien/delivery-planning
 ---
 

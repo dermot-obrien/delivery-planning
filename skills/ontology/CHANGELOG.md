@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [0.1.3] - 2026-12-20
+
+### Fixed
+
+- The licence's trademark notice names only AI-Assisted Work.
+
 ## [0.1.1] - 2026-10-18
 
 ### Changed

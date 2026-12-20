@@ -5,7 +5,7 @@ license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.
 compatibility: Node 18 or newer. No npm packages and no other skill. Reads a work graph in the knowledge-graph contract (references/data-contract.md), which any tool may write; the knowledge-graph skill is one.
 metadata:
   author: dermot-obrien
-  version: "0.1.1"
+  version: "0.1.2"
   homepage: https://github.com/dermot-obrien/delivery-planning
   x-skill-requires: ""
 ---
@@ -23,7 +23,7 @@ The stage grid answers one question per period: what are we doing to move each c
 | A band under the columns | A run of stages with the same band and mover, such as Define by architecture | The ladder's `band` and `moved_by` columns |
 | The dashed line | Where the planning team stops: the last stage it moves | `boundary` in the configuration |
 
-The ontology terms are `CapabilityIncrement`, `IncrementStep`, `IncrementOutcome` and the ladder's `LadderRung` in the bundle's delivery ontology.
+The ontology terms are `CapabilityIncrement`, `IncrementStep`, `IncrementOutcome` and the ladder's `LadderStage` in the bundle's delivery ontology.
 
 ## Step 0, before anything else
 

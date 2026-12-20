@@ -7,6 +7,7 @@
 ### Changed
 
 - The optional cross-platform check reads `platformOrder` on the graph map, platform ids from the bottom up, which the installing repository supplies. Its warning now says a dependency is ranked higher. `platformLayers`, the earlier name, is deprecated and still read when `platformOrder` is absent.
+- The references, the SKILL.md and the plateau reading name no higher framework's elements: a lane's primary element is the framework above's to read, and the licence's trademark notice names only AI-Assisted Work.
 
 ## [0.3.0] - 2026-12-17
 
