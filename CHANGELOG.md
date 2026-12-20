@@ -10,34 +10,45 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- The optional cross-platform check reads `platformOrder`, platform ids from the bottom up, which the installing repository supplies, and warns that a dependency is ranked higher. `platformLayers` is deprecated and still read. The references and the plateau reading name no higher framework's elements, the increment and building-block roles match the delivery ontology and name no higher framework, and the licence names only AI-Assisted Work.
+- The optional cross-platform check reads `platformOrder`, listed from the bottom up, which the installing repository supplies, and warns that a dependency is ranked higher. Each entry is one platform id or an array of platform ids that form a group of equal rank; a platform may depend on platforms in its own entry or an earlier one, and only a dependency on a later entry warns. A plain list of ids still works. `platformLayers` is deprecated, takes the same form and is still read. The references and the plateau reading name no higher framework's elements, the increment and building-block roles match the delivery ontology and name no higher framework, and the licence names only AI-Assisted Work.
+- The class view examples use the delivery ontology's own classes, such as `delivery:Epic` with `delivery:Story` or `delivery:CapabilityIncrement`.
+- The licence names one trademark, and its NOTICE is headed with this bundle's name.
 
 ## register-sync [0.2.0] - 2026-12-20
 
 ### Changed
 
 - The capacity preset keys on `id` and edits `name`, `role`, `allocation_pct`, `leave_days` and `notes`, as `capacity.yaml` schema version 2 has them. A file still keyed on `member` needs its rows renamed.
+- The custom register example in the mappings reference uses the delivery ontology's product columns. The licence says the skill was written for this repository, as its NOTICE does, and names no `pyproject.toml`.
 
 ## quarter-planning [3.8.3] - 2026-12-20
 
 ### Changed
 
 - The ladder is the workspace's stage ladder in the docs, references and help. A lane is a capability or capability area in the framing warning and the card references, and a product is owned by its team rather than a platform team.
+- The docstrings of `quarter.py`, `check.py` and `src/bindings.py`, the `inputs.toml` header and the sanity-check reference describe both modes: AAW mode, the default when there is no bindings file and the workspace holds `.aaw-config.yaml` or `change/work-items/`, and register mode. `quarter.py`'s docstring lists all ten sections and the `--sanity`, `--where`, `--budget` and `--backlog` runs. The licence names no `pyproject.toml`.
+- The root `plugin.json` carries this skill's version, 3.8.3. It had stayed at 3.8.0, the release that added it.
 
 ## stage-grid [0.1.2] - 2026-12-20
 
 ### Fixed
 
 - The SKILL.md names `LadderStage`, and the data contract calls the `increment` role a capability increment.
+- The SKILL.md and the configuration reference say that a ladder stage's band is a group of ladder stages, unrelated to any structural band of a framework above.
+- The NOTICE says `scripts/lib/bindings.mjs` is shared with this bundle's knowledge-graph skill, and the licence names no `pyproject.toml`.
 
 ## ontology [0.1.3] - 2026-12-20
 
 ### Fixed
 
 - The licence's trademark notice names only AI-Assisted Work, and the SKILL.md states the prefix rule the code applies.
+- The licence names this skill and no bundled d3, and its NOTICE is headed with this bundle's name.
 
-## delivery-ontology (vendored work ontology) - 2026-12-20
+## delivery-ontology [1.7.2] - 2026-12-20
 
+### Changed
+
+- A lane is described as a capability or capability area on the epic and the capability increment, and a ladder stage's `band` is said to be a group of ladder stages, unrelated to any structural band of a framework above. Descriptions only; no field, type or requirement changes.
 - The vendored work ontology is 1.5.1, whose deliverable description says a planning layer adds a size and an approval stage.
 
 ## delivery-ontology [1.7.1] - 2026-12-20

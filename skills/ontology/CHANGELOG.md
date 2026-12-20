@@ -7,6 +7,8 @@
 ### Fixed
 
 - The licence's trademark notice names only AI-Assisted Work.
+- The SKILL.md states the prefix rule the code applies.
+- The licence names this skill and no bundled d3, and the NOTICE is headed with this bundle's name.
 
 ## [0.1.1] - 2026-10-18
 

@@ -9,9 +9,11 @@
  * on the increment, or on a work item the increment names. When no platform is
  * named, the reading is empty.
  *
- * A cross-platform dependency is judged against an optional platform order, platform
- * ids from the bottom up. When that order is absent, the check is skipped. This
- * repository does not store a platform order.
+ * A cross-platform dependency is judged against an optional platform order, listed from
+ * the bottom up. Each entry is one platform id, or an array of platform ids that form a
+ * group of equal rank. A platform may depend on platforms in its own entry or an earlier
+ * one. When that order is absent, the check is skipped. This repository does not store a
+ * platform order.
  *
  * An epic's lanes are read from the use cases it cites, when those use cases are
  * present and name capabilities. The mapping is not copied. When it is absent,
@@ -124,17 +126,32 @@ function platformsOfTarget(id, incrementsById, recordsById) {
 }
 
 /**
- * Warn when an increment on one platform depends on a platform later in `order`.
- * `order` lists platform ids from the bottom up. Absent, or not a list, and the
- * check returns nothing.
+ * The rank of each platform in a platform order: the index of its entry. An entry is one
+ * platform id, or an array of platform ids that form a group of equal rank. A platform
+ * named in more than one entry keeps its first. Anything that is not a platform id is
+ * ignored.
+ */
+export function platformRanks(order) {
+  const rank = new Map();
+  if (!Array.isArray(order)) return rank;
+  order.forEach((entry, i) => {
+    for (const id of Array.isArray(entry) ? entry : [entry]) {
+      const platform = platformId(id);
+      if (platform && !rank.has(platform)) rank.set(platform, i);
+    }
+  });
+  return rank;
+}
+
+/**
+ * Warn when an increment on one platform depends on a platform in a later entry of
+ * `order`. `order` is listed from the bottom up; each entry is one platform id or an
+ * array of platform ids of equal rank, so a dependency within an entry or on an earlier
+ * one is allowed. Absent, or not a list, and the check returns nothing.
  */
 export function crossPlatformWarnings(increments, recordsById, order) {
   if (!Array.isArray(order) || !order.length) return [];
-  const rank = new Map();
-  order.forEach((id, i) => {
-    const platform = platformId(id);
-    if (platform && !rank.has(platform)) rank.set(platform, i);
-  });
+  const rank = platformRanks(order);
   if (!rank.size) return [];
   const incrementsById = new Map();
   for (const rec of increments || []) {

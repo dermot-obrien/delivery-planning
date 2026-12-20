@@ -11,14 +11,14 @@ This repository is a bundle: it can hold several skills, each versioned and rele
 | [`quarter-planning`](skills/quarter-planning) | `pkg:generic/dermot-obrien/delivery-planning/quarter-planning` | Plans a quarter or programme increment in two stages: derives a budget of points from the calendar and the resourcing register, allocates it down to epics, then elaborates deliverables and rolls their sizes up. Checks the chain from calendar to products, frames epics against an optional stage ladder, generates epic cards, tracks feature requests, and links plan documents to each epic's and story's page |
 | [`stage-grid`](skills/stage-grid) | `pkg:generic/dermot-obrien/delivery-planning/stage-grid` | Builds a period's stage grid as a single-page app: capability lanes as rows, the stages of the stage ladder as columns, and in each cell the deliverables that build a lane towards that stage. Every block opens a panel. Opens from disk or is published with a static site |
 | [`ontology`](skills/ontology) | `pkg:generic/dermot-obrien/delivery-planning/ontology` | Reads a workspace's layered ontology, written as JSON Schema modules that extend each other by `$ref`: lists classes, shows what a class extends and links to, gives each class an IRI, and checks every `$ref` resolves. Needs only Node |
-| [`knowledge-graph`](skills/knowledge-graph) | `pkg:generic/dermot-obrien/delivery-planning/knowledge-graph` | Builds a clickable graph of a workspace's work and what it connects to from the records it already keeps, typed by its own ontology through a graph map, and writes `graph.json` and one HTML page that opens from disk. A class view draws only the records of chosen classes, such as architecture and solution building blocks, and the links between them. Needs `ontology` beside it. `stage-grid` reads the graph it writes |
+| [`knowledge-graph`](skills/knowledge-graph) | `pkg:generic/dermot-obrien/delivery-planning/knowledge-graph` | Builds a clickable graph of a workspace's work and what it connects to from the records it already keeps, typed by its own ontology through a graph map, and writes `graph.json` and one HTML page that opens from disk. A class view draws only the records of chosen classes, such as epics and their stories, and the links between them. Needs `ontology` beside it. `stage-grid` reads the graph it writes |
 | [`register-sync`](skills/register-sync) | `pkg:generic/dermot-obrien/delivery-planning/register-sync` | Keeps YAML registers (`WI-*/progress.yaml`, `capacity.yaml`, or custom YAML list registers) as the canonical master while projecting editable CSV files for Excel. Performs three-way drift checks in both directions, validates Excel edits before patching only changed fields back into YAML, and preserves untouched nested fields |
 
 Planning for other horizons, such as a sprint or a year, shares the same data model and would join this bundle as further skills.
 
 ## Install
 
-Requirements: Python 3.11 or newer, and PyYAML (`python -m pip install pyyaml`), for `quarter-planning`; Node 18 or newer for `stage-grid`, `ontology` and `knowledge-graph`. Each skill is a folder, such as `skills/quarter-planning/`; installing it means putting that folder where your agent reads skills.
+Requirements: Python 3.11 or newer, and PyYAML (`python -m pip install pyyaml`), for `quarter-planning` and `register-sync`; Node 18 or newer for `stage-grid`, `ontology` and `knowledge-graph`. Each skill is a folder, such as `skills/quarter-planning/`; installing it means putting that folder where your agent reads skills.
 
 | Directory | Read by |
 |---|---|
@@ -122,8 +122,8 @@ The grid reads a work graph, `{nodes, links}`, so it does not need this bundle's
 `knowledge-graph` builds one graph of everything a workspace's graph map reads, laid out in lanes by role (Why, What, When, Delivery, Design). To see how the records of a few classes relate, without the rest, build a class view: give the classes as the [ontology](skills/ontology) skill names them.
 
 ```bash
-node <skills>/knowledge-graph/scripts/graph.mjs build --classes mo:ABB,mo:SBB
-node <skills>/knowledge-graph/scripts/graph.mjs build --view abb-sbb
+node <skills>/knowledge-graph/scripts/graph.mjs build --classes delivery:Epic,delivery:CapabilityIncrement
+node <skills>/knowledge-graph/scripts/graph.mjs build --view delivery
 node <skills>/knowledge-graph/scripts/graph.mjs views
 ```
 
@@ -140,6 +140,8 @@ A view keeps the records whose class is one of those given or extends one, and t
 | [Commands](docs/commands.md) | Every script, flag and exit code, and what to ask the agent |
 | [Troubleshooting](docs/troubleshooting.md) | Every message the scripts print, and what to do |
 | [Examples](docs/examples.md) | The test workspace and what each file in it shows |
+| [register-sync](docs/register-sync.md) | Keeping YAML registers as the master while editing CSV projections in Excel |
+| [Using with Architecture Continuum](docs/architecture-continuum.md) | Where the binding to the framework that builds on this bundle is kept |
 | [References](skills/quarter-planning/references) | The rules the agent reads, inside the skill |
 | [stage-grid configuration](skills/stage-grid/references/configuration.md) | The stage grid's columns, rows, placement and wording |
 | [The graph map](skills/knowledge-graph/references/graph-map.md) | The knowledge graph's roles, sources, identifier schemes, links and class views |
@@ -149,13 +151,13 @@ A view keeps the records whose class is one of those given or extends one, and t
 
 ## Agent Skills conformance
 
-`quarter-planning` and `stage-grid` conform to the [Agent Skills specification](https://agentskills.io/specification). Its `SKILL.md` carries only the fields the specification defines, its `name` is the name of the directory it is installed into (`skills/quarter-planning` here, and `quarter-planning` under whichever skills directory an installer uses), every `metadata` value is a string, and the file stays within the specification's guidance of 500 lines and 5,000 tokens, with detail in files it links by a relative path one level deep. The `x-` keys in `metadata` are this project's own, which the specification allows.
+All five skills, `quarter-planning`, `stage-grid`, `ontology`, `knowledge-graph` and `register-sync`, conform to the [Agent Skills specification](https://agentskills.io/specification). Each `SKILL.md` carries only the fields the specification defines, its `name` is the name of the directory it is installed into (`skills/quarter-planning` here, and `quarter-planning` under whichever skills directory an installer uses), every `metadata` value is a string, and the file stays within the specification's guidance of 500 lines and 5,000 tokens, with detail in files it links by a relative path one level deep. The `x-` keys in `metadata` are this project's own, which the specification allows.
 
-CI checks this on every pull request and every push to `main`, with `skills-ref`, the specification's reference validator, beside this repository's own `scripts/validate-skills.mjs`, which also checks that relative links resolve. To run the same checks locally, from the repository root:
+CI checks this on every pull request to `main` or `develop` and every push to either, with `skills-ref`, the specification's reference validator, beside this repository's own `scripts/validate-skills.mjs`, which also checks that relative links resolve. To run the same checks locally, from the repository root:
 
 ```bash
 python -m pip install "git+https://github.com/agentskills/agentskills@69ef37e9424c0a7ea9dd2293b559e43ec8176379#subdirectory=skills-ref"
-skills-ref validate skills/quarter-planning
+for d in skills/*/; do skills-ref validate "$d"; done
 node scripts/validate-skills.mjs skills
 ```
 

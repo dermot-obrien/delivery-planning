@@ -16,6 +16,11 @@ be carrying that workspace around in it, and a workspace that had not bound yet 
 read nothing instead of being told what it has not declared. An unbound run names the
 keys and stops.
 
+These bindings are register mode. The skill has a second mode that needs none of them:
+when no bindings file is found and the workspace holds .aaw-config.yaml or
+change/work-items/, quarter.py runs the fluid sanity check on AAW work items instead, as
+it does with --sanity (see sanity.py), and check.py checks that workspace instead.
+
 The assumptions themselves, working days, focus factor, expected absence, points per
 person-day, are NOT configuration. They are data, they change per quarter, and they
 carry their own justification, so they live in the planning basis register the binding

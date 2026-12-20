@@ -294,6 +294,7 @@ The report prints again, and ends:
 
 ```text
 applied budget_points to EP-001, EP-002. Backup at work_item.yaml.bak.
+  Now compose the roadmap, regenerate the derived views, and re-run this check.
 ```
 
 `planning/model/work_item.yaml` now carries `budget_points: 37.5` on EP-001 and `budget_points: 7.5` on EP-002, and a `.bak` copy of the file as it was.
@@ -405,6 +406,6 @@ The agent runs the same commands you ran, and reports budget against planned per
 - [Concepts](concepts.md), to understand the budget ladder, the two stages and the checks.
 - [Configuration](configuration.md), to bind your own workspace, with the optional keys for the ladder, cards, links and feature requests.
 - [Commands](commands.md), for every flag.
-- [Examples](examples.md), for the fuller test workspace, which uses every optional key.
+- [Examples](examples.md), for the fuller test workspace, which also binds the stage ladder, epic folders and cards, work-item folders and links.
 
 To start again, delete `my-plan` and the `delivery-planning` clone.

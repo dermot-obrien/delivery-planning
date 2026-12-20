@@ -16,6 +16,8 @@ budget is a distribution of that capacity rather than a figure derived from its 
   7  Approval        how far the plan, each epic and each product have been approved
   8  Framing         each committed epic's lane and flows, on the stage ladder
   9  Close           what each flow reached and what each product cost, once recorded
+  10 Requests        the feature-request register's rules, and the requests each committed
+                     epic takes on, when the requests binding is declared
 
 Levels 1 to 4 are integrity: a disagreement there means the model contradicts itself and the
 run fails. Levels 5 and 6 are subscription: being over is a scoping decision, not a defect,
@@ -34,7 +36,8 @@ the type is in use where the register has a `used` column, and an explicit `poin
 a `points_override_reason`. Level 8 reads each epic's `lane` and `flows`. With a `ladder`
 bound, an unknown stage or a movement down the ladder fails the run, and a missing lane or a
 target stage no product is for is a warning. Level 9 appears only once `stage_reached` or
-`actual_points` has been recorded, and is read only.
+`actual_points` has been recorded, and is read only. Level 10 appears only when the requests
+binding is declared.
 
 Nothing is mastered here, and the capacity arithmetic is not implemented here either: it is
 imported from src/capacity.py, which every tool that needs it shares. What it reads is named
@@ -48,14 +51,29 @@ declared in [suite.quarter-planning] of its .agents/skill-bindings.toml:
                for which epics the quarter committed to
   register     base points per product type, the `used` flag, and the stages each type can be produced at
 
-None of those has a default. Optional keys opt in to more: `ladder` for the definition
+None of those has a default. Optional keys opt in to more: `ladder` for the stage
 ladder, `epicsDir` and `cardsDir` for the epic folders and the generated cards, and
 `workItemsDir` to read epics from AAW work items' progress.yaml as well. Run with --where to see what this workspace resolves them to,
 before reading any of them.
 
-Run:  python <skills>/quarter-planning/bin/quarter.py --quarter <slug> [--apply]
+Run:  python <skills>/quarter-planning/bin/quarter.py --sanity [--quarter <label>] [--capacity <file>]
+          [--strict] [--json] [--include-done]
+      python <skills>/quarter-planning/bin/quarter.py --quarter <slug> [--apply]
+      python <skills>/quarter-planning/bin/quarter.py --quarter <slug> --where
+      python <skills>/quarter-planning/bin/quarter.py --quarter <slug> --budget
+      python <skills>/quarter-planning/bin/quarter.py --quarter <slug> --backlog
       python <skills>/quarter-planning/bin/quarter.py --quarter <slug> --cards [--check]
       python <skills>/quarter-planning/bin/quarter.py --quarter <slug> --links [--check]
+Each takes --workspace <dir> to start looking somewhere other than the working directory.
+
+--sanity runs the fluid sanity check on AAW work items instead: committed and proposed
+deliverables in each WI-*/progress.yaml against the net capacity in capacity.yaml. It needs no
+bindings file, and it is also what runs when there is no bindings file and the workspace has
+.aaw-config.yaml or change/work-items/. See src/sanity.py.
+
+--where prints what each binding key resolves to and stops, reading none of them. --budget
+prints only the top-level budget and the ladder it comes down. --backlog prints each product's
+feature requests ranked by WSJF and stops; it needs the requests binding.
 
 --links points every reference-link definition in the quarter folder's Markdown documents
 whose label names an epic or a story, [EP-001]: or [EP-001-A2]:, at that record's own page:

@@ -93,7 +93,7 @@ function idSchemes(map, base) {
   return out;
 }
 
-/** A short slug for a list of classes, for a view's folder: mo:ABB, mo:SBB -> abb-sbb. */
+/** A short slug for a list of classes, for a view's folder: delivery:Epic, delivery:Story -> epic-story. */
 export function classSlug(classes) {
   return classes.map((c) => String(c).replace(/^.*[#:/]/, '').toLowerCase()).join('-');
 }
@@ -165,7 +165,7 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
   const schemes = idSchemes(map, base);
   const schemeOf = (id) => schemes.find((s) => s.re.test(id)) || null;
   const guessRole = (id) => (schemeOf(id) || {}).role || null;
-  // A scheme may name the class too, so ABB-001 and SBB-001 can share a role and differ in class.
+  // A scheme may name the class too, so EP-901-D1 and D058 can share a role and differ in class.
   const schemeClass = (id, role) => { const s = schemeOf(id); return s && s.cls && s.role === role ? s.cls : null; };
 
   const addRecords = (records, spec, source, parent) => {
@@ -299,8 +299,11 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
     }))
     .filter((p) => p.platforms.length);
   const epicLanes = lanesFrom([...epicRecords.values()], recordsById).filter((row) => nodes.has(row.epic));
-  // The platform order is optional. Absent, and the check adds no warning.
-  for (const w of crossPlatformWarnings(visibleIncrements, recordsById, map.platformOrder || map.platformLayers)) warnings.push(w);  // platformLayers: the deprecated name, still read
+  // The platform order is optional. Absent, and the check adds no warning. Each entry is a
+  // platform id or an array of ids of equal rank. platformLayers is the deprecated name,
+  // still read when platformOrder is absent.
+  const platformOrder = Array.isArray(map.platformOrder) ? map.platformOrder : map.platformLayers;
+  for (const w of crossPlatformWarnings(visibleIncrements, recordsById, platformOrder)) warnings.push(w);
 
   // Pages: the record's own route, else the site's identifier manifest.
   const L = map.links || {};

@@ -10,7 +10,7 @@ What this skill reads, so any workspace can supply it, whether or not it uses a 
 |---|---|---|
 | `sources` | A folder holding the planning model | The three YAML files below |
 | `calendar` | The quarter's calendar | CSV: `period_id, type, start, end, working_days, note`, and optional `budget_share` on a `type` of `sprint` |
-| `basis` | The quarter's planning assumptions | CSV: `parameter, value, unit, basis`, with at least `working_days` and `usable_fraction` |
+| `basis` | The quarter's planning assumptions | CSV: `parameter, value, unit, basis`, with at least `working_days`, `usable_fraction` and `person_days_per_point` |
 | `resourcing` | One row per person per piece of work | CSV: `stakeholder_id, name, role, allocation_pct, gross_capacity_points, leave_working_days, adjustment_points, capacity_points, work_item_id, share_of_allocation_pct, counts_against_enabler_capacity, adjustment_reason` |
 | `register` | The deliverable types an epic can produce | CSV: `id, name, stages, base_story_points, used, description` |
 | `quarterDir` | The quarter's folder, holding its plan documents | A folder |
@@ -29,8 +29,8 @@ The delivery ontology also defines the team (`Team`: an id, a name, an optional 
 | `budget_points` | Stage 1 | The points allocated to it from the resourcing |
 | `planned_points` | Stage 2 | The sum of its deliverables' sizes |
 | `deliverables` | Stage 2 | A list, each with `id`, `deliverable_id` (a type in the register), `name`, `owner_stakeholder_id`, `state` and `approval` |
-| `approval` | No | Its approval stage, when `approvalStages` is bound |
-| `lane`, `flows` | No | Its capability lane, and each flow's `stage_from` and `stage_to`, when a `ladder` is bound |
+| `approval` | No | Its approval stage, always read. The stages are `approvalStages`, which defaults to `draft, sized, validated, approved`; absent means the first stage |
+| `lane`, `flows` | No | Its lane, a capability or capability area, and each flow's `stage_from` and `stage_to`, when a `ladder` is bound |
 | `home` | No | Its folder under `epicsDir`, for the epic card |
 | `site_route` | No | The route of its published page, for `--links` |
 | `external_refs` | No | `system` and `external_id` pairs, such as a tracker key, for `--links` with `externalRefSystem` |
@@ -49,7 +49,7 @@ The skill edits `work_item.yaml` only through `--apply`, in place, keeping comme
 | `epicsDir`, `cardsDir` | Generated epic cards | Folders |
 | `requests`, `products` | The feature-request layer | CSVs, described in [feature-requests.md](feature-requests.md) |
 | `siteUrl`, `externalRefSystem` | Links from plan documents to epic and story pages | A URL, and a `system` name |
-| `approvalStages`, `tolerance`, `playbook`, `commands` | Approval tracking, the load tolerance, a link to the workspace's own method, and the commands its reports suggest | See `inputs.toml` |
+| `approvalStages`, `tolerance`, `playbook`, `commands` | Approval tracking, the tolerance within which two figures in the integrity comparisons count as agreeing, a link to the workspace's own method, and the commands its reports suggest | See `inputs.toml` |
 | `workItemsDir` | Reading epics and stories from work-item folders as well | See below |
 
 ## Work-item folders (optional)

@@ -3,7 +3,7 @@
 """Test ontology/delivery.schema.json against the quarter-planning fixture, and against
 cases it must refuse.
 
-Every file of skills/quarter-planning/tests/fixture/ that the data contract describes is
+Every file of tests/quarter-planning/fixture/ that the data contract describes is
 read as the skill reads it, written out as JSON, and validated with
 scripts/validate-bundle.mjs, which resolves the work layer from scripts/vendor/.
 

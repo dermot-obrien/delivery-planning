@@ -6,7 +6,11 @@ The ideas behind `quarter-planning`, in the order you meet them when planning a 
 
 ## 1. The skill carries method, the workspace carries data
 
-The skill knows how to plan a quarter. It knows nothing about where your files are, how your quarters are named or which public holidays you observe. A workspace says all of that in one place: `[suite.quarter-planning]` in its `.agents/skill-bindings.toml`. Six paths are required and none has a default, because a default would be some other workspace's layout. A run in an unbound workspace names the keys it is waiting for and stops.
+The skill knows how to plan a quarter. It knows nothing about where your files are, how your quarters are named or which public holidays you observe. It works in one of two modes, and the workspace decides which.
+
+In AAW mode, the default when there is no bindings file and the workspace holds `.aaw-config.yaml` or `change/work-items/`, the skill reads AI-Assisted Work items directly: each epic's `progress.yaml` and an inputs-only `capacity.yaml`. It sanity-checks committed and proposed deliverables against net capacity and needs no other configuration. `quarter.py --sanity` runs the same check in any workspace.
+
+In register mode, a workspace says where everything is in one place: `[suite.quarter-planning]` in its `.agents/skill-bindings.toml`. Six paths are required and none has a default, because a default would be some other workspace's layout. A register-mode run in an unbound workspace names the keys it is waiting for and stops.
 
 See [Configuration](configuration.md).
 

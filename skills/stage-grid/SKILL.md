@@ -20,7 +20,7 @@ The stage grid answers one question per period: what are we doing to move each c
 | A row | A lane: a capability or capability area | `lanes` in the configuration |
 | A row in one period | The lane's capability increment | The period's epics that advance the lane |
 | A cell | An increment step: what the increment delivers towards that stage | Derived. A deliverable type can be produced at many stages; each deliverable is for one, its own `stage`, else its type's when the type allows only one |
-| A band under the columns | A run of stages with the same band and mover, such as Define by architecture | The ladder's `band` and `moved_by` columns |
+| A band under the columns | A run of stages with the same band and mover, such as Define by architecture. This band is a group of ladder stages, unrelated to any structural band of a framework above | The ladder's `band` and `moved_by` columns |
 | The dashed line | Where the planning team stops: the last stage it moves | `boundary` in the configuration |
 
 The ontology terms are `CapabilityIncrement`, `IncrementStep`, `IncrementOutcome` and the ladder's `LadderStage` in the bundle's delivery ontology.

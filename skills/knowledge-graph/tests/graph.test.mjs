@@ -7,7 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build, pick, classSlug, resolveView} from '../scripts/lib/build.mjs';
 import {readIncrement, plateausFrom} from '../scripts/lib/plateau.mjs';
-import {platformsFrom, crossPlatformWarnings, lanesFrom, productPlatform} from '../scripts/lib/platforms.mjs';
+import {platformsFrom, crossPlatformWarnings, platformRanks, lanesFrom, productPlatform} from '../scripts/lib/platforms.mjs';
 import {render} from '../scripts/lib/render.mjs';
 import {parseCsv, values} from '../scripts/lib/sources.mjs';
 
@@ -255,6 +255,39 @@ test('a period is the platforms its increments touch, and the check skips withou
   fs.writeFileSync(path.join(dir, 'map.json'), JSON.stringify(map));
   const warned = await build(path.join(dir, 'map.json'), {root: ws});
   assert.ok(warned.meta.warnings.includes('INC-1 on PL-001 depends on PL-002, which is ranked higher'));
+  map.platformOrder = [['PL-001', 'PL-002']];
+  fs.writeFileSync(path.join(dir, 'map.json'), JSON.stringify(map));
+  const grouped = await build(path.join(dir, 'map.json'), {root: ws});
+  assert.ok(!grouped.meta.warnings.some((w) => w.includes('ranked higher')));
+  delete map.platformOrder;
+  map.platformLayers = ['PL-001', 'PL-002'];
+  fs.writeFileSync(path.join(dir, 'map.json'), JSON.stringify(map));
+  const deprecated = await build(path.join(dir, 'map.json'), {root: ws});
+  assert.ok(deprecated.meta.warnings.includes('INC-1 on PL-001 depends on PL-002, which is ranked higher'));
+});
+
+test('a group in the platform order is of equal rank, and only a later entry warns', () => {
+  const increments = [
+    {id: 'INC-1', period: '2027-Q1', platform: 'PL-002', depends_on: ['PL-003', 'PL-001']},
+    {id: 'INC-2', period: '2027-Q1', platform: 'PL-003', depends_on: ['PL-002']},
+    {id: 'INC-3', period: '2027-Q1', platform: 'PL-001', depends_on: ['PL-002', 'PL-004']},
+    {id: 'INC-4', period: '2027-Q1', platform: 'PL-004', depends_on: ['PL-003', 'PL-001']},
+  ];
+  const order = ['PL-001', ['PL-002', 'PL-003'], 'PL-004'];
+  assert.deepEqual([...platformRanks(order)], [['PL-001', 0], ['PL-002', 1], ['PL-003', 1], ['PL-004', 2]]);
+  // Within the group PL-002 and PL-003 may depend on each other, and on PL-001 below them.
+  assert.deepEqual(crossPlatformWarnings(increments, new Map(), order), [
+    'INC-3 on PL-001 depends on PL-002, which is ranked higher',
+    'INC-3 on PL-001 depends on PL-004, which is ranked higher',
+  ]);
+  // The same platforms as a plain list of strings rank PL-003 above PL-002.
+  assert.deepEqual(crossPlatformWarnings(increments, new Map(), ['PL-001', 'PL-002', 'PL-003', 'PL-004']), [
+    'INC-1 on PL-002 depends on PL-003, which is ranked higher',
+    'INC-3 on PL-001 depends on PL-002, which is ranked higher',
+    'INC-3 on PL-001 depends on PL-004, which is ranked higher',
+  ]);
+  // A platform named twice keeps its first entry, and text that is not a platform id is ignored.
+  assert.deepEqual([...platformRanks([['PL-001', 'not a platform'], 'PL-001', 'PL-002'])], [['PL-001', 0], ['PL-002', 2]]);
 });
 
 test('the page of a class view lays out by class', async () => {

@@ -9,7 +9,7 @@ expectation.
 | Asset | Licence | SPDX identifier |
 |-------|---------|-----------------|
 | Documentation, skill instructions, examples and diagrams (Markdown, YAML, TOML examples, images) | Creative Commons Attribution 4.0 International | `CC-BY-4.0` |
-| Executable code and its declarations (Python under `bin/`, `src/` and `tests/`, `scripts/`, `pyproject.toml`, plugin manifests, CI workflows) | Apache License, Version 2.0 | `Apache-2.0` |
+| Executable code and its declarations (Python and JavaScript under `bin/`, `src/`, `tests/` and `scripts/`, `inputs.toml`, plugin manifests, CI workflows) | Apache License, Version 2.0 | `Apache-2.0` |
 
 Per-file licensing is declared with SPDX identifiers and the `REUSE.toml`
 manifest at the repository root, following the

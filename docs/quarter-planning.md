@@ -13,7 +13,8 @@ When you ask to plan or replan a quarter, report or set its budget, frame or siz
 ## What it needs
 
 - Python 3.11 or newer, and PyYAML.
-- A workspace with `[suite.quarter-planning]` in `.agents/skill-bindings.toml`, declaring six paths: `sources`, `register`, `basis`, `calendar`, `resourcing` and `quarterDir`. No work-management framework is needed.
+- For AAW mode, the default: an AI-Assisted Work workspace, that is one with `.aaw-config.yaml` or `change/work-items/` and no bindings file, and optionally a `capacity.yaml`. Nothing else needs declaring. `--sanity` runs this mode in any workspace.
+- For register mode: a workspace with `[suite.quarter-planning]` in `.agents/skill-bindings.toml`, declaring six paths: `sources`, `register`, `basis`, `calendar`, `resourcing` and `quarterDir`. No work-management framework is needed.
 
 ## What it provides
 

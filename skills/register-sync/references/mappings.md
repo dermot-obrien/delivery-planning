@@ -38,7 +38,7 @@ registers:
     yaml: planning/model/products.yaml
     list_key: products          # omit if the YAML root is a list
     key: id
-    columns: [name, owner, status, tier]
+    columns: [name, platform, team, status]  # Product's name, platform and team; status is the workspace's own
     list_columns: [tags]        # optional semicolon-separated lists
     numeric_columns: [priority] # optional numeric coercion
     bool_columns: [active]      # optional true/false coercion

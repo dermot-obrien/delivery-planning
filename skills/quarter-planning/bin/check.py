@@ -6,11 +6,19 @@ Run from the workspace root, with SKILL_DIR set to the installed skill's directo
 
     python bin/check.py
 
-Checks what the skill needs before it can plan any quarter: Python 3.11 or newer, PyYAML,
-and [suite.quarter-planning] in the workspace's .agents/skill-bindings.toml, with the six
-required paths declared and every declared path resolving. A path carrying {quarter} is
-checked up to the placeholder, since only a run names the quarter. slugPattern must compile
-and supply every field quarterLabel uses.
+Checks what the skill needs before it can plan any quarter: Python 3.11 or newer and PyYAML,
+then one of two modes.
+
+AAW mode, when there is no .agents/skill-bindings.toml at or above the working directory and
+the working directory holds .aaw-config.yaml or change/work-items/: the work items folder and
+any deliverables register that .aaw-config.yaml names, and whether a capacity.yaml is found
+and on the current schema_version. It prints "quarter-planning: ok (AAW mode)" when sound.
+
+Register mode, otherwise: [suite.quarter-planning] in the workspace's
+.agents/skill-bindings.toml, with the six required paths declared and every declared path
+resolving. A path carrying {quarter} is checked up to the placeholder, since only a run names
+the quarter. slugPattern must compile and supply every field quarterLabel uses,
+approvalStages must not be empty, and tolerance must be a number.
 
 Exit 0: correct (warnings may be printed). Exit 1: problems, one line each.
 Exit 2: usage or environment error. Offline and read-only: it opens no register.

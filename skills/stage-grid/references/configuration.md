@@ -16,7 +16,7 @@ The columns are configurable in number, order, names and wording. Give them one 
 | `name` | yes | The column heading |
 | `description` | no | What being at this stage means |
 | `builds` | no | What is built to reach it, items separated by `;` |
-| `band` | no | The phase it belongs to, such as Define. Consecutive stages with the same band and mover make one band |
+| `band` | no | The phase it belongs to, such as Define. Consecutive stages with the same band and mover make one band. This band is a group of ladder stages, unrelated to any structural band of a framework above |
 | `moved_by` | no | Who moves a capability here, such as architecture, delivery or run |
 | `consumable` | no | `yes` on the first stage a consumer can use; that column is flagged |
 

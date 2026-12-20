@@ -62,7 +62,7 @@ async function main() {
     return 0;
   }
   const classes = typeof args.classes === 'string' ? args.classes.split(',').map((c) => c.trim()).filter(Boolean) : [];
-  if (args.classes !== undefined && !classes.length) { console.error('--classes needs a comma-separated list of classes, such as mo:ABB,mo:SBB'); return 2; }
+  if (args.classes !== undefined && !classes.length) { console.error('--classes needs a comma-separated list of classes, such as delivery:Epic,delivery:Story'); return 2; }
   let selection;
   try { selection = resolveView(map, {view: args.view, classes}); } catch (e) { console.error(e.message); return 2; }
   const graph = await build(mapFile, {root: process.cwd(), view: args.view, classes});
