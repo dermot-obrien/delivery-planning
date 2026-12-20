@@ -180,7 +180,7 @@ def requests_part(item, reqs, products, story_map):
 def grid(epics, summary, q, bind, label):
     s = [frontmatter('%s stage grid' % label, 'Stage grid and cards', 1, bind, q.slug),
          '# %s stage grid\n\n' % label,
-         'Where each flow in scope starts on the definition ladder, and the stage its epic is '
+         'Where each flow in scope starts on the stage ladder, and the stage its epic is '
          'committed to reach. Generated from the planning model.\n\n']
     reached = any(flow_stage(fl, 'reached') for e in epics for fl in e.get('flows') or [])
     rows = [[e.get('lane') or '', fl.get('flow') or '', flow_stage(fl, 'from') or '',

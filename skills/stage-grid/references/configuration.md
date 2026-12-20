@@ -8,7 +8,7 @@ One JSON file per period. Paths in it are relative to the file. The worked examp
 
 The columns are configurable in number, order, names and wording. Give them one of two ways.
 
-`ladder`: the path of the definition ladder register, the same CSV the quarter-planning skill binds as `ladder`. One row per stage, least defined first:
+`ladder`: the path of the stage ladder register, the same CSV the quarter-planning skill binds as `ladder`. One row per stage, least defined first:
 
 | Column | Required | Meaning |
 |---|---|---|

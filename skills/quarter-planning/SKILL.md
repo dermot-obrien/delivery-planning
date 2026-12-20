@@ -5,7 +5,7 @@ license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.
 compatibility: "Python 3.11+ and PyYAML. Works directly with AAW work items (.aaw-config.yaml / change/work-items/) and optional capacity.yaml; also supports [suite.quarter-planning] in .agents/skill-bindings.toml for full register mode."
 metadata:
   author: dermot-obrien
-  version: "3.8.2"
+  version: "3.8.3"
   homepage: "https://github.com/dermot-obrien/delivery-planning"
   x-skill-requires: ""
   x-derived-from: "https://github.com/dermot-obrien/ai-assisted-work/tree/78ec34e732ace27cc50d322d33383a75fa628092/skills/quarter-planning"
@@ -23,7 +23,7 @@ Fluid, supportive capacity planning built on top of `work` (`WI-*/progress.yaml`
 | Full `.agents/skill-bindings.toml` with `[suite.quarter-planning]` | Formal register mode (top-down budgets, cards, links, WSJF) | `python <skill>/bin/quarter.py --quarter <slug>` | [references/register-mode.md](references/register-mode.md) |
 
 Load secondary references only when needed:
-- Framing against a definition ladder, approval stages or quarter close: [references/framing-and-approvals.md](references/framing-and-approvals.md)
+- Framing against a stage ladder, approval stages or quarter close: [references/framing-and-approvals.md](references/framing-and-approvals.md)
 - Exact file/column contracts (`capacity.yaml`, `progress.yaml`, optional registers): [references/data-contract.md](references/data-contract.md)
 - Upgrading older planning files (`schema_version < 2` or legacy 3-CSV / `work_item.yaml` layouts): [references/migrate.md](references/migrate.md)
 

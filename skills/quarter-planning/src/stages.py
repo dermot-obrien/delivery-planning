@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Stages: the steps of the definition ladder, read under their names or their old ones.
+"""Stages: the steps of the stage ladder, read under their names or their old ones.
 
 A stage is one step a capability climbs, least defined first. Before quarter-planning 3.7.0
 the model called a stage a rung, so every reader here takes the stage field first and the

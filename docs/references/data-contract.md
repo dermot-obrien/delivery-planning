@@ -45,7 +45,7 @@ The skill edits `work_item.yaml` only through `--apply`, in place, keeping comme
 
 | Binding | Turns on | Shape |
 |---|---|---|
-| `ladder` | Framing epics against a definition ladder | CSV: `stage, name, description`, in ascending order. The optional columns `builds`, `band`, `moved_by` and `consumable` are read by the stage-grid skill and ignored here |
+| `ladder` | Framing epics against a stage ladder | CSV: `stage, name, description`, in ascending order. The optional columns `builds`, `band`, `moved_by` and `consumable` are read by the stage-grid skill and ignored here |
 | `epicsDir`, `cardsDir` | Generated epic cards | Folders |
 | `requests`, `products` | The feature-request layer | CSVs, described in [feature-requests.md](feature-requests.md) |
 | `siteUrl`, `externalRefSystem` | Links from plan documents to epic and story pages | A URL, and a `system` name |

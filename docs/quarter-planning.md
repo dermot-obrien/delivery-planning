@@ -38,7 +38,7 @@ The agent reads each reference when its topic comes up. They are the authority o
 | [validation-report.md](references/validation-report.md) | What each section of the validation answers, what fails the run, and how `--apply` patches the file |
 | [check-messages.md](references/check-messages.md) | What each check message means and what to do |
 | [approval-stages.md](references/approval-stages.md) | The approval stages at each level, and the rules section 7 enforces |
-| [framing.md](references/framing.md) | The definition ladder, and what section 8 checks |
+| [framing.md](references/framing.md) | The stage ladder, and what section 8 checks |
 | [epic-cards.md](references/epic-cards.md) | Epic folder against epic card, what a card holds, and an outline for the folder |
 | [links.md](references/links.md) | Links from plan documents to epic and story pages |
 | [feature-requests.md](references/feature-requests.md) | The optional feature-request layer |

@@ -64,12 +64,11 @@ usable_fraction: 0.75
 person_days_per_point: 1.5
 ad_hoc_reserve_pct: 20
 team:
-  - member: alex
+  - id: alex
+    name: Alex
     role: Principal Architect
-    available_days: 40
-    leave_days: 5
     allocation_pct: 100
-    points_per_day: 0.5
+    leave_days: 5
     notes: Core lead
 """,
         )

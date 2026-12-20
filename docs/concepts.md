@@ -85,9 +85,9 @@ Warnings never fail the run. See [validation-report.md](references/validation-re
 
 A plan is approved in stages, `draft`, `sized`, `validated` and `approved` by default, each recorded in an `approval` field on the record it approves: the WorkPlan for the budget and resourcing, the epic, and each product. The last stage is commitment. An epic may not be further on than its least advanced product, may not be approved before the WorkPlan is, and may not pass `draft` with no product. See [approval-stages.md](references/approval-stages.md).
 
-## 13. The definition ladder and framing (optional)
+## 13. The stage ladder and framing (optional)
 
-Progress is measured as movement up a definition ladder: stages, least defined first, each named by the artefact that proves it. Bind a ladder and each epic's `flows` (with `stage_from` and `stage_to`) are checked against it, and the register's `stage` column says which stage each product type evidences. The skill ships no ladder. See [framing.md](references/framing.md).
+Progress is measured as movement up a stage ladder: stages, least defined first, each named by the artefact that proves it. Bind a ladder and each epic's `flows` (with `stage_from` and `stage_to`) are checked against it, and the register's `stage` column says which stage each product type evidences. The skill ships no ladder. See [framing.md](references/framing.md).
 
 ## 14. Epic folder and epic card (optional)
 

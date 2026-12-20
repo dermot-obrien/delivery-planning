@@ -6,7 +6,7 @@ Every script in this repository, with every flag, checked against each script's 
 
 ## What you ask the agent
 
-An agent that has loaded `quarter-planning` accepts these requests, and runs the scripts below to answer them. They are listed in the skill's [`SKILL.md`](../skills/quarter-planning/SKILL.md#arguments).
+An agent that has loaded `quarter-planning` accepts these requests, and runs the scripts below to answer them. The skill's [`SKILL.md`](../skills/quarter-planning/SKILL.md) and its references describe each one.
 
 | Request | What the agent does |
 |---|---|
@@ -26,14 +26,20 @@ An agent that has loaded `quarter-planning` accepts these requests, and runs the
 
 ```text
 python <skills>/quarter-planning/bin/quarter.py --quarter QUARTER [--workspace WORKSPACE]
+       [--sanity [--capacity CAPACITY] [--strict] [--json] [--include-done]]
        [--where] [--budget] [--apply] [--cards] [--links] [--check] [--backlog]
 ```
 
 | Flag | Help text | Notes |
 |---|---|---|
 | `-h`, `--help` | show this help message and exit | |
-| `--quarter QUARTER` | quarter slug, e.g. fy30-q1; the form is set by slugPattern | Required. Fills `{quarter}` in path bindings |
-| `--workspace WORKSPACE` | where to start looking for .agents/skill-bindings.toml | Defaults to the working directory |
+| `--quarter QUARTER` | quarter label or slug (e.g. Q2-FY27 in AAW mode, fy30-q1 in register mode) | Required. In register mode it fills `{quarter}` in path bindings, in the form slugPattern sets |
+| `--sanity` | run the fluid AAW-native deliverables-vs-capacity sanity check | Reads the epics' `progress.yaml` and `capacity.yaml`; no register needed |
+| `--capacity CAPACITY` | with --sanity, path to inputs-only capacity.yaml | Found by default as `capacity.yaml` or `change/planning/capacity.yaml` |
+| `--strict` | with --sanity, exit 1 if committed deliverables exceed net capacity or are unsized | |
+| `--json` | with --sanity, output structured JSON | |
+| `--include-done` | with --sanity, include accepted deliverables and done/abandoned items | |
+| `--workspace WORKSPACE` | where to start looking for .aaw-config.yaml or .agents/skill-bindings.toml | Defaults to the working directory |
 | `--where` | print the resolved inputs and stop, without reading any of them | Runs even when keys are undeclared or paths missing, so it is the first thing to run when something is not found |
 | `--budget` | print only the top-level budget and the ladder it comes down | Read only |
 | `--apply` | write the derived budget_points onto the epics in work_item.yaml | Runs the validation, then patches `work_item.yaml` in place after copying it to `work_item.yaml.bak`. Keeps comments. Does not write epics read from a `progress.yaml` |
@@ -96,10 +102,27 @@ Run from the workspace root. `--map` and `--out` default to `map` and `out` in `
 | `graph.mjs gaps [--map file] [--json]` | Lists identifiers referred to with no record, and records with no page. Exits 1 when there are any |
 | `graph.mjs show <id> [--map file]` | Prints one node and its links |
 | `graph.mjs views [--map file]` | Lists the class views the map names |
+| `graph.mjs roadmap [--map file] [--period P] [--out file.md] [--json]` | Writes the roadmap view from the plateaus: for each period, every capability moved in it or before it, at the stage its latest increment left it. `--period` gives one period, `--out` writes Markdown, `--json` prints the reading |
 | any command with `--classes <class,class>` | A class view: only records of those classes, or of classes that extend them, and the links between them. `build` writes it to `<out>/<classes>/`, such as `abb-sbb` |
 | any command with `--view <name>` | The class view the map names under `views`. `build` writes it to `<out>/<name>/` |
 
 A class view with no records exits 1 and writes nothing. Exit 2 is a usage error, an unknown view or a missing map.
+
+## `stage-grid/scripts/stage-grid.mjs`
+
+```text
+node <skills>/stage-grid/scripts/stage-grid.mjs build|show [--quarter slug] [--graph file] [--config file] [--ladder file] [--out dir] [--strict]
+```
+
+`build` writes the period's stage grid as a single-page app; `show` prints the grid as text, for review. The options override `[suite.stage-grid]`. `--strict` exits 1 on a warning.
+
+## `ontology/scripts/ontology.mjs`
+
+```text
+node <skills>/ontology/scripts/ontology.mjs modules | classes [--prefix p] | show <class> | check  [--module file]... [--json]
+```
+
+`modules` lists the bound modules, their prefixes and versions; `classes` every class, as prefix:Name and IRI; `show` one class with what it extends and its links; `check` that every `$ref` resolves to a bound module and class. `--module` reads the given modules instead of the bound ones.
 
 ## `register-sync`
 

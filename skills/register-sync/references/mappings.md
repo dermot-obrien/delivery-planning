@@ -14,8 +14,8 @@ Without `.register-sync.yaml`, `sync.py` automatically discovers:
 2. `capacity` (preset `capacity-team`):
    - Master YAML: `capacity.yaml` or `change/planning/capacity.yaml` (list key `team`).
    - CSV projection: `change/registers/capacity.csv`.
-   - Key column: `member`.
-   - Editable columns: `role`, `available_days`, `leave_days`, `allocation_pct`, `points_per_day`, `notes`.
+   - Key column: `id`, as in the delivery ontology's `TeamMemberCapacity` (`capacity.yaml` schema version 2).
+   - Editable columns: `name`, `role`, `allocation_pct`, `leave_days`, `notes`.
    - Top-level keys in `capacity.yaml` (`schema_version`, `quarter`, `working_days`, `usable_fraction`, `person_days_per_point`, `ad_hoc_reserve_pct`) stay untouched.
 
 ## Custom `.register-sync.yaml`

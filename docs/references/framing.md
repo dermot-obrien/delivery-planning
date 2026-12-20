@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# The definition ladder and framing
+# The stage ladder and framing
 
-The unit of progress is a stage on the workspace's definition ladder. Each stage names the
+The unit of progress is a stage on the workspace's stage ladder. Each stage names the
 artefact that proves it, so a stage is a claim that can be checked rather than a statement of
 effort. Bind the ladder as `ladder`, a CSV with the columns `stage`, `name` and `description`,
 one row per stage, least defined first. The skill ships no ladder, because which stages a

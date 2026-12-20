@@ -6,6 +6,40 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## knowledge-graph [0.4.0] - 2026-12-20
+
+### Changed
+
+- The optional cross-platform check reads `platformOrder`, platform ids from the bottom up, which the installing repository supplies, and warns that a dependency is ranked higher. `platformLayers` is deprecated and still read. The references and the plateau reading name no higher framework's elements, the increment role matches the delivery ontology, and the licence names only AI-Assisted Work.
+
+## register-sync [0.2.0] - 2026-12-20
+
+### Changed
+
+- The capacity preset keys on `id` and edits `name`, `role`, `allocation_pct`, `leave_days` and `notes`, as `capacity.yaml` schema version 2 has them. A file still keyed on `member` needs its rows renamed.
+
+## quarter-planning [3.8.3] - 2026-12-20
+
+### Changed
+
+- The ladder is the workspace's stage ladder in the docs, references and help.
+
+## stage-grid [0.1.2] - 2026-12-20
+
+### Fixed
+
+- The SKILL.md names `LadderStage`, and the data contract calls the `increment` role a capability increment.
+
+## ontology [0.1.3] - 2026-12-20
+
+### Fixed
+
+- The licence's trademark notice names only AI-Assisted Work.
+
+## delivery-ontology (vendored work ontology) - 2026-12-20
+
+- The vendored work ontology is 1.5.1, whose deliverable description says a planning layer adds a size and an approval stage.
+
 ## delivery-ontology [1.7.1] - 2026-12-20
 
 ### Changed

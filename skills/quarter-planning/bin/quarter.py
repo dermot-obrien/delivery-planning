@@ -14,7 +14,7 @@ budget is a distribution of that capacity rather than a figure derived from its 
   5  Elaboration     each epic's named products, against the budget it was given
   6  Load            each person's owned products, against the capacity they brought
   7  Approval        how far the plan, each epic and each product have been approved
-  8  Framing         each committed epic's lane and flows, on the definition ladder
+  8  Framing         each committed epic's lane and flows, on the stage ladder
   9  Close           what each flow reached and what each product cost, once recorded
 
 Levels 1 to 4 are integrity: a disagreement there means the model contradicts itself and the

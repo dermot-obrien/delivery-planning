@@ -8,8 +8,8 @@ This repository is a bundle: it can hold several skills, each versioned and rele
 
 | Skill | Identifier | What it does |
 |---|---|---|
-| [`quarter-planning`](skills/quarter-planning) | `pkg:generic/dermot-obrien/delivery-planning/quarter-planning` | Plans a quarter or programme increment in two stages: derives a budget of points from the calendar and the resourcing register, allocates it down to epics, then elaborates deliverables and rolls their sizes up. Checks the chain from calendar to products, frames epics against an optional definition ladder, generates epic cards, tracks feature requests, and links plan documents to each epic's and story's page |
-| [`stage-grid`](skills/stage-grid) | `pkg:generic/dermot-obrien/delivery-planning/stage-grid` | Builds a period's stage grid as a single-page app: capability lanes as rows, the stages of the definition ladder as columns, and in each cell the deliverables that build a lane towards that stage. Every block opens a panel. Opens from disk or is published with a static site |
+| [`quarter-planning`](skills/quarter-planning) | `pkg:generic/dermot-obrien/delivery-planning/quarter-planning` | Plans a quarter or programme increment in two stages: derives a budget of points from the calendar and the resourcing register, allocates it down to epics, then elaborates deliverables and rolls their sizes up. Checks the chain from calendar to products, frames epics against an optional stage ladder, generates epic cards, tracks feature requests, and links plan documents to each epic's and story's page |
+| [`stage-grid`](skills/stage-grid) | `pkg:generic/dermot-obrien/delivery-planning/stage-grid` | Builds a period's stage grid as a single-page app: capability lanes as rows, the stages of the stage ladder as columns, and in each cell the deliverables that build a lane towards that stage. Every block opens a panel. Opens from disk or is published with a static site |
 | [`ontology`](skills/ontology) | `pkg:generic/dermot-obrien/delivery-planning/ontology` | Reads a workspace's layered ontology, written as JSON Schema modules that extend each other by `$ref`: lists classes, shows what a class extends and links to, gives each class an IRI, and checks every `$ref` resolves. Needs only Node |
 | [`knowledge-graph`](skills/knowledge-graph) | `pkg:generic/dermot-obrien/delivery-planning/knowledge-graph` | Builds a clickable graph of a workspace's work and what it connects to from the records it already keeps, typed by its own ontology through a graph map, and writes `graph.json` and one HTML page that opens from disk. A class view draws only the records of chosen classes, such as architecture and solution building blocks, and the links between them. Needs `ontology` beside it. `stage-grid` reads the graph it writes |
 | [`register-sync`](skills/register-sync) | `pkg:generic/dermot-obrien/delivery-planning/register-sync` | Keeps YAML registers (`WI-*/progress.yaml`, `capacity.yaml`, or custom YAML list registers) as the canonical master while projecting editable CSV files for Excel. Performs three-way drift checks in both directions, validates Excel edits before patching only changed fields back into YAML, and preserves untouched nested fields |
@@ -95,7 +95,7 @@ Then ask your agent, for example, "Using quarter-planning, what is the status of
 
 ## The stage grid and capability increments
 
-A capability does not move from "we need it" to "in service" in one step. The workspace's definition ladder names the steps, its stages, and the stage grid shows, for one period, what is being done to move each capability along them.
+A capability does not move from "we need it" to "in service" in one step. The workspace's stage ladder names the steps, its stages, and the stage grid shows, for one period, what is being done to move each capability along them.
 
 | On the grid | In the ontology | What it is |
 |---|---|---|

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The register rules, an epic's framing on the definition ladder, and the quarter's close.
+"""The register rules, an epic's framing on the stage ladder, and the quarter's close.
 
 Three checks that sit beside the arithmetic rather than inside it.
 

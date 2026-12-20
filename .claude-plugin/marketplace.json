@@ -11,7 +11,7 @@
       "source": "./",
       "strict": false,
       "description": "Fluid quarterly capacity planning on top of AI-Assisted Work: gather deliverables across epics, sanity-check committed and proposed scope against team capacity, plus optional formal register mode, epic cards and links.",
-      "version": "3.8.2",
+      "version": "3.8.3",
       "author": {
         "name": "Dermot O'Brien",
         "url": "https://github.com/dermot-obrien"
@@ -35,7 +35,7 @@
       "name": "stage-grid",
       "source": "./",
       "strict": false,
-      "description": "Build a period's stage grid as a single-page app: capability lanes against the stages of the definition ladder, each cell the deliverables that build a lane towards a stage, every block clickable, published with a static site or opened from disk.",
+      "description": "Build a period's stage grid as a single-page app: capability lanes against the stages of the stage ladder, each cell the deliverables that build a lane towards a stage, every block clickable, published with a static site or opened from disk.",
       "version": "0.1.2",
       "author": {
         "name": "Dermot O'Brien",
@@ -118,7 +118,7 @@
       "source": "./",
       "strict": false,
       "description": "Keep YAML registers as the canonical master while editing Excel-friendly CSV projections bidirectionally with three-way drift checks, validation and nested-field preservation.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "Dermot O'Brien",
         "url": "https://github.com/dermot-obrien"

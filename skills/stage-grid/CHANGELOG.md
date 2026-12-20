@@ -2,13 +2,14 @@
 
 # Changelog
 
+The bundle's CHANGELOG.md records every release; this file records this skill's.
+
 ## [0.1.2] - 2026-12-20
 
 ### Fixed
 
 - The SKILL.md names the ladder's ontology type by its current name, `LadderStage`.
-
-The bundle's CHANGELOG.md records every release; this file records this skill's.
+- The data contract calls the `increment` role a capability increment, and the ladder the stage ladder.
 
 ## [0.1.1] - 2026-10-18
 

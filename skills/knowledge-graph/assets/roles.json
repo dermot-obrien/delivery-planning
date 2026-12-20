@@ -11,7 +11,7 @@
     "initiative": {"label": "Initiative", "lane": "why", "shape": "square", "color": 0, "description": "A funded body of change that groups epics toward a shared goal"},
     "need": {"label": "Need", "lane": "why", "shape": "triangle", "color": 1, "description": "What someone needs done: a use case, an opportunity, a demand item"},
     "capability": {"label": "Capability", "lane": "what", "shape": "circle", "color": 2, "description": "An ability the organisation has or wants, at any level"},
-    "increment": {"label": "Capability increment", "lane": "what", "shape": "diamond", "color": 3, "description": "A stated, testable step in a capability, reached in one period"},
+    "increment": {"label": "Capability increment", "lane": "what", "shape": "diamond", "color": 3, "description": "One lane's planned movement in one period, with the criteria that say what must become true"},
     "period": {"label": "Period", "lane": "when", "shape": "square", "color": 4, "description": "A planning period: a quarter, a sprint, a programme increment"},
     "epic": {"label": "Epic", "lane": "delivery", "shape": "circle", "color": 5, "description": "A bounded bet on an outcome, made of stories; it may span periods, each committing a sized slice"},
     "story": {"label": "Story", "lane": "delivery", "shape": "circle", "color": 6, "description": "One unit of an epic's work, small enough to finish in a sprint"},

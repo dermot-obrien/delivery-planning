@@ -76,7 +76,7 @@ Each opts in to something. A workspace that declares none of them validates exac
 
 | Key | Type | Opts in to | Example |
 |---|---|---|---|
-| `ladder` | path, CSV | Judging each epic's `flows` against a definition ladder: `stage, name, description`, least defined first. Section 8 fails on an unknown stage or a downward movement | `"../registers/ladder.csv"` |
+| `ladder` | path, CSV | Judging each epic's `flows` against a stage ladder: `stage, name, description`, least defined first. Section 8 fails on an unknown stage or a downward movement | `"../registers/ladder.csv"` |
 | `epicsDir` | path, folder | Linking each epic card to the epic's hand-written folder, `<epicsDir>/<home>/index.md` (or `README.md`) | `"../epics"` |
 | `cardsDir` | path, folder | `--cards`. Written rather than read, so it need not exist before the first run. Usually carries `{quarter}` | `"../planning/{quarter}/cards"` |
 | `workItemsDir` | path, folder | Reading `<workItemsDir>/*/progress.yaml` with `work_item_level: epic` and the quarter's label as `planning_period` as epics, and their activities as stories | `"../work-items"` |
