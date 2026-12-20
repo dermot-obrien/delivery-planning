@@ -33,7 +33,7 @@ python <skills>/quarter-planning/bin/quarter.py --quarter QUARTER [--workspace W
 | Flag | Help text | Notes |
 |---|---|---|
 | `-h`, `--help` | show this help message and exit | |
-| `--quarter QUARTER` | quarter label or slug (e.g. Q2-FY27 in AAW mode, fy30-q1 in register mode) | Required. In register mode it fills `{quarter}` in path bindings, in the form slugPattern sets |
+| `--quarter QUARTER` | quarter label or slug (e.g. Q2-FY27 in AAW mode, fy30-q1 in register mode) | Required in register mode, where it fills `{quarter}` in path bindings in the form slugPattern sets. With `--sanity`, leave it out to roll up every work item |
 | `--sanity` | run the fluid AAW-native deliverables-vs-capacity sanity check | Reads the epics' `progress.yaml` and `capacity.yaml`; no register needed |
 | `--capacity CAPACITY` | with --sanity, path to inputs-only capacity.yaml | Found by default as `capacity.yaml` or `change/planning/capacity.yaml` |
 | `--strict` | with --sanity, exit 1 if committed deliverables exceed net capacity or are unsized | |

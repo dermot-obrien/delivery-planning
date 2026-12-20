@@ -112,7 +112,7 @@ Extra predicates and how to read them: `{"funds": "is funded by"}`.
 
 ## Derived from a capability increment
 
-The capability increment is stored once, on the delivery side. It is the construct overlaid on the architecture views. A plateau is what is in service at the end of a period, and it is read from the increments of that period. There is no second store.
+The capability increment is stored once, on the delivery side. It is the construct a framework above this one overlays on its own views. A plateau is what is in service at the end of a period, and it is read from the increments of that period. There is no second store.
 
 From each record whose role is `increment`:
 

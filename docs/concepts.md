@@ -103,7 +103,7 @@ A workspace that keeps one folder per work item, each with a `progress.yaml`, bi
 
 ## 17. Feature requests (optional)
 
-Consumers use products that platform teams offer. When a product cannot yet meet a need, a feature request is raised against it and ranked by WSJF. An epic takes the request on (the register's `epic` column), and the epic's stories cite it in `request_ids`. The request adds no points; the epic's products carry the size. See [feature-requests.md](references/feature-requests.md).
+Consumers use products that teams offer. When a product cannot yet meet a need, a feature request is raised against it and ranked by WSJF. An epic takes the request on (the register's `epic` column), and the epic's stories cite it in `request_ids`. The request adds no points; the epic's products carry the size. See [feature-requests.md](references/feature-requests.md).
 
 ## 18. Closing the quarter
 

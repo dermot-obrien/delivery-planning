@@ -2,7 +2,7 @@
 
 # Roadmap overlay
 
-The capability increment is the construct overlaid on the architecture views. A plateau is what is in service at the end of a period. The increment is stored once, on the delivery side, as `CapabilityIncrement` in the delivery ontology. The plateau is `Plateau`, derived and never stored. This page is the contract a diagram generator reads. Delivery Planning does not generate draw.io.
+The capability increment is the construct a framework above this one overlays on its own views. A plateau is what is in service at the end of a period. The increment is stored once, on the delivery side, as `CapabilityIncrement` in the delivery ontology. The plateau is `Plateau`, derived and never stored. This page is the contract a diagram generator reads. Delivery Planning does not generate draw.io.
 
 ## Records the generator reads
 

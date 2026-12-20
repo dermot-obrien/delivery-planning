@@ -10,7 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- The optional cross-platform check reads `platformOrder`, platform ids from the bottom up, which the installing repository supplies, and warns that a dependency is ranked higher. `platformLayers` is deprecated and still read. The references and the plateau reading name no higher framework's elements, the increment role matches the delivery ontology, and the licence names only AI-Assisted Work.
+- The optional cross-platform check reads `platformOrder`, platform ids from the bottom up, which the installing repository supplies, and warns that a dependency is ranked higher. `platformLayers` is deprecated and still read. The references and the plateau reading name no higher framework's elements, the increment and building-block roles match the delivery ontology and name no higher framework, and the licence names only AI-Assisted Work.
 
 ## register-sync [0.2.0] - 2026-12-20
 
@@ -22,7 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- The ladder is the workspace's stage ladder in the docs, references and help.
+- The ladder is the workspace's stage ladder in the docs, references and help. A lane is a capability or capability area in the framing warning and the card references, and a product is owned by its team rather than a platform team.
 
 ## stage-grid [0.1.2] - 2026-12-20
 
@@ -34,7 +34,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- The licence's trademark notice names only AI-Assisted Work.
+- The licence's trademark notice names only AI-Assisted Work, and the SKILL.md states the prefix rule the code applies.
 
 ## delivery-ontology (vendored work ontology) - 2026-12-20
 

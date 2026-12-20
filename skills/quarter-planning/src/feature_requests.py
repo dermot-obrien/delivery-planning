@@ -5,7 +5,7 @@ stories that deliver them.
 Optional, and off until the workspace binds `requests`. It adds the demand side to the plan,
 in the shape the Scaled Agile Framework gives it:
 
-  product   a platform's consumable offering, owned by a platform team (`products`)
+  product   a platform's consumable offering, owned by a team (`products`)
   request   something a consumer needs a product to do that it does not yet do, raised
             against one product and ranked there by WSJF (`requests`)
   epic      takes a request on when it needs a platform build. The epic is the SAFe

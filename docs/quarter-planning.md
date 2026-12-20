@@ -29,7 +29,7 @@ When you ask to plan or replan a quarter, report or set its budget, frame or siz
 
 ## The references
 
-The agent reads each reference when its topic comes up. They are the authority on the rules; these docs explain and link to them.
+The agent reads the skill's own references, in `skills/quarter-planning/references/`, when their topic comes up; those are the authority on the rules. The pages below explain the same topics for people and link to them.
 
 | Reference | Covers |
 |---|---|

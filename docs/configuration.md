@@ -21,7 +21,7 @@ Assumptions such as working days, the usable fraction of a day and expected abse
 
 Precedence, for every key: a value declared in `[suite.quarter-planning]` wins; otherwise the default below applies; a required key has no default, and a run stops and names it. There are no environment variables or command-line flags for these keys. `--workspace` only changes where the search for the file starts.
 
-A complete example, from [`tests/fixture/`](../tests/quarter-planning/fixture/.agents/skill-bindings.toml):
+A complete example, from [`tests/quarter-planning/fixture/`](../tests/quarter-planning/fixture/.agents/skill-bindings.toml):
 
 ```toml
 [suite.quarter-planning]

@@ -17,7 +17,7 @@ A class is named by its IRI: the module id without the version, then `#/$defs/<N
 | Written as | Means |
 |---|---|
 | `pkg:generic/acme/delivery/delivery-ontology#/$defs/Epic` | The class, by IRI |
-| `delivery:Epic` | The same, by prefix. A module's prefix is its last path segment without `-ontology` or `.schema.json`, unless the workspace declares one |
+| `delivery:Epic` | The same, by prefix. A module's prefix is its last path segment without `.schema.json` or `.json` and then without `-ontology` or `-schema`, unless the workspace declares one |
 | `Epic` | The same, when exactly one bound module defines `Epic` |
 
 Nothing is fetched. The workspace binds the module files it uses, which is its source map.

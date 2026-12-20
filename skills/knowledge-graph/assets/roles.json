@@ -20,7 +20,7 @@
     "product": {"label": "Product", "lane": "what", "shape": "square", "color": 9, "description": "A consumable surface others build on or use"},
     "request": {"label": "Request", "lane": "why", "shape": "triangle", "color": 10, "description": "A request raised against a product"},
     "pattern": {"label": "Pattern", "lane": "design", "shape": "hexagon", "color": 11, "description": "A recurring solution, at any scope"},
-    "building-block": {"label": "Building block", "lane": "design", "shape": "circle", "color": 12, "description": "A reusable architecture or solution building block"},
+    "building-block": {"label": "Building block", "lane": "design", "shape": "circle", "color": 12, "description": "A reusable design element, of the kinds a workspace's own ontology defines"},
     "party": {"label": "Party", "lane": "why", "shape": "circle", "color": 13, "description": "A person, team or stakeholder"},
     "other": {"label": "Other", "lane": "what", "shape": "circle", "color": 14, "description": "A record whose role the graph map does not name"}
   },

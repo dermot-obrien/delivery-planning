@@ -78,7 +78,7 @@ def framing_section(epics, register, ladder, err, warn):
         if not flows:
             no_flows.append(wid)
         if ladder and not lane:
-            warn('%s records no lane, so the capability area it advances is unstated' % wid)
+            warn('%s records no lane, so the capability or capability area it advances is unstated' % wid)
         evidenced = {s for d in item.get('deliverables') or [] for s in product_stages(d, register)}
         targets = []
         for fl in flows:

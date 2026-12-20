@@ -13,7 +13,7 @@ Framing lives on the epic record in the model:
 
 | Field | Holds |
 |---|---|
-| `lane` | The capability area the epic advances. One per epic |
+| `lane` | The capability or capability area the epic advances. One per epic |
 | `flows` | One entry per flow: `flow`, an optional `description`, `stage_from` and `stage_to` |
 | `advances_criterion_ids` | The criteria the epic advances. Empty is reported, not failed |
 | `home` | The epic's own folder, by name, under `epicsDir` |
