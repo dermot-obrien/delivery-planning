@@ -3,7 +3,7 @@
 
 /**
  * Readings taken from capability increments and the work items that carry them.
- * Nothing here is stored. A platform is a PL-NNN. Any other text is not a platform id.
+ * Nothing here is stored. A platform is resolved only when the value matches PL-NNN, the default pattern. Any other text is not resolved as a platform id.
  *
  * A period's platforms are the platforms its increments touch: the platform named
  * on the increment, or on a work item the increment names. When no platform is
@@ -32,7 +32,7 @@ function list(v) {
   return s ? [s] : [];
 }
 
-/** A platform id, or empty when the value is not PL-NNN. */
+/** A platform id, or empty when the value does not match the default pattern PL-NNN. */
 export function platformId(v) {
   const s = text(v);
   return PLATFORM.test(s) ? s : '';
@@ -116,7 +116,7 @@ function dependencyIds(record) {
   return [...list(record && record.depends_on), ...list(record && record.depends_on_work_item_ids)];
 }
 
-/** Platforms a dependency id names: itself when it is PL-NNN, otherwise the platforms of that record. */
+/** Platforms a dependency id names: itself when it matches PL-NNN, otherwise the platforms of that record. */
 function platformsOfTarget(id, incrementsById, recordsById) {
   const direct = platformId(id);
   if (direct) return [direct];
@@ -181,7 +181,7 @@ export function crossPlatformWarnings(increments, recordsById, order) {
   return warnings;
 }
 
-/** The platform a product resolves to, when its platform field is PL-NNN. */
+/** The platform a product resolves to, when its platform field matches PL-NNN. */
 export function productPlatform(record) {
   return platformId(record && record.platform);
 }

@@ -131,11 +131,11 @@ The same records are what a diagram generator reads. This skill does not write d
 
 ## Platforms a period touches
 
-`meta.platforms` is the platforms a period's capability increments touch. A platform is a `PL-NNN` named on the increment (`platform`, or `platform_id` where a record uses that name) or on a work item that carries it. When no platform is named, the reading is empty. `onPlatform` is drawn from the increment to each platform. A class view keeps an entry only when that increment is in the view. The contract is [the platform roadmap](../../../docs/references/platform-roadmap.md).
+`meta.platforms` is the platforms a period's capability increments touch. The delivery ontology leaves a platform reference in the workspace's own form. This skill currently resolves a platform only when the value matches `PL-NNN`, the default pattern, named on the increment (`platform`, or `platform_id` where a record uses that name) or on a work item that carries it. When no platform is named, the reading is empty. `onPlatform` is drawn from the increment to each platform. A class view keeps an entry only when that increment is in the view. The contract is [the platform roadmap](../../../docs/references/platform-roadmap.md).
 
 `platformOrder` on the map is optional. It lists platforms from the bottom up, and each entry is either one platform id or an array of platform ids that form a group of equal rank: `["PL-001", ["PL-002", "PL-003"], "PL-004"]`. A platform may depend on platforms in its own entry or an earlier one. When the list is present, the build warns if an increment on one platform depends on a platform in a later entry. A plain list of platform ids still works, each id being an entry of its own, and a platform named in more than one entry keeps its first. When it is absent, that check is skipped. This skill does not store a platform order; the installing repository supplies one from its own architecture. Do not invent one for a real quarter. `platformLayers`, the earlier name, is deprecated, takes the same form, and is still read when `platformOrder` is absent.
 
-A product's `platform` field resolves to a platform when the value is `PL-NNN`. `offeredBy` is drawn from the product to that platform. Any other text does not resolve.
+A product's `platform` field resolves to a platform when the value matches the default pattern `PL-NNN`. `offeredBy` is drawn from the product to that platform. Any other text does not resolve.
 
 ## Lanes read from use cases
 

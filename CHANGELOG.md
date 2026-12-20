@@ -6,6 +6,12 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## knowledge-graph [0.4.1] - 2026-12-21
+
+### Changed
+
+- The platform reading describes `PL-NNN` as the skill's current default pattern. The delivery ontology still leaves a platform reference in the workspace's own form. Making the pattern a setting stays deferred.
+
 ## knowledge-graph [0.4.0] - 2026-12-20
 
 ### Changed
@@ -20,6 +26,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The capacity preset keys on `id` and edits `name`, `role`, `allocation_pct`, `leave_days` and `notes`, as `capacity.yaml` schema version 2 has them. A file still keyed on `member` needs its rows renamed.
 - The custom register example in the mappings reference uses the delivery ontology's product columns. The licence says the skill was written for this repository, as its NOTICE does, and names no `pyproject.toml`.
+
+## quarter-planning [3.8.4] - 2026-12-21
+
+### Changed
+
+- The products CSV contract describes `PL-NNN` as the current default pattern a platform value matches before it resolves. The root `plugin.json` carries this skill's version, 3.8.4.
 
 ## quarter-planning [3.8.3] - 2026-12-20
 

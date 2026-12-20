@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [0.4.1] - 2026-12-21
+
+### Changed
+
+- The platform reading describes `PL-NNN` as the skill's current default pattern. The delivery ontology still leaves a platform reference in the workspace's own form. Making the pattern a setting stays deferred.
+
 ## [0.4.0] - 2026-12-20
 
 ### Changed

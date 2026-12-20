@@ -6,7 +6,7 @@ A period can be read as the platforms its capability increments touch. The readi
 
 ## What counts as a platform
 
-A platform id has the form `PL-NNN`. The reading takes one from:
+The delivery ontology leaves a platform reference in the workspace's own form. The knowledge graph currently resolves a platform only when the value matches `PL-NNN`, the default pattern. Making that pattern a setting is deferred. The reading takes one from:
 
 - `platform` on the capability increment, or `platform_id` where a record uses that name
 - the same fields on a work item that carries the increment, either because the increment names it in `epic_ids`, or because the work item names the increment in `advances_increment_ids`
@@ -31,4 +31,4 @@ The warning is `INC-1 on PL-001 depends on PL-002, which is ranked higher`. It i
 
 ## The product register
 
-The product register is in this repository: `Product` in the delivery ontology, and the optional products CSV. Its `platform` field resolves to a platform when the value is `PL-NNN`. The graph draws `offeredBy` ("is offered by") from the product to that platform. Any other text does not resolve, and no link is drawn.
+The product register is in this repository: `Product` in the delivery ontology, and the optional products CSV. Its `platform` field resolves to a platform when the value matches the default pattern `PL-NNN`. The graph draws `offeredBy` ("is offered by") from the product to that platform. Any other text does not resolve, and no link is drawn.

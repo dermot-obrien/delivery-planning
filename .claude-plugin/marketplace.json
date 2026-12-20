@@ -11,7 +11,7 @@
       "source": "./",
       "strict": false,
       "description": "Fluid quarterly capacity planning on top of AI-Assisted Work: gather deliverables across epics, sanity-check committed and proposed scope against team capacity, plus optional formal register mode, epic cards and links.",
-      "version": "3.8.3",
+      "version": "3.8.4",
       "author": {
         "name": "Dermot O'Brien",
         "url": "https://github.com/dermot-obrien"
@@ -86,7 +86,7 @@
       "source": "./",
       "strict": false,
       "description": "Build a clickable knowledge graph of a workspace's work (epics, stories, deliverables, capabilities and increments, patterns, products) from its own records, typed by its own ontology through a graph map, as one HTML page that opens from disk, with a list of broken links.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": {
         "name": "Dermot O'Brien",
         "url": "https://github.com/dermot-obrien"

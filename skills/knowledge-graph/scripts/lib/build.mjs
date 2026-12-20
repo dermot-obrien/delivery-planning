@@ -228,7 +228,7 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
   }
 
   // onPlatform is read from the increment or its work item. offeredBy is read from a
-  // product whose platform field is a PL-NNN. Neither link is stored on the record.
+  // product whose platform field matches the default pattern PL-NNN. Neither link is stored on the record.
   for (const [id, rec] of incrementRecords) {
     if (!nodes.has(id)) continue;
     for (const platform of touchedPlatforms(rec, recordsById)) pending.push({from: id, to: platform, p: 'onPlatform'});
