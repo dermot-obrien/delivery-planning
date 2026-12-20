@@ -211,7 +211,7 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
   }
 
   // deliveredBy and inPlateau are read from the increment. They are not stored on the
-  // architecture element, and a map does not have to list the fields.
+  // element, and a map does not have to list the fields.
   const plateauRows = plateausFrom([...incrementRecords.values()]);
   for (const rec of incrementRecords.values()) {
     const read = readIncrement(rec);
