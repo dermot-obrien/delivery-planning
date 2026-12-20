@@ -1,6 +1,6 @@
 # Licensing
 
-knowledge-graph is permissively licensed to encourage the widest possible
+ontology is permissively licensed to encourage the widest possible
 adoption: private, public, academic and commercial. Attribution is the primary
 expectation.
 
@@ -9,7 +9,7 @@ expectation.
 | Asset | Licence | SPDX identifier |
 |-------|---------|-----------------|
 | Documentation, skill instructions, templates, examples and diagrams (Markdown, YAML, JSON models, draw.io, images) | Creative Commons Attribution 4.0 International | `CC-BY-4.0` |
-| Executable code and its declarations (Python under `scripts/`, shell scripts, `inputs.toml`, plugin manifests, CI workflows) | Apache License, Version 2.0 | `Apache-2.0` |
+| Executable code and its declarations (JavaScript under `scripts/`, shell scripts, `inputs.toml`, plugin manifests, CI workflows) | Apache License, Version 2.0 | `Apache-2.0` |
 
 Per-file licensing is declared with SPDX identifiers and the `REUSE.toml`
 manifest at the repository root, following the
@@ -19,10 +19,8 @@ licence texts and a `NOTICE`, so a copy of one directory on its own is complete.
 
 ## Origin
 
-This work was written for this repository by Dermot O'Brien. It bundles d3,
-which is licensed under the ISC licence (see
-`skills/knowledge-graph/assets/vendor/d3.LICENSE`). `NOTICE` records what was
-taken from elsewhere. Keep `NOTICE` with any copy or derivative, as Apache-2.0
+This work was written for this repository by Dermot O'Brien. `NOTICE` records
+what was taken from elsewhere. Keep `NOTICE` with any copy or derivative, as Apache-2.0
 section 4(d) requires.
 
 ## What you may do
@@ -43,10 +41,10 @@ section 4(d) requires.
 
 ## Trademark notice
 
-"AI-Assisted Work" and "AI-Assisted Architecture" are trademarks of
-Dermot O'Brien. They are named here only to identify where this work came from.
+"AI-Assisted Work" is a trademark of Dermot O'Brien. It is named here only to
+identify where this work came from.
 The licences above grant rights to the content and code only; they do not grant
-rights to use those marks, and they do not imply endorsement of a derivative.
+rights to use that mark, and they do not imply endorsement of a derivative.
 
 ## Contributions
 

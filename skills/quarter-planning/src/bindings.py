@@ -16,6 +16,11 @@ be carrying that workspace around in it, and a workspace that had not bound yet 
 read nothing instead of being told what it has not declared. An unbound run names the
 keys and stops.
 
+These bindings are register mode. The skill has a second mode that needs none of them:
+when no bindings file is found and the workspace holds .aaw-config.yaml or
+change/work-items/, quarter.py runs the fluid sanity check on AAW work items instead, as
+it does with --sanity (see sanity.py), and check.py checks that workspace instead.
+
 The assumptions themselves, working days, focus factor, expected absence, points per
 person-day, are NOT configuration. They are data, they change per quarter, and they
 carry their own justification, so they live in the planning basis register the binding
@@ -42,12 +47,12 @@ PATH_KEYS = ("sources", "register", "basis", "calendar", "resourcing", "quarterD
 
 # Paths a workspace may declare to opt in to more. Each is optional, and a workspace that
 # declares none of them validates exactly as before.
-#   ladder        the definition ladder, a CSV of stage,name,description in ascending order (rung is read too)
+#   ladder        the stage ladder, a CSV of stage,name,description in ascending order (rung is read too)
 #   epicsDir      the folder holding each epic's hand-written home folder
 #   cardsDir      where the generated epic cards and the stage grid are written
 #   workItemsDir  AAW work items, read for epics whose progress.yaml names this quarter, and
 #                 for the requests each story cites
-#   requests      the feature-request register: the demand layer, see src/requests.py
+#   requests      the feature-request register: the demand layer, see src/feature_requests.py
 #   products      the product register the requests are raised against
 OPTIONAL_PATH_KEYS = ("ladder", "epicsDir", "cardsDir", "workItemsDir", "requests", "products")
 

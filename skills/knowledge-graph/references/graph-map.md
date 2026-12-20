@@ -65,7 +65,7 @@ How to tell an identifier's role from its shape. Either inline:
 "idSchemes": {"schemes": [{"pattern": "^EP-[0-9]+$", "role": "epic"}]}
 ```
 
-A scheme may add `class`, for identifiers of one role but different classes: `{"pattern": "^SBB-[0-9]+", "role": "building-block", "class": "mo:SBB"}` types a solution building block, and a stub of one, apart from an architecture building block. It applies only when the record's role is the scheme's role.
+A scheme may add `class`, for identifiers of one role but different classes: `{"pattern": "^D[0-9]+$", "role": "deliverable", "class": "delivery:BacklogDeliverable"}` types a deliverable from the deliverables backlog, and a stub of one, apart from an epic's sized deliverable. It applies only when the record's role is the scheme's role.
 
 Or from a register: `{"file": "identifier-schemes.csv", "prefixColumn": "prefix", "patternColumn": "pattern", "roles": {"EP": "epic", "PAT": "pattern"}}`. The first matching pattern wins.
 
@@ -91,7 +91,7 @@ Named class views, built with `graph.mjs build --view <name>`. Each shows the re
 
 ```json
 "views": {
-  "abb-sbb": {"title": "Which solution building blocks realise which architecture building blocks", "classes": ["mo:ABB", "mo:SBB"]},
+  "epic-increment": {"title": "Which epics advance which capability increments", "classes": ["delivery:Epic", "delivery:CapabilityIncrement"]},
   "delivery": {"classes": ["delivery:Epic", "delivery:Story"], "focus": "EP-901", "depth": 1}
 }
 ```
@@ -112,18 +112,18 @@ Extra predicates and how to read them: `{"funds": "is funded by"}`.
 
 ## Derived from a capability increment
 
-The capability increment is stored once, on the delivery side. It is the construct overlaid on the architecture views. A plateau is what is in service at the end of a period, and it is read from the increments of that period. There is no second store.
+The capability increment is stored once, on the delivery side. It is the construct a framework above this one overlays on its own views. A plateau is what is in service at the end of a period, and it is read from the increments of that period. There is no second store.
 
 From each record whose role is `increment`:
 
 | Reading | Taken from | Drawn as |
 |---|---|---|
-| What the increment changes, beyond the lane's primary architecture building block | `element_ids` | `deliveredBy`, from the element to the increment |
+| What the increment changes, beyond the lane itself | `element_ids` | `deliveredBy`, from the element to the increment |
 | The capability | `lane`, or `capability_id` where a record uses that name | the capability on the plateau |
 | The stage at the end of the period | `stage_reached` on each flow, otherwise `stage_to` (the old `rung_reached` and `rung_to` are read too) | `stage` when every flow names the same one, otherwise `flows` |
 | What is in service | the lane and `element_ids`, when an outcome status is `delivered`, starts with `delivered`, or starts with `already delivered`, or when a flow's stage is the text `in service` | `inPlateau`, from each of those ids to the period |
 
-A stage id on its own, such as `R6`, is not treated as in service. The ladder that would name that stage is not part of the increment. The lane's primary architecture building block is not copied onto the increment. It stays in the architecture catalogue.
+A stage id on its own, such as `R6`, is not treated as in service. The ladder that would name that stage is not part of the increment. A primary element that a framework above this one gives the lane is not copied onto the increment. It stays in that framework's records.
 
 `meta.plateaus` in the built graph is this reading: one entry per period, and under it one entry per increment, with `capability`, `increment`, `stage`, `flows` and `in_service`. Selecting the period, the increment or an in-service id on the page shows the same reading. `graph.mjs show` prints it too. A class view keeps a plateau entry only when that increment is in the view.
 
@@ -131,11 +131,11 @@ The same records are what a diagram generator reads. This skill does not write d
 
 ## Platforms a period touches
 
-`meta.platforms` is the platforms a period's capability increments touch. A platform is a `PL-NNN` named on the increment (`platform`, or `platform_id` where a record uses that name) or on a work item that carries it. When no platform is named, the reading is empty. `onPlatform` is drawn from the increment to each platform. A class view keeps an entry only when that increment is in the view. The contract is [the platform roadmap](../../../docs/references/platform-roadmap.md).
+`meta.platforms` is the platforms a period's capability increments touch. The delivery ontology leaves a platform reference in the workspace's own form. This skill currently resolves a platform only when the value matches `PL-NNN`, the default pattern, named on the increment (`platform`, or `platform_id` where a record uses that name) or on a work item that carries it. When no platform is named, the reading is empty. `onPlatform` is drawn from the increment to each platform. A class view keeps an entry only when that increment is in the view. The contract is [the platform roadmap](../../../docs/references/platform-roadmap.md).
 
-`platformLayers` on the map is optional. It lists platform ids from the lower layer to the higher. When it is present, the build warns if an increment on one platform depends on a platform later in the list. When it is absent, that check is skipped. This skill does not store a layer order. Do not add one for a real quarter.
+`platformOrder` on the map is optional. It lists platforms from the bottom up, and each entry is either one platform id or an array of platform ids that form a group of equal rank: `["PL-001", ["PL-002", "PL-003"], "PL-004"]`. A platform may depend on platforms in its own entry or an earlier one. When the list is present, the build warns if an increment on one platform depends on a platform in a later entry. A plain list of platform ids still works, each id being an entry of its own, and a platform named in more than one entry keeps its first. When it is absent, that check is skipped. This skill does not store a platform order; the installing repository supplies one from its own architecture. Do not invent one for a real quarter. `platformLayers`, the earlier name, is deprecated, takes the same form, and is still read when `platformOrder` is absent.
 
-A product's `platform` field resolves to a platform when the value is `PL-NNN`. `offeredBy` is drawn from the product to that platform. Any other text does not resolve.
+A product's `platform` field resolves to a platform when the value matches the default pattern `PL-NNN`. `offeredBy` is drawn from the product to that platform. Any other text does not resolve.
 
 ## Lanes read from use cases
 

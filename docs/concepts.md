@@ -6,7 +6,11 @@ The ideas behind `quarter-planning`, in the order you meet them when planning a 
 
 ## 1. The skill carries method, the workspace carries data
 
-The skill knows how to plan a quarter. It knows nothing about where your files are, how your quarters are named or which public holidays you observe. A workspace says all of that in one place: `[suite.quarter-planning]` in its `.agents/skill-bindings.toml`. Six paths are required and none has a default, because a default would be some other workspace's layout. A run in an unbound workspace names the keys it is waiting for and stops.
+The skill knows how to plan a quarter. It knows nothing about where your files are, how your quarters are named or which public holidays you observe. It works in one of two modes, and the workspace decides which.
+
+In AAW mode, the default when there is no bindings file and the workspace holds `.aaw-config.yaml` or `change/work-items/`, the skill reads AI-Assisted Work items directly: each epic's `progress.yaml` and an inputs-only `capacity.yaml`. It sanity-checks committed and proposed deliverables against net capacity and needs no other configuration. `quarter.py --sanity` runs the same check in any workspace.
+
+In register mode, a workspace says where everything is in one place: `[suite.quarter-planning]` in its `.agents/skill-bindings.toml`. Six paths are required and none has a default, because a default would be some other workspace's layout. A register-mode run in an unbound workspace names the keys it is waiting for and stops.
 
 See [Configuration](configuration.md).
 
@@ -85,9 +89,9 @@ Warnings never fail the run. See [validation-report.md](references/validation-re
 
 A plan is approved in stages, `draft`, `sized`, `validated` and `approved` by default, each recorded in an `approval` field on the record it approves: the WorkPlan for the budget and resourcing, the epic, and each product. The last stage is commitment. An epic may not be further on than its least advanced product, may not be approved before the WorkPlan is, and may not pass `draft` with no product. See [approval-stages.md](references/approval-stages.md).
 
-## 13. The definition ladder and framing (optional)
+## 13. The stage ladder and framing (optional)
 
-Progress is measured as movement up a definition ladder: stages, least defined first, each named by the artefact that proves it. Bind a ladder and each epic's `flows` (with `stage_from` and `stage_to`) are checked against it, and the register's `stage` column says which stage each product type evidences. The skill ships no ladder. See [framing.md](references/framing.md).
+Progress is measured as movement up a stage ladder: stages, least defined first, each named by the artefact that proves it. Bind a ladder and each epic's `flows` (with `stage_from` and `stage_to`) are checked against it, and the register's `stage` column says which stage each product type evidences. The skill ships no ladder. See [framing.md](references/framing.md).
 
 ## 14. Epic folder and epic card (optional)
 
@@ -103,7 +107,7 @@ A workspace that keeps one folder per work item, each with a `progress.yaml`, bi
 
 ## 17. Feature requests (optional)
 
-Consumers use products that platform teams offer. When a product cannot yet meet a need, a feature request is raised against it and ranked by WSJF. An epic takes the request on (the register's `epic` column), and the epic's stories cite it in `request_ids`. The request adds no points; the epic's products carry the size. See [feature-requests.md](references/feature-requests.md).
+Consumers use products that teams offer. When a product cannot yet meet a need, a feature request is raised against it and ranked by WSJF. An epic takes the request on (the register's `epic` column), and the epic's stories cite it in `request_ids`. The request adds no points; the epic's products carry the size. See [feature-requests.md](references/feature-requests.md).
 
 ## 18. Closing the quarter
 

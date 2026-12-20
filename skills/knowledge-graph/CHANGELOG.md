@@ -2,6 +2,22 @@
 
 # Changelog
 
+## [0.4.1] - 2026-12-21
+
+### Changed
+
+- The platform reading describes `PL-NNN` as the skill's current default pattern. The delivery ontology still leaves a platform reference in the workspace's own form. Making the pattern a setting stays deferred.
+
+## [0.4.0] - 2026-12-20
+
+### Changed
+
+- The optional cross-platform check reads `platformOrder` on the graph map, listed from the bottom up, which the installing repository supplies. Each entry is one platform id or an array of platform ids that form a group of equal rank; a platform may depend on platforms in its own entry or an earlier one, and only a dependency on a later entry warns. A plain list of ids still works. Its warning now says a dependency is ranked higher. `platformLayers`, the earlier name, is deprecated, takes the same form and is still read when `platformOrder` is absent.
+- The class view examples use the delivery ontology's own classes, such as `delivery:Epic` with `delivery:Story` or `delivery:CapabilityIncrement`.
+- The licence names one trademark, and the NOTICE is headed with this bundle's name.
+- The references, the SKILL.md and the plateau reading name no higher framework's elements: a lane's primary element is the framework above's to read, and the licence's trademark notice names only AI-Assisted Work.
+- The increment role's description matches the delivery ontology's capability increment.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

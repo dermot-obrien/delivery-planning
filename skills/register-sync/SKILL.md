@@ -5,7 +5,7 @@ license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.
 compatibility: "Python 3.11+ and PyYAML. Auto-detects AAW deliverables (WI-*/progress.yaml) and capacity.yaml, or reads custom mappings from .register-sync.yaml."
 metadata:
   author: dermot-obrien
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: "https://github.com/dermot-obrien/delivery-planning"
 ---
 

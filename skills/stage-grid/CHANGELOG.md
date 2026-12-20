@@ -4,6 +4,15 @@
 
 The bundle's CHANGELOG.md records every release; this file records this skill's.
 
+## [0.1.2] - 2026-12-20
+
+### Fixed
+
+- The SKILL.md names the ladder's ontology type by its current name, `LadderStage`.
+- The data contract calls the `increment` role a capability increment, and the ladder the stage ladder.
+- The SKILL.md and the configuration reference say that a ladder stage's band is a group of ladder stages, unrelated to any structural band of a framework above.
+- The NOTICE says `scripts/lib/bindings.mjs` is shared with this bundle's knowledge-graph skill, and the licence names no `pyproject.toml`.
+
 ## [0.1.1] - 2026-10-18
 
 ### Changed

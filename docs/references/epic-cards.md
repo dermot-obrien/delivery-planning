@@ -23,7 +23,7 @@ Each committed epic gets one card, `<id>.md`, in this order.
 |---|---|
 | Frontmatter | `title`, `sidebar_label`, `sidebar_position` and `status: Generated`, followed by an HTML comment saying the file is generated and naming the command that regenerates it |
 | Opening line | The epic's title, a relative link to its folder, or a plain statement that no home is recorded, or that one is recorded but cannot be found |
-| Fields | Quarter, capability area (`lane`), approval, threads, and the criteria it advances |
+| Fields | Quarter, lane (`lane`, a capability or capability area), approval, threads, and the criteria it advances |
 | Movement | One row per flow: what it does, the stage it starts on and the stage it is committed to reach. A column for the stage reached appears once any is recorded |
 | Deliverables | One row per deliverable: its type, the stage it is for (its own `stage`, else the stages its type allows), its points, its state and its approval |
 | Feature requests | With the request layer bound: each request the epic takes on, its product, who asked, status, WSJF and the stories citing it. See [feature-requests.md](feature-requests.md) |
@@ -42,8 +42,8 @@ The folder's `index.md` is the epic's home page. The outline below keeps the arg
 
 | Section | Says |
 |---|---|
-| Header | Quarters, each linking to that quarter's card, the capability area, the owner, any threads, and where the model record is |
-| The movement | The capability area and its flows, in prose. The stages themselves are in the model and on the card |
+| Header | Quarters, each linking to that quarter's card, the lane, the owner, any threads, and where the model record is |
+| The movement | The lane and its flows, in prose. The stages themselves are in the model and on the card |
 | Why now | The demand or criterion the movement serves, or the assumption standing in for one |
 | Where it starts | The evidence that already exists, and which stage each piece would count toward |
 | End of quarter | What will be true that is not true now, stated so that it can be checked |

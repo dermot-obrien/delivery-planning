@@ -4,7 +4,7 @@ description: Read a workspace's layered ontology, written as JSON Schema modules
 license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.0; see LICENSE and NOTICE.
 compatibility: Node 18+. No other skills and no npm packages.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   homepage: https://github.com/dermot-obrien/delivery-planning
 ---
 
@@ -17,7 +17,7 @@ A class is named by its IRI: the module id without the version, then `#/$defs/<N
 | Written as | Means |
 |---|---|
 | `pkg:generic/acme/delivery/delivery-ontology#/$defs/Epic` | The class, by IRI |
-| `delivery:Epic` | The same, by prefix. A module's prefix is its last path segment without `-ontology` or `.schema.json`, unless the workspace declares one |
+| `delivery:Epic` | The same, by prefix. A module's prefix is its last path segment without `.schema.json` or `.json` and then without `-ontology` or `-schema`, unless the workspace declares one |
 | `Epic` | The same, when exactly one bound module defines `Epic` |
 
 Nothing is fetched. The workspace binds the module files it uses, which is its source map.

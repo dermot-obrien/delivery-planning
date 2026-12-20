@@ -10,6 +10,5 @@ Origin
 Written for this repository and first released as stage-grid 0.1.0. It ships its
 own runtime and depends on no other skill.
 
-scripts/lib/bindings.mjs is copied from the knowledge-graph bundle
-(https://github.com/dermot-obrien/knowledge-graph), skills/knowledge-graph/scripts/lib/bindings.mjs,
-by the same author, unchanged.
+scripts/lib/bindings.mjs is shared with this bundle's knowledge-graph skill,
+skills/knowledge-graph/scripts/lib/bindings.mjs, by the same author, unchanged.

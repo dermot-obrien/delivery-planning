@@ -13,7 +13,8 @@ When you ask to plan or replan a quarter, report or set its budget, frame or siz
 ## What it needs
 
 - Python 3.11 or newer, and PyYAML.
-- A workspace with `[suite.quarter-planning]` in `.agents/skill-bindings.toml`, declaring six paths: `sources`, `register`, `basis`, `calendar`, `resourcing` and `quarterDir`. No work-management framework is needed.
+- For AAW mode, the default: an AI-Assisted Work workspace, that is one with `.aaw-config.yaml` or `change/work-items/` and no bindings file, and optionally a `capacity.yaml`. Nothing else needs declaring. `--sanity` runs this mode in any workspace.
+- For register mode: a workspace with `[suite.quarter-planning]` in `.agents/skill-bindings.toml`, declaring six paths: `sources`, `register`, `basis`, `calendar`, `resourcing` and `quarterDir`. No work-management framework is needed.
 
 ## What it provides
 
@@ -29,7 +30,7 @@ When you ask to plan or replan a quarter, report or set its budget, frame or siz
 
 ## The references
 
-The agent reads each reference when its topic comes up. They are the authority on the rules; these docs explain and link to them.
+The agent reads the skill's own references, in `skills/quarter-planning/references/`, when their topic comes up; those are the authority on the rules. The pages below explain the same topics for people and link to them.
 
 | Reference | Covers |
 |---|---|
@@ -38,7 +39,7 @@ The agent reads each reference when its topic comes up. They are the authority o
 | [validation-report.md](references/validation-report.md) | What each section of the validation answers, what fails the run, and how `--apply` patches the file |
 | [check-messages.md](references/check-messages.md) | What each check message means and what to do |
 | [approval-stages.md](references/approval-stages.md) | The approval stages at each level, and the rules section 7 enforces |
-| [framing.md](references/framing.md) | The definition ladder, and what section 8 checks |
+| [framing.md](references/framing.md) | The stage ladder, and what section 8 checks |
 | [epic-cards.md](references/epic-cards.md) | Epic folder against epic card, what a card holds, and an outline for the folder |
 | [links.md](references/links.md) | Links from plan documents to epic and story pages |
 | [feature-requests.md](references/feature-requests.md) | The optional feature-request layer |

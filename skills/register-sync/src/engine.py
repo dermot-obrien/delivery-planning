@@ -36,11 +36,10 @@ AAW_DELIVERABLE_EDITABLE = (
 )
 
 CAPACITY_TEAM_EDITABLE = (
+    "name",
     "role",
-    "available_days",
-    "leave_days",
     "allocation_pct",
-    "points_per_day",
+    "leave_days",
     "notes",
 )
 
@@ -202,9 +201,9 @@ def _make_capacity_spec(
         csv_path=csv_path,
         yaml_path=yaml_path,
         list_key="team",
-        key_columns=("member",),
+        key_columns=("id",),
         editable_columns=CAPACITY_TEAM_EDITABLE,
-        numeric_columns=("available_days", "leave_days", "allocation_pct", "points_per_day"),
+        numeric_columns=("leave_days", "allocation_pct"),
     )
 
 

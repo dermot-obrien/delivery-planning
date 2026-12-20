@@ -25,7 +25,7 @@ placement. See references/configuration.md."""
 [inputs.options.ladder]
 type = "file"
 required = false
-description = """The definition ladder register, when the configuration does not name one.
+description = """The stage ladder register, when the configuration does not name one.
 The same CSV as [suite.quarter-planning] ladder, with the optional columns builds, band,
 moved_by and consumable."""
 

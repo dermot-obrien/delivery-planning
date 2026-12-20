@@ -3,15 +3,17 @@
 
 /**
  * Readings taken from capability increments and the work items that carry them.
- * Nothing here is stored. A platform is a PL-NNN. Any other text is not a platform id.
+ * Nothing here is stored. A platform is resolved only when the value matches PL-NNN, the default pattern. Any other text is not resolved as a platform id.
  *
  * A period's platforms are the platforms its increments touch: the platform named
  * on the increment, or on a work item the increment names. When no platform is
  * named, the reading is empty.
  *
- * A cross-platform dependency is judged against an optional layer order, platform
- * ids from the lower layer to the higher. When that order is absent, the check
- * is skipped. This repository does not store a layer order.
+ * A cross-platform dependency is judged against an optional platform order, listed from
+ * the bottom up. Each entry is one platform id, or an array of platform ids that form a
+ * group of equal rank. A platform may depend on platforms in its own entry or an earlier
+ * one. When that order is absent, the check is skipped. This repository does not store a
+ * platform order.
  *
  * An epic's lanes are read from the use cases it cites, when those use cases are
  * present and name capabilities. The mapping is not copied. When it is absent,
@@ -30,7 +32,7 @@ function list(v) {
   return s ? [s] : [];
 }
 
-/** A platform id, or empty when the value is not PL-NNN. */
+/** A platform id, or empty when the value does not match the default pattern PL-NNN. */
 export function platformId(v) {
   const s = text(v);
   return PLATFORM.test(s) ? s : '';
@@ -114,7 +116,7 @@ function dependencyIds(record) {
   return [...list(record && record.depends_on), ...list(record && record.depends_on_work_item_ids)];
 }
 
-/** Platforms a dependency id names: itself when it is PL-NNN, otherwise the platforms of that record. */
+/** Platforms a dependency id names: itself when it matches PL-NNN, otherwise the platforms of that record. */
 function platformsOfTarget(id, incrementsById, recordsById) {
   const direct = platformId(id);
   if (direct) return [direct];
@@ -124,17 +126,32 @@ function platformsOfTarget(id, incrementsById, recordsById) {
 }
 
 /**
- * Warn when an increment on one platform depends on a platform later in `layerOrder`.
- * `layerOrder` lists platform ids from the lower layer to the higher. Absent, or
- * not a list, and the check returns nothing.
+ * The rank of each platform in a platform order: the index of its entry. An entry is one
+ * platform id, or an array of platform ids that form a group of equal rank. A platform
+ * named in more than one entry keeps its first. Anything that is not a platform id is
+ * ignored.
  */
-export function crossPlatformWarnings(increments, recordsById, layerOrder) {
-  if (!Array.isArray(layerOrder) || !layerOrder.length) return [];
+export function platformRanks(order) {
   const rank = new Map();
-  layerOrder.forEach((id, i) => {
-    const platform = platformId(id);
-    if (platform && !rank.has(platform)) rank.set(platform, i);
+  if (!Array.isArray(order)) return rank;
+  order.forEach((entry, i) => {
+    for (const id of Array.isArray(entry) ? entry : [entry]) {
+      const platform = platformId(id);
+      if (platform && !rank.has(platform)) rank.set(platform, i);
+    }
   });
+  return rank;
+}
+
+/**
+ * Warn when an increment on one platform depends on a platform in a later entry of
+ * `order`. `order` is listed from the bottom up; each entry is one platform id or an
+ * array of platform ids of equal rank, so a dependency within an entry or on an earlier
+ * one is allowed. Absent, or not a list, and the check returns nothing.
+ */
+export function crossPlatformWarnings(increments, recordsById, order) {
+  if (!Array.isArray(order) || !order.length) return [];
+  const rank = platformRanks(order);
   if (!rank.size) return [];
   const incrementsById = new Map();
   for (const rec of increments || []) {
@@ -157,14 +174,14 @@ export function crossPlatformWarnings(increments, recordsById, layerOrder) {
     for (const home of homes) {
       for (const dep of [...deps].sort()) {
         if (dep === home || !rank.has(dep) || rank.get(dep) <= rank.get(home)) continue;
-        warnings.push(`${increment} on ${home} depends on ${dep}, which is a higher layer`);
+        warnings.push(`${increment} on ${home} depends on ${dep}, which is ranked higher`);
       }
     }
   }
   return warnings;
 }
 
-/** The platform a product resolves to, when its platform field is PL-NNN. */
+/** The platform a product resolves to, when its platform field matches PL-NNN. */
 export function productPlatform(record) {
   return platformId(record && record.platform);
 }

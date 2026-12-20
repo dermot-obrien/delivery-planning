@@ -14,7 +14,7 @@
 | [Examples](examples.md) | Find a working example of each part |
 | [Using with Architecture Continuum](architecture-continuum.md) | Where the binding with Architecture Continuum lives, and why Delivery Planning names nothing of it |
 | [Roadmap overlay](references/roadmap-overlay.md) | Read a plateau from capability increments, and the contract a diagram generator reads |
-| [Platform roadmap](references/platform-roadmap.md) | Read the platforms a period's increments touch, and the optional higher-layer check |
+| [Platform roadmap](references/platform-roadmap.md) | Read the platforms a period's increments touch, and the optional platform order check |
 | [Epic lanes](references/epic-lanes.md) | Read an epic's lanes from the use cases it cites |
 
 Installing the skill for your agent is in the [README](../README.md#install). The rules the agent follows are in the skill's own [references](../skills/quarter-planning/references).

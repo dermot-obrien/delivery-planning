@@ -1,11 +1,11 @@
 ---
 name: stage-grid
-description: Build the stage grid for a planning period as a single-page app that opens from disk or is published with a static site. Rows are lanes (capabilities or capability areas), columns are stages (the steps of the workspace's definition ladder, as many as it has), and each cell is an increment step, the period's deliverables that build a lane towards a stage. Every block opens a panel; a stage explains itself and lists what sits at it, a lane shows its capability increment step by step, an epic shows what it is doing. Reads a work graph and a grid configuration and writes the one data file the app needs. Use when asked to build, show, publish or explain a stage grid, to see how a quarter moves capabilities along the ladder, to place deliverables against stages, or to configure the stages, lanes and bands of the grid.
+description: Build the stage grid for a planning period as a single-page app that opens from disk or is published with a static site. Rows are lanes (capabilities or capability areas), columns are stages (the steps of the workspace's stage ladder, as many as it has), and each cell is an increment step, the period's deliverables that build a lane towards a stage. Every block opens a panel; a stage explains itself and lists what sits at it, a lane shows its capability increment step by step, an epic shows what it is doing. Reads a work graph and a grid configuration and writes the one data file the app needs. Use when asked to build, show, publish or explain a stage grid, to see how a quarter moves capabilities along the ladder, to place deliverables against stages, or to configure the stages, lanes and bands of the grid.
 license: CC-BY-4.0 AND Apache-2.0. Content under CC BY 4.0, code under Apache-2.0; see LICENSE and NOTICE.
 compatibility: Node 18 or newer. No npm packages and no other skill. Reads a work graph in the knowledge-graph contract (references/data-contract.md), which any tool may write; the knowledge-graph skill is one.
 metadata:
   author: dermot-obrien
-  version: "0.1.1"
+  version: "0.1.2"
   homepage: https://github.com/dermot-obrien/delivery-planning
   x-skill-requires: ""
 ---
@@ -16,14 +16,14 @@ The stage grid answers one question per period: what are we doing to move each c
 
 | Part | What it is | Where it comes from |
 |---|---|---|
-| A column | A stage: one stage of the definition ladder, least defined first | The ladder register, as many rows as it has, or `stages` in the configuration |
+| A column | A stage: one stage of the stage ladder, least defined first | The ladder register, as many rows as it has, or `stages` in the configuration |
 | A row | A lane: a capability or capability area | `lanes` in the configuration |
 | A row in one period | The lane's capability increment | The period's epics that advance the lane |
 | A cell | An increment step: what the increment delivers towards that stage | Derived. A deliverable type can be produced at many stages; each deliverable is for one, its own `stage`, else its type's when the type allows only one |
-| A band under the columns | A run of stages with the same band and mover, such as Define by architecture | The ladder's `band` and `moved_by` columns |
+| A band under the columns | A run of stages with the same band and mover, such as Define by architecture. This band is a group of ladder stages, unrelated to any structural band of a framework above | The ladder's `band` and `moved_by` columns |
 | The dashed line | Where the planning team stops: the last stage it moves | `boundary` in the configuration |
 
-The ontology terms are `CapabilityIncrement`, `IncrementStep`, `IncrementOutcome` and the ladder's `LadderRung` in the bundle's delivery ontology.
+The ontology terms are `CapabilityIncrement`, `IncrementStep`, `IncrementOutcome` and the ladder's `LadderStage` in the bundle's delivery ontology.
 
 ## Step 0, before anything else
 

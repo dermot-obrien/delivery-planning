@@ -27,7 +27,7 @@ python -m unittest discover -s tests/quarter-planning
 
 Keep the skills generic. They are used by many organisations, so nothing in them may name or imply one: no organisation names, internal hosts, identifiers or brand palettes in code, tests or examples. An organisation's own registers, calendar, people and plans belong in its own repository, bound through its own `.agents/skill-bindings.toml`.
 
-Record a user-visible change in `CHANGELOG.md` under the skill it changes, and raise that skill's version in its `SKILL.md` (`metadata.version`), in its entry in `.claude-plugin/marketplace.json`, and in its `version` and `purl` in `bundle.json`, together. Any change inside a skill's folder is a release of that skill, at least a patch; documentation under `docs/` needs no version. Keep `references/data-contract.md` true to what the skill reads: a change to it is a breaking change, as listed in DD-11 of AI-Assisted Work.
+Record a user-visible change in `CHANGELOG.md` under the skill it changes, and raise that skill's version in its `SKILL.md` (`metadata.version`), in its entry in `.claude-plugin/marketplace.json`, and in its `version` and `purl` in `bundle.json`, together. The root `plugin.json`, the Agent Plugins manifest for the whole bundle, carries `quarter-planning`'s version, as it has since it was added in `quarter-planning` 3.8.0: raise it with that skill. Any change inside a skill's folder is a release of that skill, at least a patch; documentation under `docs/` needs no version. Keep `references/data-contract.md` true to what the skill reads: a change to it is a breaking change, as listed in DD-11 of AI-Assisted Work.
 
 Keep `docs/` in step with the scripts: a new flag goes in `docs/commands.md`, a new binding key in `docs/configuration.md` and `inputs.toml`, and a new or reworded message in `docs/troubleshooting.md`. If you change a step of `docs/quick-start.md`, run the whole guide again in a new folder, in PowerShell and in bash.
 
@@ -68,7 +68,7 @@ How you give back depends on how you took the skills.
 A copy does not track this repository: it stays at the version you copied until you copy again.
 
 1. Keep `NOTICE`, `LICENSE` and `LICENSES/` with every copy, including a single skill folder, and keep the copyright and licence headers in the files. Add your own attribution beside them rather than replacing them.
-2. Record where the copy came from: this repository, and the tag or commit you took (for example `pattern--v0.10.1`). Release tags are named after the skill, `<skill>--v<version>`.
+2. Record where the copy came from: this repository, and the tag or commit you took (for example `quarter-planning--v3.8.2`). Release tags are named after the skill, `<skill>--v<version>`.
 3. To update, copy a newer release over it, then re-apply any local changes you still need. Keep local changes small and separate, so they are easy to carry forward.
 4. To give a change back, raise an issue here, or apply the change to a fork of this repository and open a pull request. A change made only in the copy is lost at the next update.
 

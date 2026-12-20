@@ -5,7 +5,7 @@
  * The stage grid's data, from a work graph and a grid configuration.
  *
  * Rows are lanes (capabilities or capability areas), columns are stages (the steps of the
- * workspace's definition ladder, as many as it has), and each cell is an increment step:
+ * workspace's stage ladder, as many as it has), and each cell is an increment step:
  * what the period's epics in that lane deliver towards that stage. The row in one period
  * is the lane's capability increment.
  *

@@ -8,7 +8,7 @@ Default mode when working in an AI-Assisted Work repository (`.aaw-config.yaml` 
 python <skill>/bin/quarter.py --sanity [--quarter Q2-FY27] [--capacity path/to/capacity.yaml] [--strict] [--json]
 ```
 
-Omitting `--quarter` rolls up all active non-archived work items. Without `.agents/skill-bindings.toml`, `quarter.py` enters this mode automatically.
+Omitting `--quarter` rolls up all active non-archived work items. `quarter.py` enters this mode automatically, without `--sanity`, when both conditions hold: no `.agents/skill-bindings.toml` (or `skill-bindings.toml`) is found at or above the workspace, and the workspace holds `.aaw-config.yaml` or `change/work-items/`. With a bindings file, or with neither of those, it runs register mode unless `--sanity` is given.
 
 ## Inputs (minimal, no derived totals)
 

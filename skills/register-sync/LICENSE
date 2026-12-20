@@ -9,7 +9,7 @@ expectation.
 | Asset | Licence | SPDX identifier |
 |-------|---------|-----------------|
 | Documentation, skill instructions, examples and diagrams (Markdown, YAML, TOML examples, images) | Creative Commons Attribution 4.0 International | `CC-BY-4.0` |
-| Executable code and its declarations (Python under `bin/`, `src/` and `tests/`, `scripts/`, `pyproject.toml`, plugin manifests, CI workflows) | Apache License, Version 2.0 | `Apache-2.0` |
+| Executable code and its declarations (Python under `bin/`, `src/` and `tests/`, `scripts/`, plugin manifests, CI workflows) | Apache License, Version 2.0 | `Apache-2.0` |
 
 Per-file licensing is declared with SPDX identifiers and the `REUSE.toml`
 manifest at the repository root, following the
@@ -20,10 +20,8 @@ directory on its own is complete.
 
 ## Origin
 
-This work is derived from the `quarter-planning` skill of AI-Assisted Work by
-Dermot O'Brien, https://github.com/dermot-obrien/ai-assisted-work, which is
-licensed on the same terms. `NOTICE` records the source repository, path and
-commit it was taken from. Keep `NOTICE` with any copy or derivative, as
+This skill was written for this repository by Dermot O'Brien. `NOTICE` records
+what was taken from elsewhere. Keep `NOTICE` with any copy or derivative, as
 Apache-2.0 section 4(d) requires.
 
 ## What you may do

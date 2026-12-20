@@ -1,10 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
-# What this skill needs to know about the workspace it is planning. Answer in
-# [suite.quarter-planning] of the workspace's .agents/skill-bindings.toml. The six paths
-# marked required have no default: a default would be whichever workspace this skill was
-# written in, carried around inside it and wrong everywhere else. An unbound run names the
-# keys it is waiting for and stops.
+# What this skill needs to know about the workspace it is planning, in register mode.
+# Answer in [suite.quarter-planning] of the workspace's .agents/skill-bindings.toml. The six
+# paths marked required have no default: a default would be whichever workspace this skill
+# was written in, carried around inside it and wrong everywhere else. An unbound
+# register-mode run names the keys it is waiting for and stops.
+#
+# None of this is needed in AAW mode, which is the default when there is no bindings file
+# and the workspace holds .aaw-config.yaml or change/work-items/: there the skill reads the
+# work items' progress.yaml and an optional capacity.yaml directly (quarter.py --sanity),
+# and takes its paths from .aaw-config.yaml or the AAW defaults.
 #
 # Paths resolve against the binding file's own directory, never the working directory,
 # and may carry {quarter}, replaced by the quarter slug, so one binding covers every
@@ -114,7 +119,7 @@ workspace that names its stages differently still gets the same rules."""
 [inputs.options.ladder]
 type = "path"
 required = false
-description = """The definition ladder, as a CSV with the columns stage, name and description,
+description = """The stage ladder, as a CSV with the columns stage, name and description,
 one row per stage in ascending order, least defined first. Bound, it turns an epic's framing
 into a check: a flow's stage_from and stage_to must be stages the ladder names, a movement may
 not go down it, and the register's optional `stages` column lists the stages each product type
