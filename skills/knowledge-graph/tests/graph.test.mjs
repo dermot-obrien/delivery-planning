@@ -173,7 +173,7 @@ test('an identifier scheme can name the class, so two classes can share a role',
   assert.equal(g.nodes.find((n) => n.id === 'PAT-910').cls, 'delivery:CapabilityIncrement');
 });
 
-test('a period is the platforms its increments touch, and the check skips without a layer order', async () => {
+test('a period is the platforms its increments touch, and the check skips without a platform order', async () => {
   const records = new Map([
     ['EP-1', {id: 'EP-1', platform: 'PL-002', lane: 'Onboarding', use_case_ids: ['UC-1'], depends_on_work_item_ids: ['EP-2'], advances_increment_ids: ['INC-2']}],
     ['EP-2', {id: 'EP-2', platform: 'PL-003'}],
@@ -197,10 +197,10 @@ test('a period is the platforms its increments touch, and the check skips withou
   assert.deepEqual(crossPlatformWarnings(increments, records, ['channel', 'experience']), []);
   const warnings = crossPlatformWarnings(increments, records, ['PL-001', 'PL-002', 'PL-003']);
   assert.deepEqual(warnings, [
-    'INC-1 on PL-001 depends on PL-002, which is a higher layer',
-    'INC-1 on PL-001 depends on PL-003, which is a higher layer',
-    'INC-1 on PL-002 depends on PL-003, which is a higher layer',
-    'INC-2 on PL-002 depends on PL-003, which is a higher layer',
+    'INC-1 on PL-001 depends on PL-002, which is ranked higher',
+    'INC-1 on PL-001 depends on PL-003, which is ranked higher',
+    'INC-1 on PL-002 depends on PL-003, which is ranked higher',
+    'INC-2 on PL-002 depends on PL-003, which is ranked higher',
   ]);
   assert.deepEqual(crossPlatformWarnings(
     [{id: 'INC-9', period: '2027-Q1', platform: 'PL-003', depends_on: ['PL-001']}],
@@ -249,12 +249,12 @@ test('a period is the platforms its increments touch, and the check skips withou
   assert.ok(silent.links.some((l) => l.source === 'INC-1' && l.p === 'onPlatform' && l.target === 'PL-001'));
   assert.ok(silent.links.some((l) => l.source === 'PD-1' && l.p === 'offeredBy' && l.target === 'PL-002'));
   assert.ok(!silent.links.some((l) => l.source === 'PD-2' && l.p === 'offeredBy'));
-  assert.ok(!silent.meta.warnings.some((w) => w.includes('higher layer')));
+  assert.ok(!silent.meta.warnings.some((w) => w.includes('ranked higher')));
   assert.ok(silent.meta.lanes.some((l) => l.id === 'what'));
-  map.platformLayers = ['PL-001', 'PL-002'];
+  map.platformOrder = ['PL-001', 'PL-002'];
   fs.writeFileSync(path.join(dir, 'map.json'), JSON.stringify(map));
   const warned = await build(path.join(dir, 'map.json'), {root: ws});
-  assert.ok(warned.meta.warnings.includes('INC-1 on PL-001 depends on PL-002, which is a higher layer'));
+  assert.ok(warned.meta.warnings.includes('INC-1 on PL-001 depends on PL-002, which is ranked higher'));
 });
 
 test('the page of a class view lays out by class', async () => {

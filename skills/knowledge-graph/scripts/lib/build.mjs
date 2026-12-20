@@ -299,8 +299,8 @@ export async function build(mapFile, {root = process.cwd(), view: viewName, clas
     }))
     .filter((p) => p.platforms.length);
   const epicLanes = lanesFrom([...epicRecords.values()], recordsById).filter((row) => nodes.has(row.epic));
-  // The layer order is optional. Absent, and the check adds no warning.
-  for (const w of crossPlatformWarnings(visibleIncrements, recordsById, map.platformLayers)) warnings.push(w);
+  // The platform order is optional. Absent, and the check adds no warning.
+  for (const w of crossPlatformWarnings(visibleIncrements, recordsById, map.platformOrder || map.platformLayers)) warnings.push(w);  // platformLayers: the deprecated name, still read
 
   // Pages: the record's own route, else the site's identifier manifest.
   const L = map.links || {};

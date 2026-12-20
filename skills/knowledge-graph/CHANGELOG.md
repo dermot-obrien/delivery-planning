@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [0.4.0] - 2026-12-20
+
+### Changed
+
+- The optional cross-platform check reads `platformOrder` on the graph map, platform ids from the bottom up, which the installing repository supplies. Its warning now says a dependency is ranked higher. `platformLayers`, the earlier name, is deprecated and still read when `platformOrder` is absent.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

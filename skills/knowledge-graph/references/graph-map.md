@@ -133,7 +133,7 @@ The same records are what a diagram generator reads. This skill does not write d
 
 `meta.platforms` is the platforms a period's capability increments touch. A platform is a `PL-NNN` named on the increment (`platform`, or `platform_id` where a record uses that name) or on a work item that carries it. When no platform is named, the reading is empty. `onPlatform` is drawn from the increment to each platform. A class view keeps an entry only when that increment is in the view. The contract is [the platform roadmap](../../../docs/references/platform-roadmap.md).
 
-`platformLayers` on the map is optional. It lists platform ids from the lower layer to the higher. When it is present, the build warns if an increment on one platform depends on a platform later in the list. When it is absent, that check is skipped. This skill does not store a layer order. Do not add one for a real quarter.
+`platformOrder` on the map is optional. It lists platform ids from the bottom up, in the order in which a platform may depend only on those below it. When it is present, the build warns if an increment on one platform depends on a platform later in the list. When it is absent, that check is skipped. This skill does not store a platform order; the installing repository supplies one from its own architecture. Do not invent one for a real quarter. `platformLayers`, the earlier name, is deprecated and still read when `platformOrder` is absent.
 
 A product's `platform` field resolves to a platform when the value is `PL-NNN`. `offeredBy` is drawn from the product to that platform. Any other text does not resolve.
 

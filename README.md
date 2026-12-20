@@ -144,7 +144,7 @@ A view keeps the records whose class is one of those given or extends one, and t
 | [stage-grid configuration](skills/stage-grid/references/configuration.md) | The stage grid's columns, rows, placement and wording |
 | [The graph map](skills/knowledge-graph/references/graph-map.md) | The knowledge graph's roles, sources, identifier schemes, links and class views |
 | [Roadmap overlay](docs/references/roadmap-overlay.md) | The capability increment on the architecture views, and the plateau read from it |
-| [Platform roadmap](docs/references/platform-roadmap.md) | The platforms a period's increments touch, and the optional higher-layer check |
+| [Platform roadmap](docs/references/platform-roadmap.md) | The platforms a period's increments touch, and the optional platform order check |
 | [Epic lanes](docs/references/epic-lanes.md) | Lanes read from the use cases an epic cites, when that mapping is present |
 
 ## Agent Skills conformance

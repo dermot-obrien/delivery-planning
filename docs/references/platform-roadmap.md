@@ -19,13 +19,13 @@ Any other text is not a platform id. It is left as recorded, and it does not app
 
 The platforms themselves are not invented here. A platform id with no record is a stub, the same way any other missing target is.
 
-## A dependency on a higher layer
+## A dependency on a platform ranked higher
 
-The check warns when an increment on one platform depends on a platform in a higher layer. A dependency is one hop: a `depends_on` or `depends_on_work_item_ids` entry that is a `PL-NNN`, or an increment or work item that entry names, when that record names a platform. The check does not walk further.
+The check warns when an increment on one platform depends on a platform ranked higher in the platform order. A dependency is one hop: a `depends_on` or `depends_on_work_item_ids` entry that is a `PL-NNN`, or an increment or work item that entry names, when that record names a platform. The check does not walk further.
 
-This repository does not store platform layers. The check reads an optional `platformLayers` list on the graph map, platform ids from the lower layer to the higher. When that list is absent, or names no platform id, the check is skipped. Do not invent a layer order for a real quarter. The example graph map does not carry one.
+This repository does not store a platform order. The check reads an optional `platformOrder` list on the graph map, platform ids from the bottom up, which the installing repository supplies from its own architecture. When that list is absent, or names no platform id, the check is skipped. Do not invent an order for a real quarter. The example graph map does not carry one. `platformLayers`, the earlier name, is deprecated and still read when `platformOrder` is absent.
 
-The warning is `INC-1 on PL-001 depends on PL-002, which is a higher layer`. It is a build warning. With `--strict` it fails the build, and without it the build still writes the graph.
+The warning is `INC-1 on PL-001 depends on PL-002, which is ranked higher`. It is a build warning. With `--strict` it fails the build, and without it the build still writes the graph.
 
 ## The product register
 
