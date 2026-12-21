@@ -35,7 +35,7 @@ Keep `docs/` in step with the scripts: a new flag goes in `docs/commands.md`, a 
 
 ## Releases
 
-Each skill is versioned and released on its own. A release is a commit on `main` whose versions agree for that skill, tagged `<skill>--v<version>`, for example `quarter-planning--v3.4.0`.
+Each skill is versioned and released on its own. A release is a commit on `main` whose versions agree for that skill, tagged `<skill>--v<version>`, for example `quarter-planning--v3.4.0`. The Release workflow creates that tag on every push to `main` when the tag is missing. It checks that `bundle.json`, `SKILL.md`, the marketplace entry and, for `quarter-planning`, `plugin.json` name the same version, and that `CHANGELOG.md` has a heading for it. An existing tag is left where it is. `node scripts/tag-skill-releases.mjs` prints what the workflow would tag.
 
 ## Licensing of contributions
 

@@ -110,6 +110,8 @@ jobs:
             [ "$skill" = "$market" ] || fail=1
           done
           exit $fail
+      - name: The skill-release tagger
+        run: node --test scripts/test-tag-skill-releases.mjs
 
   reuse:
     name: REUSE compliance
