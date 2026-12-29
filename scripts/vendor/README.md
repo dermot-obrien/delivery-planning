@@ -8,7 +8,7 @@ this bundle's own ontology module extends; it is work-ontology 1.5.1, from AAW p
 `architecture.schema.json` is the ontology module of
 [Architecture Continuum](https://github.com/dermot-obrien/architecture-continuum)
 (`standard/ontology/`), which this bundle's module also extends; it is architecture-ontology
-4.0.0, from its pull request 172. It refers to nothing outside itself.
+4.0.0, from its release v0.25.0. It refers to nothing outside itself.
 
 They are copied rather than fetched so CI needs no network and no other repository. Do not
 edit them here: change them in their own repository, then copy them again and update the
