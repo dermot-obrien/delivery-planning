@@ -36,7 +36,7 @@
       "source": "./",
       "strict": false,
       "description": "Build a period's stage grid as a single-page app: capability lanes against the stages of the stage ladder, each cell the deliverables that build a lane towards a stage, every block clickable, published with a static site or opened from disk.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": {
         "name": "Dermot O'Brien",
         "url": "https://github.com/dermot-obrien"
@@ -86,7 +86,7 @@
       "source": "./",
       "strict": false,
       "description": "Build a clickable knowledge graph of a workspace's work (epics, stories, deliverables, capabilities and increments, patterns, products) from its own records, typed by its own ontology through a graph map, as one HTML page that opens from disk, with a list of broken links.",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "author": {
         "name": "Dermot O'Brien",
         "url": "https://github.com/dermot-obrien"

@@ -4,6 +4,12 @@
 
 The bundle's CHANGELOG.md records every release; this file records this skill's.
 
+## [0.1.3] - 2026-12-29
+
+### Changed
+
+- The SKILL.md and the configuration reference describe a ladder stage's band without naming a framework above this one. No behaviour changes.
+
 ## [0.1.2] - 2026-12-20
 
 ### Fixed

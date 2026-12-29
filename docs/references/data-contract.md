@@ -15,7 +15,7 @@ What this skill reads, so any workspace can supply it, whether or not it uses a 
 | `register` | The deliverable types an epic can produce | CSV: `id, name, stages, base_story_points, used, description` |
 | `quarterDir` | The quarter's folder, holding its plan documents | A folder |
 
-The delivery ontology also defines the team (`Team`: an id, a name, an optional Team Topologies `type` and its `member_ids`), and an `Allocation` may name the team a person's share is given in. The resourcing CSV above has no team column: quarter-planning reads capacity per person, and names teams only through the product register's `team`. A framework above this one links teams to what they own and operate.
+The delivery ontology also defines the team (`Team`: an id, a name, an optional Team Topologies `type` and its `member_ids`), and an `Allocation` may name the team a person's share is given in. The resourcing CSV above has no team column: quarter-planning reads capacity per person, and names teams only through the product register's `team`. What a team owns and operates is read from the architecture.
 
 ### The planning model, in `sources`
 

@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [0.4.2] - 2026-12-29
+
+### Changed
+
+- The graph map reference says a lane's primary element is read from the architecture, which this bundle now builds on, rather than from a framework above it. No behaviour changes.
+
 ## [0.4.1] - 2026-12-21
 
 ### Changed

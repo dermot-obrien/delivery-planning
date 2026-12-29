@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@1.7.2",
+  "$id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@2.0.0",
   "title": "Delivery ontology",
-  "description": "The delivery layer of the layered ontology in DD-11 of AI-Assisted Work: epics and stories as profiles of the work layer's WorkItem and Activity, the typed and sized deliverable, the quarterly work plan, the capability increment and its steps on the workspace's ladder (the stage grid), capacity, resourcing and teams, deliverable types, products and feature requests, as the quarter-planning skill reads them (skills/quarter-planning/references/data-contract.md). It builds on the work layer, pkg:generic/dermot-obrien/ai-assisted-work/work-ontology, by $ref and allOf and redefines nothing in it. A product, registered so consumers can use it and raise feature requests against it, belongs here; what a work item produces is the work layer's Deliverable. Rows of a CSV register are described with every value as it may be read: text, or a number where the column is numeric. This layer names nothing of a framework above it: a lane, a stage, a platform and an element are referred to by id in the workspace's own form, and a framework above this one, such as an architecture profile, types them by extending these definitions. A layer above this one reaches the work layer only through it: WorkItem, Activity, Deliverable and Initiative are passed on here unchanged.",
-  "$comment": "Additive: the programme, milestone, gate, commitment and slip types DD-11 places in this layer are still defined in a higher layer's base ontology, and move here when that ontology next takes a major version.",
+  "description": "The delivery layer of the layered ontology in DD-11 of AI-Assisted Work: epics and stories as profiles of the work layer's WorkItem and Activity, the typed and sized deliverable, the quarterly work plan, the capability increment and its steps on the workspace's ladder (the stage grid), capacity, resourcing and teams, deliverable types, products and feature requests, as the quarter-planning skill reads them (skills/quarter-planning/references/data-contract.md). It builds on the work layer, pkg:generic/dermot-obrien/ai-assisted-work/work-ontology, by $ref and allOf and redefines nothing in it. A product, registered so consumers can use it and raise feature requests against it, belongs here; what a work item produces is the work layer's Deliverable. Rows of a CSV register are described with every value as it may be read: text, or a number where the column is numeric. It extends two ontologies that know nothing of it or of each other: the work ontology of AI-Assisted Work, whose WorkItem, Activity, Deliverable and Initiative are passed on here unchanged, and the architecture ontology of Architecture Continuum (pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology), whose identifiers, states and changes a plan names. A lane, a platform and an element may still be named in the workspace's own form: ArchitectureWork, ArchitectureActivity, ArchitectureDeliverable and ArchitectureIncrement are the profiles for a workspace whose architecture is on the continuum, and are optional.",
+  "$comment": "Additive: the programme, milestone, gate, commitment and slip types DD-11 places in this layer are still defined in the Architecture Continuum's base ontology, and move here when that ontology next takes a major version.",
   "$defs": {
     "Approval": {
       "description": "An approval stage. The stages are the workspace's approvalStages, least advanced first; the default is draft, sized, validated, approved, and the last is commitment.",
@@ -11,7 +11,7 @@
       "minLength": 1
     },
     "Stage": {
-      "description": "A stage of the workspace's ladder, such as R2: one step a lane climbs, least defined first. A framework above this layer may give the ladder its meaning. Called a rung before 1.1.0.",
+      "description": "A stage of the workspace's ladder, such as R2: one step a lane climbs, least defined first. The workspace, or the ladder it binds, gives the stages their meaning. Called a rung before 1.1.0.",
       "type": "string",
       "minLength": 1
     },
@@ -128,7 +128,7 @@
           ]
         },
         "platform": {
-          "description": "A reference to the platform this epic names, when it names one, in the workspace's own form. Optional. A framework above this layer may constrain the form.",
+          "description": "A reference to the platform this epic names, when it names one, in the workspace's own form. Optional. ArchitectureWork types it.",
           "type": [
             "string",
             "null"
@@ -222,19 +222,19 @@
       ]
     },
     "WorkItem": {
-      "description": "The work layer's WorkItem, passed on unchanged, so a layer above this one reaches the work layer only through this one. Use Epic for an epic with its planning fields.",
+      "description": "The work layer's WorkItem, passed on unchanged, so a workspace that extends this ontology finds it here. Use Epic for an epic with its planning fields.",
       "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/WorkItem"
     },
     "Activity": {
-      "description": "The work layer's Activity, passed on unchanged for the layers above this one. Use Story for an epic's activity with its story fields.",
+      "description": "The work layer's Activity, passed on unchanged for a workspace that extends this ontology. Use Story for an epic's activity with its story fields.",
       "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Activity"
     },
     "Deliverable": {
-      "description": "The work layer's Deliverable, passed on unchanged for the layers above this one. Use SizedDeliverable for a typed and sized one.",
+      "description": "The work layer's Deliverable, passed on unchanged for a workspace that extends this ontology. Use SizedDeliverable for a typed and sized one.",
       "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Deliverable"
     },
     "Initiative": {
-      "description": "The work layer's Initiative, passed on unchanged for the layers above this one.",
+      "description": "The work layer's Initiative, passed on unchanged for a workspace that extends this ontology.",
       "$ref": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology#/$defs/Initiative"
     },
     "Epic": {
@@ -600,6 +600,18 @@
             "string",
             "null"
           ]
+        },
+        "product_id": {
+          "description": "The product in the architecture catalogue that this row is the planning record of, PRD-NNN. Optional. What the product is, offers and depends on is read there and not copied here.",
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^PRD-[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -818,49 +830,11 @@
       }
     },
     "Team": {
-      "description": "A team that plans, builds and runs work: the unit capacity is given to and work is owned by. Its type follows Team Topologies (Skelton and Pais, 2019). A framework above this layer links teams to what they own and operate, and reads the dependencies between teams from its own; this layer stores only the team.",
-      "type": "object",
-      "required": [
-        "id",
-        "name"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "type": {
-          "description": "The team's type, from Team Topologies. Optional.",
-          "enum": [
-            "stream-aligned",
-            "platform",
-            "enabling",
-            "complicated-subsystem",
-            null
-          ]
-        },
-        "member_ids": {
-          "description": "The stakeholders in the team, by id. Optional; a team's capacity is read from its members' allocations.",
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "description": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      }
+      "description": "A team that plans, builds and runs work: the unit capacity is given to and work is owned by. The team itself is the architecture ontology's, so a plan and an architecture mean the same team; this layer adds the capacity it reads for it. A team's capacity is read from its members' allocations.",
+      "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/Team"
     },
     "CapabilityIncrement": {
-      "description": "One lane's planned movement in one period: a row of the stage grid. The lane is what the workspace plans by, a capability or capability area, the columns are the ladder's stages, and the increment is what the period's epics in that lane will move and how far. It is planned once per lane per period and joins the means (the initiatives and epics that carry it) to the ends (the criteria that say what must become true). A framework above this layer overlays it on its own views. A plateau, what is in service at the end of a period, is read from the increments and is not stored beside them. The platforms a period touches are read the same way, from a platform named on the increment or on its work item, and are not stored as a roadmap.",
+      "description": "One lane's planned movement in one period: a row of the stage grid. The lane is what the workspace plans by, a capability or capability area, the columns are the ladder's stages, and the increment is what the period's epics in that lane will move and how far. It is planned once per lane per period and joins the means (the initiatives and epics that carry it) to the ends (the criteria that say what must become true). Where the architecture records its states, the increment names the changes it closes and the state it moves towards. A plateau, what is in service at the end of a period, is read from the increments and is not stored beside them. The platforms a period touches are read the same way, from a platform named on the increment or on its work item, and are not stored as a roadmap.",
       "type": "object",
       "required": [
         "id",
@@ -873,7 +847,7 @@
           "minLength": 1
         },
         "lane": {
-          "description": "What the increment moves: the lane, by id or name: a capability or capability area. A framework above this layer may type it.",
+          "description": "What the increment moves: the lane, by id or name: a capability or capability area. ArchitectureIncrement types it.",
           "type": "string",
           "minLength": 1
         },
@@ -912,12 +886,30 @@
           }
         },
         "element_ids": {
-          "description": "The other elements this increment changes, by id, beyond the lane itself. Optional. A framework above this layer says what they are.",
+          "description": "The other elements this increment changes, by id, beyond the lane itself. Optional. ArchitectureIncrement types them.",
           "type": "array",
           "items": {
             "type": "string",
             "minLength": 1
           }
+        },
+        "closes_change_ids": {
+          "description": "The changes between architecture states this increment closes, AST-NNN-C<n>. Optional. The architecture says what changes and what must come first; the increment says when, and with what work. A change is closed by one increment.",
+          "type": "array",
+          "items": {
+            "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ChangeId"
+          }
+        },
+        "towards_state": {
+          "description": "The architecture state this increment moves towards, AST-NNN. Optional; read from closes_change_ids where the increment names any.",
+          "anyOf": [
+            {
+              "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/StateId"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "platform": {
           "description": "A reference to the platform this increment names, when it names one, in the workspace's own form. Optional. A period's platforms are read from its increments and their work items, and are not stored as a roadmap.",
@@ -1075,7 +1067,7 @@
       }
     },
     "Plateau": {
-      "description": "What is in service at the end of one period, read from the capability increments of that period. Derived, never stored. Each capability that has an increment in the period is listed with the stage that increment has reached, and with what that increment has put into service. The reading is in docs/references/roadmap-overlay.md.",
+      "description": "What is in service at the end of one period, read from the capability increments of that period. Derived, never stored. It says what the plan has reached, not what the architecture intends: the intended state is an architecture state, and the two are compared. Each capability that has an increment in the period is listed with the stage that increment has reached, and with what that increment has put into service. The reading is in docs/references/roadmap-overlay.md.",
       "x-derived": true,
       "type": "object",
       "required": [
@@ -1204,7 +1196,7 @@
           ]
         },
         "band": {
-          "description": "The phase this stage belongs to, such as Define, Design, Build or In service. Consecutive stages in the same band and with the same mover are drawn as one band under the stage grid's columns. This band is a group of ladder stages, unrelated to any structural band of a framework above this layer.",
+          "description": "The phase this stage belongs to, such as Define, Design, Build or In service. Consecutive stages in the same band and with the same mover are drawn as one band under the stage grid's columns. This band is a group of ladder stages, unrelated to a band of platforms.",
           "type": [
             "string",
             "null"
@@ -1397,6 +1389,206 @@
           }
         }
       }
+    },
+    "ArchitectureWork": {
+      "description": "A work item whose products are architecture artefacts, or an epic that changes architecture. It adds the links from the work to the outcome measures, platform, contexts and controls it moves.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/WorkItem"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "advances_criterion_ids": {
+              "description": "The outcome measures this work moves.",
+              "type": "array",
+              "items": {
+                "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/CriterionId"
+              }
+            },
+            "deliverables": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArchitectureDeliverable"
+              }
+            },
+            "platform": {
+              "description": "The platform this epic changes, for reporting.",
+              "anyOf": [
+                {
+                  "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/PlatformId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context_ids": {
+              "description": "The bounded contexts this epic's flows change.",
+              "type": "array",
+              "items": {
+                "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ContextShortId"
+              }
+            },
+            "changes_published_language": {
+              "description": "True when this epic changes a language another team has published.",
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_control_ids": {
+              "description": "The controls this epic must evidence.",
+              "type": "array",
+              "items": {
+                "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ControlId"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ArchitectureActivity"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ArchitectureDeliverable": {
+      "description": "A work item's deliverable that produces or revises architecture artefacts. The kind it produces decides the definition stage it evidences on the ladder.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Deliverable"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "artefact_kind": {
+              "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ArtefactKind"
+            },
+            "artefact_ids": {
+              "description": "The artefacts it produced or revised, such as the Decision Record a decision deliverable became.",
+              "type": "array",
+              "items": {
+                "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ArtefactId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ArchitectureActivity": {
+      "description": "An activity that changes architecture: an Activity with the links to the elements it changes.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Activity"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "capability": {
+              "description": "The capability this activity carries, at any level.",
+              "anyOf": [
+                {
+                  "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/CapabilityId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "architecture_building_block": {
+              "description": "The architecture building block this activity carries.",
+              "anyOf": [
+                {
+                  "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ArchitectureBuildingBlockId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "solution_building_block": {
+              "description": "The solution building block this activity carries.",
+              "anyOf": [
+                {
+                  "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/SolutionBuildingBlockId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deployable_unit_ids": {
+              "description": "The deployable units this activity changes, built, deployed and run.",
+              "type": "array",
+              "items": {
+                "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/DeployableUnitId"
+              }
+            },
+            "enforcement_control_ids": {
+              "description": "The controls of the enforcement point this activity builds.",
+              "type": "array",
+              "items": {
+                "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ControlId"
+              }
+            },
+            "control_ids": {
+              "description": "The controls this activity changes.",
+              "type": "array",
+              "items": {
+                "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ControlId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ArchitectureIncrement": {
+      "description": "A CapabilityIncrement in a workspace whose architecture is on the continuum: its lane is a capability, its platform a platform and its elements artefacts. The architecture's pages name no increment, so this is the only record of the link.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/CapabilityIncrement"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "lane": {
+              "description": "The capability or capability area the increment moves: a capability id, or the area's name where the area has no page yet.",
+              "type": "string",
+              "minLength": 1
+            },
+            "platform": {
+              "anyOf": [
+                {
+                  "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/PlatformId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "element_ids": {
+              "description": "The building blocks, deployable units and contexts this increment changes, beyond the lane's primary ABB.",
+              "type": "array",
+              "items": {
+                "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ArtefactId"
+              }
+            },
+            "depends_on": {
+              "description": "Platforms or increments it depends on.",
+              "type": "array",
+              "items": {
+                "$ref": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology#/$defs/ArtefactId"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
