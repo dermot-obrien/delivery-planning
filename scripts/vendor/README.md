@@ -3,7 +3,7 @@
 `bundle.schema.json` and `../validate-bundle.mjs` are copies of the files of the same name in
 [AI-Assisted Work](https://github.com/dermot-obrien/ai-assisted-work) (`schemas/` and
 `scripts/`), taken at commit 793aca9. `work.schema.json` is AAW's work ontology module, which
-this bundle's own ontology module extends; it is work-ontology 1.5.1, from AAW pull request 103.
+this bundle's own ontology module extends; it is work-ontology 2.0.0, from its release `work--v3.13.0`.
 
 `architecture.schema.json` is the ontology module of
 [Architecture Continuum](https://github.com/dermot-obrien/architecture-continuum)

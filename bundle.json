@@ -91,12 +91,12 @@
     }
   ],
   "ontology": {
-    "id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@2.0.0",
+    "id": "pkg:generic/dermot-obrien/delivery-planning/delivery-ontology@2.1.0",
     "path": "ontology/delivery.schema.json",
     "extends": [
       {
         "purl": "pkg:generic/dermot-obrien/ai-assisted-work/work-ontology",
-        "range": "^1.0.0"
+        "range": "^2.0.0"
       },
       {
         "purl": "pkg:generic/dermot-obrien/architecture-continuum/architecture-ontology",

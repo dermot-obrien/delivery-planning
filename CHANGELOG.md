@@ -6,6 +6,16 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## delivery-ontology [2.1.0] - 2026-12-29
+
+### Changed
+
+- The ontology extends work ontology `^2.0.0`, from AI-Assisted Work's `work` 3.13.0, in place of `^1.0.0`. It uses none of the types that version removed, and no record has to change. A workspace that resolves this module's references needs work ontology 2.0.0 beside it.
+
+### Added
+
+- An epic and a story take `element_refs` from the work ontology: a list of what the work changes, each by its own identifier. Optional.
+
 ## delivery-ontology [2.0.0] - 2026-12-29
 
 ### Changed
