@@ -15,7 +15,7 @@
  * with "delivered" or "already delivered"), or when a flow's stage is the text
  * "in service". A stage id on its own, such as R6, is not treated as in service:
  * the ladder that would say so is not on the increment. A primary element that
- * a framework above gives the lane is not listed; that framework reads it from
+ * the architecture gives the lane is not listed; a reader takes it from
  * its own records.
  *
  * The lane is the increment's lane. Where a record names the capability as

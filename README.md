@@ -141,11 +141,11 @@ A view keeps the records whose class is one of those given or extends one, and t
 | [Troubleshooting](docs/troubleshooting.md) | Every message the scripts print, and what to do |
 | [Examples](docs/examples.md) | The test workspace and what each file in it shows |
 | [register-sync](docs/register-sync.md) | Keeping YAML registers as the master while editing CSV projections in Excel |
-| [Using with Architecture Continuum](docs/architecture-continuum.md) | Where the binding to the framework that builds on this bundle is kept |
+| [Planning with Architecture Continuum](docs/architecture-continuum.md) | How a plan closes the changes an architecture records, and the optional architecture profiles |
 | [References](skills/quarter-planning/references) | The rules the agent reads, inside the skill |
 | [stage-grid configuration](skills/stage-grid/references/configuration.md) | The stage grid's columns, rows, placement and wording |
 | [The graph map](skills/knowledge-graph/references/graph-map.md) | The knowledge graph's roles, sources, identifier schemes, links and class views |
-| [Roadmap overlay](docs/references/roadmap-overlay.md) | The capability increment as a framework above overlays it on its views, and the plateau read from it |
+| [Roadmap overlay](docs/references/roadmap-overlay.md) | The capability increment drawn over an architecture's views, and the plateau read from it |
 | [Platform roadmap](docs/references/platform-roadmap.md) | The platforms a period's increments touch, and the optional platform order check |
 | [Epic lanes](docs/references/epic-lanes.md) | Lanes read from the use cases an epic cites, when that mapping is present |
 

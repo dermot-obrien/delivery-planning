@@ -6,6 +6,30 @@ Releases of the skills in this bundle, each versioned on its own and headed with
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## delivery-ontology [2.0.0] - 2026-12-29
+
+### Changed
+
+- The ontology now also extends the architecture ontology of Architecture Continuum, `^4.0.0`, which until its 4.0.0 extended this one. A workspace that resolves this module's references needs that module beside it, as `scripts/vendor/architecture.schema.json` is here. Every record that validated against 1.7.2 still validates.
+- `Team` is the architecture ontology's type.
+
+### Added
+
+- `ArchitectureWork`, `ArchitectureActivity`, `ArchitectureDeliverable` and `ArchitectureIncrement`, moved here from the architecture ontology with their names and fields.
+- `closes_change_ids` and `towards_state` on a capability increment, the changes between architecture states it closes and the state it moves towards, and `product_id` on a product. All optional.
+
+## stage-grid [0.1.3] - 2026-12-29
+
+### Changed
+
+- The SKILL.md and the configuration reference describe a ladder stage's band without naming a framework above this one. No behaviour changes.
+
+## knowledge-graph [0.4.2] - 2026-12-29
+
+### Changed
+
+- The graph map reference says a lane's primary element is read from the architecture, which this bundle now builds on, rather than from a framework above it. No behaviour changes.
+
 ## knowledge-graph [0.4.1] - 2026-12-21
 
 ### Changed

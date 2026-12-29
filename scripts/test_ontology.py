@@ -5,7 +5,8 @@ cases it must refuse.
 
 Every file of tests/quarter-planning/fixture/ that the data contract describes is
 read as the skill reads it, written out as JSON, and validated with
-scripts/validate-bundle.mjs, which resolves the work layer from scripts/vendor/.
+scripts/validate-bundle.mjs, which resolves the work and
+architecture ontologies from scripts/vendor/.
 
 Needs Python 3.9 or newer with PyYAML, and Node.js 18 or newer.
 
@@ -151,6 +152,39 @@ def main():
         check("an increment may name the initiatives that carry it", x, "CapabilityIncrement", True, tmp)
         x["initiative_ids"] = "IN-001"
         check("initiative_ids must be a list", x, "CapabilityIncrement", False, tmp)
+        # What an architecture says changes, and the period it closes in.
+        planned = dict(increment, closes_change_ids=["AST-002-C1", "AST-002-C2"], towards_state="AST-002")
+        check("an increment may close changes between architecture states", planned, "CapabilityIncrement", True, tmp)
+        check("a change that is not AST-NNN-C<n> is refused", dict(planned, closes_change_ids=["Migrate the data"]), "CapabilityIncrement", False, tmp)
+        check("a state that is not AST-NNN is refused", dict(planned, towards_state="2027-Q1"), "CapabilityIncrement", False, tmp)
+        check("a product may name its product page", {"id": "PD-001", "name": "Example", "product_id": "PRD-001"}, "Product", True, tmp)
+        check("a product page that is not PRD-NNN is refused", {"id": "PD-001", "name": "Example", "product_id": "Example"}, "Product", False, tmp)
+
+        # The architecture profiles.
+        typed = {"id": "CI-1", "lane": "CAP-021", "period": "2027-Q1", "platform": "PL-003", "element_ids": ["ABB-012", "identity-broker"]}
+        check("an increment on architecture elements is an ArchitectureIncrement", typed, "ArchitectureIncrement", True, tmp)
+        check("its platform must be PL-NNN", dict(typed, platform="Identity"), "ArchitectureIncrement", False, tmp)
+        check("it still needs a period", {k: v for k, v in typed.items() if k != "period"}, "ArchitectureIncrement", False, tmp)
+        work = {"schema_version": 3, "version": 1, "work_item_id": "WI-010", "title": "Decide the identity broker",
+                "type": "architecture", "status": "in_progress", "work_item_level": "epic",
+                "advances_criterion_ids": ["OC-001-M1"], "platform": "PL-003", "context_ids": ["orders", "BC-001"],
+                "deliverables": [{"id": "WI-010-D1", "name": "Broker decision", "state": "accepted",
+                                  "artefact_kind": "decision-record", "artefact_ids": ["DR-004"]}],
+                "activities": [{"id": "WI-010-A1", "title": "Record the decision", "produces": "WI-010-D1",
+                                "status": "completed", "capability": "CAP-021", "deployable_unit_ids": ["SV-002"]}]}
+        check("a work item that changes architecture is ArchitectureWork", work, "ArchitectureWork", True, tmp)
+        for label, path, value in (
+                ("an artefact kind the architecture does not name is refused", ("deliverables", 0, "artefact_kind"), "memo"),
+                ("a criterion that is not an outcome measure is refused", ("advances_criterion_ids",), ["OC-001"]),
+                ("a platform that is not PL-NNN is refused", ("platform",), "Identity"),
+                ("an activity's capability that is not CAP-NNN is refused", ("activities", 0, "capability"), "identity"),
+                ("a deliverable state the work layer does not know is refused", ("deliverables", 0, "state"), "done")):
+            x = copy.deepcopy(work)
+            node = x
+            for step in path[:-1]:
+                node = node[step]
+            node[path[-1]] = value
+            check(label, x, "ArchitectureWork", False, tmp)
         check("the work layer's WorkItem is passed on", {"schema_version": 4, "work_item_id": "WI-002", "title": "Orders", "status": "planning", "work_item_level": "workstream"}, "WorkItem", True, tmp)
         team = {"id": "TM-1", "name": "Orders", "type": "stream-aligned", "member_ids": ["SH-1"]}
         check("a team matches Team", team, "Team", True, tmp)
